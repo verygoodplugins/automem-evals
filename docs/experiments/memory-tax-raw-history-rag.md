@@ -145,10 +145,12 @@ MEMORY_AUTO_SUMMARIZE=false`). Read the exact values from the retained bootstrap
 | P1 `write-path-on` | P0 plus enrichment, `JIT_ENRICHMENT_ENABLED=true`, consolidation (exact env set recorded in Stage 0); run `baseline` and `full-graph` | Write-time edges, lifecycle suppression, expansion noise. Declare cold vs matured per [#18](https://github.com/verygoodplugins/automem-evals/issues/18); never mix within one comparison |
 | P2 `production-limits` | `--config per-turn`, default soft/hard limits, auto-summarize on | `write_drop` from summarization. Canary only unless separately approved |
 
-Stage 0 must run a **store-state census** on a few questions per profile: count edges by type,
-memories with `t_invalid` or `archived`, and `metadata.was_summarized`. A cause that cannot occur
-under a profile (for example zero lifecycle edges in P0) is reported as structurally absent, not as
-"no effect".
+A **store-state census** runs on a few questions per profile: count edges by type, memories with
+`t_invalid` or `archived`, and `metadata.was_summarized`. A cause that cannot occur under a profile
+(for example zero lifecycle edges in P0) is reported as structurally absent, not as "no effect". The
+live census ingests a store, which embeds and, under P1/P2, calls enrichment or summarization, so it
+is paid and never part of Stage 0: it runs on the canary stores under an owner-approved ledger and is
+reviewed at G2 (section 7). Stage 0 only tests the census code on fixtures.
 
 ## 5. Definitions
 
@@ -164,8 +166,11 @@ Per question q, `y_x(q)` is the judge's `is_correct` for arm x.
   Full run: three repeats on tax cases only. Claim a stable tax only for cases that flip in every repeat.
 - Also report context tokens and recall latency per arm, and the #48 `controlled_evaluation` block
   (unknown stays `null`, never `0`).
-- BEAM uses official pass/fail (`score >= 0.5`) so the definitions match. Mean nugget-score deltas
-  are secondary.
+- BEAM pairs on an internal binary rule (`score >= 0.5`) so each question gives McNemar one bit. It
+  counts partial credit as a pass, so it is not comparable to a published BEAM number. Report
+  rubric-mean deltas (`beam_score` in `compute_beam_metrics`, `runners/beam_judged_eval.py`) beside
+  it. Both are harness metrics: `event_ordering` is scored on the rubric, not upstream's tau-b, so
+  reserve "official" for results checked against the upstream scorer (`docs/REPO_BOUNDARY.md`).
 
 ## 6. Tax cause tags
 
@@ -178,9 +183,11 @@ fires plus one primary tag from the first matching rule:
    is true (server writes `was_summarized`, `original_content`, `original_length`), or any
    `has_answer` turn text is absent from stored `content`.
 2. If any gold session is not in the (b) context, probe it:
-   - **`invalidation_hiding`**: re-issue the identical `/recall` with `state_mode=history` and
-     `state_debug=true`. Fire if the gold session now enters top-10; record the suppression reason
-     (`archived`, `not_yet_valid`, `expired`, or replaced via `INVALIDATED_BY`/`EVOLVED_INTO`).
+   - **`invalidation_hiding`**: re-issue the identical `/recall` with `state_mode=history`. Fire if
+     the gold session now enters top-10. Take the suppression reason (`archived`, `not_yet_valid`,
+     `expired`, or replaced via `INVALIDATED_BY`/`EVOLVED_INTO`) from `state_filter` on the matched
+     current-mode request re-issued with `state_debug=true`: at the primary pin the server builds
+     `state_filter` only in current mode, so a `history` response carries no reason.
    - **`graph_noise`**: only where `expand_relations` or `expand_entities` was on. Re-issue the
      identical `/recall` with both flags off. Fire if the gold session now appears in its
      top-`recall_limit` results. Do not infer this by deleting expansion-only results from the saved
@@ -223,8 +230,8 @@ shasum -a 256 ../automem/tests/benchmarks/longmemeval/data/longmemeval_s_cleaned
 ```
 
 Also in Stage 0: the identity check for reusing (b) (same dataset sha, reader string, judge,
-prompt flags, `recall_limit`, embedder, server SHA, limit overrides), the census, and fixture tests
-for the pairing and cause-tagging code.
+prompt flags, `recall_limit`, embedder, server SHA, limit overrides), and fixture tests for the
+census, pairing and cause-tagging code.
 
 ### Stage 1: canary (30 questions, `--per-type 5`)
 
@@ -279,18 +286,25 @@ unknown. Verify all of them into `prices.json` on the launch day; the proxy has 
 
 | Stage | Contents | Estimate | Proposed cap |
 | --- | --- | --- | --- |
-| 0 | Tests, pins, census | $0 | none |
+| 0 | Tests, pins, census fixtures | $0 | none |
 | 1 | 30 questions (6% of the totals above), 3 arms, 2 embeddings, 1-2 noise repeats of (a),(b) | about $2-3 | $4 |
-| 2 lean | Reuse (b); (a) and (c) only; 2 embeddings, 2 readers, 2 judges | about $17-22 | $25 |
-| 2 full | Rerun all three arms; 2 embeddings, 3 readers, 3 judges | about $21-29 | $30 |
+| 2 lean | Reuse (b); (a) and (c) only; 2 embeddings, 2 readers, 2 judges | about $17-22 | at most $20 (proxy ceiling) |
+| 2 full | Rerun all three arms; 2 embeddings, 3 readers, 3 judges | about $21-29 | over the $20 ceiling; see note |
 | 3 BEAM | Per arm: about 1.7k LLM calls and 2M embedded tokens; from the 2026-06-16 run's call counts, not re-measured | about $1.5-3 each | decide at G3 |
 
 Sanity anchor: the entire post-merge campaign (LME 500 plus two 30-question canaries plus LoCoMo
 1,986 plus every retry) accounted **$9.81** of its $20 cap. The table is a conservative upper range
 against that. Stage 2 for one profile likely exceeds the $10.19 left there, and "never raise a
 campaign cap" applies: **each stage needs a new ledger and an explicit owner-approved cap.** The old
-remainder is not an approval. P1 and P2 add enrichment/summarization LLM calls on top; price them at
-the G1 review from the Stage 0 census rather than guessing here.
+remainder is not an approval. `BudgetLedger` in `scripts/benchmarks/paid_budget_proxy.py` rejects any
+cap above $20 ("Cap must not exceed 20 USD"), so no stage can be approved above it. Splitting a
+larger stage across independent ledgers would not preserve that cap: a reviewed rollover must retain
+all prior liabilities, lower the new cap by their total and keep one active proxy
+([paid-budget.md](../eval/paid-budget.md)). The upper end of Stage 2 lean and all of Stage 2 full
+therefore need a reduced scope or a reviewed change to the budget guard; that is an owner decision
+at G2, not assumed here. P1 and P2 add
+enrichment/summarization LLM calls on top; price them at G2 from the first approved live census of
+each profile rather than guessing here.
 
 ## 9. Threats to validity
 
