@@ -2,7 +2,7 @@
 
 Historical AMB snapshot: LoCoMo, PersonaMem, BEAM-100K values retained from the index generated 2026-06-22T20:26:29+00:00 because the raw archives are unavailable. These are historical values, not fresh AMB results. Source: origin/main@35fa73d, docs/experiments/index.json; full source commit/hash recorded per retained row in index.json.
 
-Generated: `2026-11-13T00:24:21+00:00`
+Generated: `2026-12-26T06:53:47+00:00`
 
 Refresh with `python3 data/results/postmerge-20261022/refresh_dashboard.py`.
 Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
@@ -10,6 +10,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 ## Thread Overview
 
 - `EXP-BEAM-SHIM` **BEAM mem0-shim harness** - `superseded`; The upstream BEAM runner can be pointed at AutoMem through a mem0-compatible shim. Decision: Superseded by EXP-BEAM-RETRIEVAL and EXP-BEAM-JUDGED; keep artifacts for historical comparison. Artifacts: 17. Updated: `2026-04-24`.
+- `EXP-MEMORY-TAX` **Memory Tax: raw-history RAG control for AutoMem** - `parked`; AutoMem's write-time processing, lifecycle suppression (t_invalid, INVALIDATED_BY, EVOLVED_INTO) and graph expansion cost answer accuracy versus plain retrieval over the same raw history, and fusing raw-history retrieval with AutoMem recovers part of that cost (He et al., arXiv:2610.34073). Decision: Awaiting owner approval of a Stage 1 canary cap; no paid run authorized. Tracking issue #116 opened 2026-12-26 with the acceptance checklist. Reuses the #48 controlled-baseline contract. Slices: raw/fused backend, pairing analyzer, cause probes, BEAM switch. Artifacts: 0. Updated: `2026-12-26`.
 - `EXP-AMB` **Agent Memory Benchmark adapter and submission** - `parked`; AutoMem can be evaluated against external AMB datasets by adapting benchmark memory and recall calls into the server's native API. Decision: Defer refresh and scaling work until the post-merge baseline is reconciled and the next retrieval change has a matched result. Artifacts: 1. Updated: `2026-10-22`.
 - `EXP-BEAM-JUDGED` **Native judged BEAM harness** - `parked`; AutoMem should be measured with BEAM's judged answer task, not only proxy retrieval metrics, to make leaderboard-comparable claims. Decision: Defer refresh and scaling work until the post-merge baseline is reconciled and the next retrieval change has a matched result. Artifacts: 29. Updated: `2026-10-22`.
 - `EXP-ORPHAN-FAMA-MEMORA-RELCHAIN` **Undocumented FAMA, Memora, and relation-chain result clusters** - `parked`; These result clusters likely represent real experiments, but the hypothesis and decision are not recorded in session notes. Decision: Keep parked until someone reviews the raw outputs and either backfills records or deletes the artifacts. Artifacts: 6. Updated: `2026-06-22`.
@@ -36,6 +37,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ```mermaid
 flowchart LR
+  EXP_MEMORY_TAX["EXP-MEMORY-TAX: Memory Tax: raw-history RAG control for AutoMem"]
   EXP_GRAPH_VALUE_20261111["EXP-GRAPH-VALUE-20261111: Controlled graph expansion and scope diagnostic"]
   EXP_ORIGINAL_TEXT_20261111["EXP-ORIGINAL-TEXT-20261111: Original-text index versus chunk retrieval diagnostic"]
   EXP_EVOMEMBENCH["EXP-EVOMEMBENCH: EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan"]
@@ -58,6 +60,10 @@ flowchart LR
   EXP_WRIT["EXP-WRIT: WRIT adapter diagnostics"]
   EXP_MATURATION["EXP-MATURATION: Memory maturation evaluation concept"]
   EXP_ORPHAN_FAMA_MEMORA_RELCHAIN["EXP-ORPHAN-FAMA-MEMORA-RELCHAIN: Undocumented FAMA, Memora, and relation-chain result clusters"]
+  EXP_MEMORY_TAX --> EXP_POSTMERGE_20261022
+  EXP_MEMORY_TAX --> EXP_BEAM_JUDGED
+  EXP_MEMORY_TAX --> EXP_ORIGINAL_TEXT_20261111
+  EXP_MEMORY_TAX --> EXP_GRAPH_VALUE_20261111
   EXP_GRAPH_VALUE_20261111 --> EXP_ORIGINAL_TEXT_20261111
   EXP_GRAPH_VALUE_20261111 --> EXP_NEG_CONTROL
   EXP_GRAPH_VALUE_20261111 --> EXP_CURRENT_STATE
