@@ -1854,7 +1854,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-11-13T00:24:21+00:00",
+  "generated_at": "2026-12-26T06:53:47+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -2892,9 +2892,7 @@
   ],
   "snapshot_context": {
     "refresh_scope": [
-      "EXP-PRECISION-CONTEXT-20261026",
-      "EXP-ORIGINAL-TEXT-20261111",
-      "EXP-GRAPH-VALUE-20261111"
+      "EXP-MEMORY-TAX"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -2902,16 +2900,46 @@
       "worktrees",
       "prs"
     ],
-    "retained_snapshot_generated_at": "2026-11-10T14:37:09+00:00"
+    "retained_snapshot_generated_at": "2026-11-13T00:24:21+00:00"
   },
   "status_counts": {
     "adopted": 10,
     "completed": 4,
     "in-progress": 3,
-    "parked": 4,
+    "parked": 5,
     "superseded": 1
   },
   "threads": [
+    {
+      "artifact_count": 0,
+      "artifact_samples": [],
+      "artifacts": [
+        "docs/experiments/memory-tax-raw-history-rag.md",
+        "runners/memory_tax/**",
+        "data/results/memory-tax/**"
+      ],
+      "branch": "agent/kernel-worker/53c29f42",
+      "decision": "Awaiting owner approval of a Stage 1 canary cap; no paid run authorized. Tracking issue #116 opened 2026-12-26 with the acceptance checklist. Reuses the #48 controlled-baseline contract. Slices: raw/fused backend, pairing analyzer, cause probes, BEAM switch.",
+      "hypothesis": "AutoMem's write-time processing, lifecycle suppression (t_invalid, INVALIDATED_BY, EVOLVED_INTO) and graph expansion cost answer accuracy versus plain retrieval over the same raw history, and fusing raw-history retrieval with AutoMem recovers part of that cost (He et al., arXiv:2610.34073).",
+      "id": "EXP-MEMORY-TAX",
+      "notes": "Paper figures are the paper's own and must be labelled as paper baselines. Official benchmark claims stay in automem. Issue #116; cross-linked from #48 / PR #49.",
+      "pr": 79,
+      "related": [
+        "EXP-POSTMERGE-20261022",
+        "EXP-BEAM-JUDGED",
+        "EXP-ORIGINAL-TEXT-20261111",
+        "EXP-GRAPH-VALUE-20261111"
+      ],
+      "result": "Spec only; no run. Re-checked 2026-12-26: paper still v1; code unchanged and still partially released (hexuan21/MemoryTax @ 179e6a7, naive-RAG reproduction folder is README-only, all 11 baseline harness dirs empty), so the raw-history arm is defined locally. AutoMem main moved 35 commits past the primary pin; automem #288 now caps /recall at limit including expansions, so the frozen 427/500 cannot stand in for arm (b) on a post-#288 server.",
+      "started": "2026-10-30",
+      "status": "parked",
+      "title": "Memory Tax: raw-history RAG control for AutoMem",
+      "updated": "2026-12-26",
+      "worktree": null,
+      "worktree_status": {
+        "state": "not-scanned"
+      }
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [

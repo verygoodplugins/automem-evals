@@ -1,7 +1,9 @@
 # Memory Tax: raw-history RAG control (`EXP-MEMORY-TAX`)
 
 Status: **spec only. No paid run is authorized.** Exploratory and internal; official benchmark
-claims stay in `automem` ([REPO_BOUNDARY](../REPO_BOUNDARY.md)). Written 2026-10-30.
+claims stay in `automem` ([REPO_BOUNDARY](../REPO_BOUNDARY.md)). Written 2026-10-30; pins and
+cross-references re-verified 2026-12-26 after the Dec 15 launch (sections 2, 3 and 6). The frozen
+contract below still names the 2026-10 pins; drift since then is recorded, not silently adopted.
 
 ## 1. Question
 
@@ -24,7 +26,9 @@ risk is lifecycle suppression hiding evidence that raw retrieval would have retu
 ## 2. Relation to existing threads (dedup decision)
 
 A search of both repos on 2026-10-30 found **0** issues/PRs matching "Memory Tax" or "MemoryTax" in
-`automem-evals` and in `automem`. Related, not duplicate:
+`automem-evals` and in `automem`. Re-run 2026-12-26 (also on the arXiv id): only this spec's PR #79
+in `automem-evals`, and automem#275 in `automem` (matches the text, not the paper). Still no
+duplicate. Related, not duplicate:
 
 | Ref | What it is | Relationship |
 | --- | --- | --- |
@@ -32,11 +36,14 @@ A search of both repos on 2026-10-30 found **0** issues/PRs matching "Memory Tax
 | #50 | StateMemBench, current vs superseded state | Complements the `invalidation_hiding` cause. |
 | #74 | FEB-30 intrinsic store-state adapter, blocked on release | Would give an independent `write_drop` measurement. |
 | PR #78 / automem#273 | Inline obsolete suppression | Motivation; also the server sensitivity pin (section 3). |
-| #54 | LongMemEval-V2 web-agent benchmark | Separate benchmark per its own text; not related. |
+| #54 | LongMemEval-V2 web-agent benchmark (closed 2026-11-18, on the [watchlist](WATCHLIST.md)) | Separate benchmark by its own text; its results stay apart from #48's LongMemEval-S protocol. Only a possible later second dataset for the paired analyzer (slice 2), if reopened. |
 | #73 | Merged dashboard refresh PR | Not AMB; no overlap. |
+| #112 / PR #113 | DC-Bench decision-critical memory (arXiv:2612.01503) | Same direction on a different task: its paper's Table 2 summary has full history above the listed memory methods (L1 76.0 vs Mem0 28.0, paper-reported, not AutoMem). Slice 2's pairing code could be reused. No shared arm or dataset. |
+| #114 / PR #115 | Tether / Fallout, non-local invalidation (arXiv:2610.25123) | Opposite risk to `invalidation_hiding`: stale dependents served versus valid evidence hidden. Read both before any lifecycle claim. Both PRs are unmerged; refer to them by number. |
+| PR #93 / PR #99 | Original-text index and graph-expansion probes (`EXP-ORIGINAL-TEXT-20261111`, `EXP-GRAPH-VALUE-20261111`) | Merged. They test the server changes in section 3's drift table; they do not run the raw-history control. |
 
-Decision: one new tracking issue for the analysis plus a cross-link comment on #48. Neither is posted
-by this change; bodies are in the handoff.
+Decision: one new tracking issue for the analysis (#116, opened 2026-12-26) plus a cross-link
+comment on #48 that also names PR #49.
 
 ## 3. Pins
 
@@ -47,8 +54,9 @@ by this change; bodies are in the handoff.
 | Paper results | HF `hexuan21/MemoryTax-Res` @ `83a3e9d813875705b96b390b578c7c02f0fabe01` (cc-by-4.0). The root repo is an index with no data files; it links six result repos of 0.1-49.1 GB, none downloaded or inspected |
 | AutoMem server (primary) | `3eaa1f5d4a622db8d85fa9e5f45519fbb67f8876`, the frozen post-merge candidate behind 427/500 |
 | AutoMem server (sensitivity) | `fe0d5c374f1da65d30aaa9311e24647284d22793` (adds #273 inline suppression) |
+| AutoMem server (post-#288 candidate, added 2026-12-26) | `6389eda3613c6f961f5078cdb9ba390374f9fe52` (`main`, v0.17.0, 2026-12-24; 35 commits after the primary pin). A third, separately labelled block; never pooled with the two pins above. Stage 0 re-pins it before any run |
 | Official LME harness | `tests/benchmarks/longmemeval` at the primary server pin, `--config baseline` |
-| Eval harness base | `f0abc8a46646971ae62717a498a7338f6b23b24e` |
+| Eval harness base | `f0abc8a46646971ae62717a498a7338f6b23b24e` (spec written against it); `main` at the 2026-12-26 re-check is `ebb79c276fe117054611fe294ead88f30d41148b`. Stage 0 re-pins |
 | LME-S dataset | `longmemeval_s_cleaned.json` from HF `xiaowu0162/longmemeval-cleaned`; 277,383,467 bytes, sha256 `d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442` (local copy; HF revision not recorded, Stage 0 must record it) |
 | Reader | `gpt-5-mini`. It is an alias, not a snapshot: record the served model string per call |
 | Judge | `gpt-5.4-mini-2026-03-17`, profile `openai-gpt-5.4-mini-2026-03-17` ([policy](../BENCHMARK_JUDGE_POLICY.md)) |
@@ -71,6 +79,37 @@ Checked 2026-10-30 against the pinned commit. **Partially released; do not depen
   does not reproduce the paper's numbers and claims no parity.
 - Re-check before any report: `git ls-remote https://github.com/hexuan21/MemoryTax.git refs/heads/main`.
   If the SHA moved, re-read the TODO list and `reproduction/_naive_rag/`, then update this table.
+
+**Re-check 2026-12-26: nothing moved; the status above stands.**
+
+| Item | 2026-10-30 pin | 2026-12-26 |
+| --- | --- | --- |
+| Paper | v1, 2026-10-25 | Still v1 (arXiv API lists no later version) |
+| Code `main` | `179e6a79` | Same SHA; last push 2026-10-27; still no tags or releases |
+| `reproduction/_naive_rag/` | 149-byte README | Same file. `_exp_mem/` is a 144-byte README. README TODO "Release reproduction codes of each baseline" still unchecked |
+| Baseline harnesses | not inspected | All 11 `reproduction/<baseline>/harness/` directories hold only `.gitkeep` (tree read at `179e6a79`; matches upstream issue #1, 2026-12-08, no reply). No path matches `src-aug` |
+| Results `hexuan21/MemoryTax-Res` | `83a3e9d8` | Same revision (cc-by-4.0, README only at the root) |
+| Upstream issues | not recorded | #1 reproduction steps and #2 frontier-reader results, both open with no maintainer reply |
+
+Upstream issue #2 also names concurrent work, "MemoryTax: The Bitter Lesson of Agent Memory"
+(arXiv:2610.29823, 2026-10-21, title confirmed on arXiv; contents not read). Treat it as an unverified lead: it
+is a different paper from the one pinned here, and it does not change any arm.
+
+### Server drift since the primary pin (read 2026-12-26)
+
+`3eaa1f5` and `fe0d5c37` still resolve in `verygoodplugins/automem`. The primary pin stays frozen:
+427/500 is only comparable there. These `automem` changes landed after it:
+
+| Change (`automem`, merged) | Effect on this spec |
+| --- | --- |
+| #288 enforce expansion result limit (2026-11-14) | `limit` now caps the whole top-level list, expansions included, so eligible expansions compete with seeds and can displace them. At the primary pin they are appended after the `limit` seeds. `expansion.expanded_count` now counts returned results and `candidate_count` is new. The 427/500 is a pre-#288 result and cannot stand in for arm (b) on a post-#288 server |
+| #283, #284, #285 original text kept, backfilled and searched (2026-11-13) | A summarized memory can now be found through its original body. That narrows `write_drop` and makes arm (c) partly overlap a server feature. Record whether the original-text index is on in the P1/P2 env set |
+| #286 task-averaged LongMemEval accuracy (2026-11-14) | The scorer adds `task_averaged.accuracy` (six question types, equal weight). The primary contrast stays overall accuracy; report both on a post-#286 harness |
+| #289, #293 `VOYAGE_INPUT_TYPES` (2026-11-14, 2026-11-18) | Query embeddings now default to Voyage `input_type=query`; stored memories stay untyped. The frozen baseline predates the setting, so it matches `off`. Arm (a) must embed queries the way arm (b) does. Set the value explicitly on any post-#293 run and record it |
+| #287, #318 inline-relation scope and search-index source (2026-11-14, 2026-12-24) | Inline relation payloads change. The cause probes read only top-level result ids, so no probe changes |
+
+Net effect: the arms, definitions and cause tags in sections 4-6 stand. A post-#288 block would be a
+new comparison, not a rerun, and cannot reuse the frozen 427/500 per-question results.
 
 ## 4. Arms
 
@@ -146,7 +185,9 @@ fires plus one primary tag from the first matching rule:
      identical `/recall` with both flags off. Fire if the gold session now appears in its
      top-`recall_limit` results. Do not infer this by deleting expansion-only results from the saved
      response: deletion cannot restore a session that is not in it. At the primary pin expansion is
-     appended after the `limit` seeds, and a seed is lost only through the recency re-weighting and
+     appended after the `limit` seeds (post-#288 servers instead apply `limit` to seeds and expansions
+     together, so a seed can also lose its slot to an expansion; the probe is unchanged), and a seed
+     is lost at the primary pin only through the recency re-weighting and
      adaptive score floor that run over the merged list.
    - **`retrieval_other`**: otherwise (tag gate, time window, ranking, `recall_limit`). Sub-tag
      `time_window` if removing `start`/`end` recovers it.
