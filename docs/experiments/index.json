@@ -1,5 +1,5 @@
 {
-  "artifact_overlay_root": "/Users/jgarturo/Projects/OpenAI/automem-evals/.worktrees/agent-kernel-worker-53c29f42",
+  "artifact_overlay_root": "/Users/jgarturo/Projects/OpenAI/automem-evals.worktrees/graph-value-probe",
   "artifacts": [
     {
       "created_at": "2026-04-17T23:09:40",
@@ -1750,6 +1750,50 @@
     },
     {
       "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/inline-obsolete-20261026/README.md",
+      "title": "Inline obsolete-memory relation comparison"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/inline-obsolete-20261026/SUMMARY.md",
+      "title": "Inline obsolete-memory relation comparison"
+    },
+    {
+      "kind": "artifact",
+      "path": "data/results/inline-obsolete-20261026/manifest.json"
+    },
+    {
+      "kind": "artifact",
+      "path": "data/results/precision-context-20261026/MANIFEST.json"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/precision-context-20261026/README.md",
+      "title": "Controlled context precision diagnostic"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/precision-context-20261026/RECONCILIATION.md",
+      "title": "Precision diagnostic: retrospective review, 2026-11-02"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/precision-context-20261026/SUMMARY.md",
+      "title": "Precision context diagnostic"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/precision-context-20261026/budget_README.md",
+      "title": "Controlled precision budget"
+    },
+    {
+      "created_at": null,
       "kind": "eval-doc",
       "path": "docs/eval/atma-ltp.md",
       "title": "A-TMA / LTP \u2014 state-aware ghost-memory evaluation"
@@ -1765,10 +1809,52 @@
       "kind": "session-note",
       "path": "docs/session_20261022_postmerge_baseline.md",
       "title": "Post-merge baseline: 22 October 2026"
+    },
+    {
+      "created_at": null,
+      "kind": "session-note",
+      "path": "docs/session_20261026_inline_obsolete.md",
+      "title": "Inline obsolete-content suppression \u2014 2026-10-26"
+    },
+    {
+      "created_at": null,
+      "kind": "session-note",
+      "path": "docs/session_20261026_precision_context.md",
+      "title": "Controlled context precision experiment \u2014 2026-10-26"
+    },
+    {
+      "created_at": null,
+      "kind": "eval-doc",
+      "path": "docs/eval/meme.md",
+      "title": "MEME \u2014 multi-entity and evolving memory: Cascade / Absence / Deletion adapter plan"
+    },
+    {
+      "created_at": null,
+      "kind": "eval-doc",
+      "path": "docs/eval/evomembench.md",
+      "title": "EvoMemBench \u2014 self-evolving agent memory: adapter feasibility and CrossEp-Know smoke plan"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/preference-scoring-20261105/REPORT.md",
+      "title": "Blinded preference scoring calibration"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/original-index-20261111/README.md",
+      "title": "Original-text retrieval: isolated diagnostic comparison"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/graph-value-probe-20261111/README.md",
+      "title": "Synthetic graph expansion diagnostic \u2014 2026-11-11"
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-10-30T01:24:33+00:00",
+  "generated_at": "2026-11-13T00:24:21+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -1991,12 +2077,48 @@
   ],
   "prs": [
     {
-      "headRefName": "test/inline-obsolete-baseline",
+      "headRefName": "test/precision-context-ablation",
       "mergedAt": null,
-      "number": 78,
+      "number": 82,
       "state": "OPEN",
+      "title": "test(precision): reconcile context ablation and scoring concerns",
+      "updatedAt": "2026-11-02T13:11:29Z",
+      "url": "https://github.com/verygoodplugins/automem-evals/pull/82"
+    },
+    {
+      "headRefName": "agent/kernel-worker/6f5d2e77",
+      "mergedAt": null,
+      "number": 81,
+      "state": "OPEN",
+      "title": "[preserved] Repo: verygoodplugins/automem-evals. Candidate fingerprint opportunity:automem-g",
+      "updatedAt": "2026-11-01T09:26:29Z",
+      "url": "https://github.com/verygoodplugins/automem-evals/pull/81"
+    },
+    {
+      "headRefName": "agent/kernel-worker/01f6c283",
+      "mergedAt": null,
+      "number": 80,
+      "state": "OPEN",
+      "title": "[preserved] Repo: verygoodplugins/automem-evals. Add a docs-only experiment spec (and a trac",
+      "updatedAt": "2026-10-30T13:20:39Z",
+      "url": "https://github.com/verygoodplugins/automem-evals/pull/80"
+    },
+    {
+      "headRefName": "agent/kernel-worker/53c29f42",
+      "mergedAt": null,
+      "number": 79,
+      "state": "OPEN",
+      "title": "docs(eval): spec Memory Tax raw-history RAG control",
+      "updatedAt": "2026-10-30T02:00:40Z",
+      "url": "https://github.com/verygoodplugins/automem-evals/pull/79"
+    },
+    {
+      "headRefName": "test/inline-obsolete-baseline",
+      "mergedAt": "2026-11-02T13:02:26Z",
+      "number": 78,
+      "state": "MERGED",
       "title": "test(eval): verify inline obsolete suppression against baseline",
-      "updatedAt": "2026-10-26T02:03:22Z",
+      "updatedAt": "2026-11-02T13:02:33Z",
       "url": "https://github.com/verygoodplugins/automem-evals/pull/78"
     },
     {
@@ -2414,7 +2536,7 @@
       "url": "https://github.com/verygoodplugins/automem-evals/pull/1"
     }
   ],
-  "root": "/Users/jgarturo/Projects/OpenAI/automem-evals/.worktrees/agent-kernel-worker-53c29f42",
+  "root": "/Users/jgarturo/Projects/OpenAI/automem-evals.worktrees/precision-context-ablation",
   "schema": "automem-evals.experiment-index.v1",
   "scores": [
     {
@@ -2768,38 +2890,220 @@
       "total_questions": 2
     }
   ],
+  "snapshot_context": {
+    "refresh_scope": [
+      "EXP-PRECISION-CONTEXT-20261026",
+      "EXP-ORIGINAL-TEXT-20261111",
+      "EXP-GRAPH-VALUE-20261111"
+    ],
+    "retained_sections": [
+      "other threads and artifacts",
+      "scores",
+      "worktrees",
+      "prs"
+    ],
+    "retained_snapshot_generated_at": "2026-11-10T14:37:09+00:00"
+  },
   "status_counts": {
     "adopted": 10,
-    "completed": 1,
-    "parked": 5,
+    "completed": 4,
+    "in-progress": 3,
+    "parked": 4,
     "superseded": 1
   },
   "threads": [
     {
-      "artifact_count": 0,
-      "artifact_samples": [],
-      "artifacts": [
-        "docs/experiments/memory-tax-raw-history-rag.md",
-        "runners/memory_tax/**",
-        "data/results/memory-tax/**"
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/graph-value-probe-20261111/README.md"
       ],
-      "branch": "agent/kernel-worker/53c29f42",
-      "decision": "Awaiting owner approval of a Stage 1 canary cap; no paid run authorized. Reuses the #48 controlled-baseline contract. Slices: raw/fused backend, pairing analyzer, cause probes, BEAM switch.",
-      "hypothesis": "AutoMem's write-time processing, lifecycle suppression (t_invalid, INVALIDATED_BY, EVOLVED_INTO) and graph expansion cost answer accuracy versus plain retrieval over the same raw history, and fusing raw-history retrieval with AutoMem recovers part of that cost (He et al., arXiv:2610.34073).",
-      "id": "EXP-MEMORY-TAX",
-      "notes": "Paper figures are the paper's own and must be labelled as paper baselines. Official benchmark claims stay in automem.",
+      "artifacts": [
+        "data/results/graph-value-probe-20261111/README.md",
+        "data/results/graph-value-probe-20261111/aggregate.json",
+        "data/results/graph-value-probe-20261111/paired-fix-aggregate.json",
+        "data/results/graph-value-probe-20261111/final-replay-aggregate.json"
+      ],
+      "branch": "test/graph-value-probe",
+      "decision": "Complete isolated no-judge mini/full benchmarks and record comparisons; independently review scope and limit PRs. Do not infer agent success or general graph value from the combined synthetic replay.",
+      "hypothesis": "Graph expansion can improve linked-fact retrieval within a fixed context budget without returning foreign, stale, or excessive evidence.",
+      "id": "EXP-GRAPH-VALUE-20261111",
+      "notes": "Product fixes: https://github.com/verygoodplugins/automem/pull/287 and https://github.com/verygoodplugins/automem/pull/288. Live paired replay used combined integration 3f9a424 with the exact final PR heads, not either head in isolation. No paid provider calls.",
+      "pr": 99,
+      "related": [
+        "EXP-ORIGINAL-TEXT-20261111",
+        "EXP-NEG-CONTROL",
+        "EXP-CURRENT-STATE"
+      ],
+      "result": "Six synthetic queries across 48 variants: final combined scope and limit heads removed observed tag-respecting inline foreign content (4/24 to 0/24) and limit overflow (4/48 to 0/48); evidence unchanged and all 8 negative variants returned results.",
+      "started": "2026-11-11",
+      "status": "in-progress",
+      "title": "Controlled graph expansion and scope diagnostic",
+      "updated": "2026-11-13",
+      "worktree": "../automem-evals.worktrees/graph-value-probe",
+      "worktree_status": {
+        "state": "not-scanned"
+      }
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/original-index-20261111/README.md"
+      ],
+      "artifacts": [
+        "data/results/original-index-20261111/README.md",
+        "data/results/original-index-20261111/aggregate.json"
+      ],
+      "branch": "test/original-text-index-eval",
+      "decision": "Use explicit legacy trust only in disposable tests; do not infer agent success or production latency. Investigate calibrated abstention and a matched server chunk arm.",
+      "hypothesis": "A separate native original-text index can recover facts lost during summarization without crossing scope or lifecycle boundaries; chunk vectors may improve evidence coverage.",
+      "id": "EXP-ORIGINAL-TEXT-20261111",
+      "notes": "Exploratory public LoCoMo evidence slice and synthetic controls; not an official benchmark score. No paid calls. Candidate 45a2f1d preserves evidence ranks. No-judge full LoCoMo b3 comparison is degraded by two replacement-query timeouts; a clean rerun is required.",
+      "pr": 93,
+      "related": [
+        "EXP-NEG-CONTROL",
+        "EXP-CURRENT-STATE"
+      ],
+      "result": "Matched local fixture: identifier R@5 10/16 to 16/16, LoCoMo all-labelled-evidence@5 58/136 to 62/136; chunk prototype 77/136. Negative queries remained nonempty 16/16; no cross-scope or inactive leakage observed.",
+      "started": "2026-11-11",
+      "status": "completed",
+      "title": "Original-text index versus chunk retrieval diagnostic",
+      "updated": "2026-11-11",
+      "worktree": "../automem-evals.worktrees/original-text-index-eval",
+      "worktree_status": {
+        "state": "not-scanned"
+      }
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "docs/eval/evomembench.md"
+      ],
+      "artifacts": [
+        "docs/eval/evomembench.md"
+      ],
+      "branch": "agent/kernel-worker/c49de4c4",
+      "decision": "Track in issue #90 at medium-low priority: runners/evomembench/ adapter plus a 17-episode CrossEp-Know wiring smoke on a local AutoMem endpoint after an owner-approved cap and a spend-guard path. No vendoring of upstream code or data. InEp-Know FactConsolidation adapter is a separate follow-up.",
+      "hypothesis": "A tag-isolated AutoMem recall/store backend can be wired into the EvoMemBench CrossEp-Know driver without editing the unlicensed upstream tree; supersession (t_invalid, INVALIDATED_BY) can only be credited on the separate InEp-Know FactConsolidation suite.",
+      "id": "EXP-EVOMEMBENCH",
+      "notes": "arXiv 2605.18421 v3 (NeurIPS 2026 E&D). Related: #67, #89, #28 scout note. Candidate: opportunity:automem-graph-rag-research-scout. All benchmark figures are paper-reported or recomputed from upstream-committed files, never AutoMem scores.",
+      "pr": null,
+      "related": [
+        "EXP-MEME"
+      ],
+      "result": "Desk review only. Upstream pinned (commit 3efc221f, no license: treat as no grant); CrossEp-Know data hashed and profiled (884 episodes, 120 contexts, system message identical within each context). Committed no-memory baseline recomputes to 211/884 and disagrees with difficulty_tiers.csv in 49 of 120 contexts. Nothing run against AutoMem; no AutoMem score.",
+      "started": "2026-11-10",
+      "status": "in-progress",
+      "title": "EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan",
+      "updated": "2026-11-10",
+      "worktree": ".worktrees/agent-kernel-worker-c49de4c4",
+      "worktree_status": {
+        "state": "not-scanned"
+      }
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "docs/eval/meme.md"
+      ],
+      "artifacts": [
+        "docs/eval/meme.md",
+        "scripts/benchmarks/meme_wiring_smoke.py",
+        "scripts/benchmarks/test_meme_wiring_smoke.py"
+      ],
+      "branch": "agent/kernel-worker/4a5dd6bc",
+      "decision": "Track adapter work in the MEME issue (pending filing); no paid run until the spend guard supports the paper's models or a non-comparable column is chosen, and the owner approves a cap. Publish per-task accuracy with answerer/judge/cost disclosure only after actual AutoMem runs.",
+      "hypothesis": "Typed AutoMem edges plus t_invalid supersession may deliver the change event or a propagated value in a single retrieval, closing Cascade/Absence/Deletion without Opus-class write-time cost.",
+      "id": "EXP-MEME",
+      "notes": "arXiv 2605.12477 (NeurIPS 2026 E&D). Related: #67, PR #68, #50, #31, #62, #14. Candidate: opportunity:automem-graph-rag-research-scout. Paper figures (Cascade 3%, Absence 1% six-system average; Opus 4.7 MD-flat 20-episode subset) are paper-reported baselines, never AutoMem scores. Not run: upstream harness needs an answering LLM and GPT-4o judge for every system.",
+      "pr": null,
+      "related": [
+        "EXP-CURRENT-STATE",
+        "EXP-MATURATION"
+      ],
+      "result": "Release pinned (code a4f10db1, dataset e14c4e68, MIT code, CC BY 4.0 data); 694 post-change questions verified in the pinned JSON. Deterministic offline wiring smoke passed. Upstream run_agent/judge not run; no AutoMem adapter run or score.",
+      "started": "2026-11-04",
+      "status": "in-progress",
+      "title": "MEME multi-entity and evolving memory: Cascade/Absence/Deletion adapter plan",
+      "updated": "2026-11-04",
+      "worktree": ".worktrees/agent-kernel-worker-4a5dd6bc",
+      "worktree_status": {
+        "state": "not-scanned"
+      }
+    },
+    {
+      "artifact_count": 7,
+      "artifact_samples": [
+        "data/results/precision-context-20261026/MANIFEST.json",
+        "data/results/precision-context-20261026/README.md",
+        "data/results/precision-context-20261026/RECONCILIATION.md",
+        "data/results/precision-context-20261026/SUMMARY.md",
+        "data/results/precision-context-20261026/budget_README.md"
+      ],
+      "artifacts": [
+        "data/results/precision-context-20261026/*",
+        "data/sweep_runs/precision-context-20261026/**",
+        "docs/session_20261026_precision_context.md",
+        "data/results/preference-scoring-20261105/REPORT.md",
+        "data/results/preference-scoring-20261105/AGGREGATE.json"
+      ],
+      "branch": "test/precision-context-ablation",
+      "decision": "Keep retrieval unchanged; validate the scorer with privacy-reviewed synthetic regressions and a fresh holdout before the next matched preference-to-answer experiment.",
+      "hypothesis": "Removing off-label retrieved context may improve preference answer correctness while preserving all retrieved labeled support.",
+      "id": "EXP-PRECISION-CONTEXT-20261026",
+      "notes": "AutoMem#273 merged fe0d5c3; evidence#78 merged cead9f4 after clean refreshed review. Reconciliation used zero provider calls. Total accounted $10.727503350/$20 including retained prior liability; remaining $9.272496650. See RECONCILIATION.md and AUDITED_RESULTS.json; original grades unchanged. Blinded local calibration used no new paid calls; one compound-criterion false positive remains. See the aggregate-only calibration report.",
+      "pr": 82,
+      "related": [
+        "EXP-POSTMERGE-20261022",
+        "EXP-INLINE-OBSOLETE-20261026"
+      ],
+      "result": "All 34 paired cases retrospectively validated for content analysis; original automated receipts remain incomplete. Original judge: preferences 15/30 full vs 18/30 pruned (4 wins/1 loss); miss controls 0/5 both. Scoring inconsistencies prevent a product efficacy claim. Offline blinded calibration: full 23 pass/6 fail/1 ambiguous vs support-only 22/6/2; all five original discordances became both-pass ties.",
+      "started": "2026-10-26",
+      "status": "completed",
+      "title": "Paired support-label context pruning diagnostic",
+      "updated": "2026-11-11",
+      "worktree": "../automem-evals.worktrees/precision-context-ablation",
+      "worktree_status": {
+        "branch": "test/precision-context-ablation",
+        "cleanup_candidate": false,
+        "path": "/Users/jgarturo/Projects/OpenAI/automem-evals.worktrees/precision-context-ablation",
+        "state": "open-pr"
+      }
+    },
+    {
+      "artifact_count": 4,
+      "artifact_samples": [
+        "data/results/inline-obsolete-20261026/README.md",
+        "data/results/inline-obsolete-20261026/SUMMARY.md",
+        "data/results/inline-obsolete-20261026/manifest.json",
+        "docs/session_20261026_inline_obsolete.md"
+      ],
+      "artifacts": [
+        "docs/session_20261026_inline_obsolete.md",
+        "data/results/inline-obsolete-20261026/*",
+        "data/sweep_runs/inline-obsolete-20261026/**"
+      ],
+      "branch": "test/inline-obsolete-baseline",
+      "decision": "Focused fix and evidence merged in automem#273 / evals#78. Precision diagnostic reconciled in EXP-PRECISION-CONTEXT-20261026; calibrate scoring before a retrieval change. Keep #270 and broader #31 work parked.",
+      "hypothesis": "Current-state recall must apply lifecycle suppression to inline relation payloads as well as top-level results, while retaining edge provenance and explicit history access.",
+      "id": "EXP-INLINE-OBSOLETE-20261026",
+      "notes": "Product PR https://github.com/verygoodplugins/automem/pull/273; addresses only the inline obsolete-content leak in #31. Original baseline and API accounting remain unchanged; this verification uses local embeddings and no paid calls. Separate real-store contract probe passed: active inline content preserved, expired content ID-only in current mode, history content retained. All owned test stores removed.",
       "pr": null,
       "related": [
         "EXP-POSTMERGE-20261022",
-        "EXP-BEAM-JUDGED"
+        "EXP-CURRENT-STATE"
       ],
-      "result": "Spec only; no run. Paper code checked 2026-10-30: partially released (hexuan21/MemoryTax @ 179e6a7, naive-RAG reproduction folder is README-only), so the raw-history arm is defined locally.",
-      "started": "2026-10-30",
-      "status": "parked",
-      "title": "Memory Tax: raw-history RAG control for AutoMem",
-      "updated": "2026-10-30",
-      "worktree": null,
-      "worktree_status": null
+      "result": "Matched fresh cold replay: full-envelope graph probes 5/10 -> 10/10; top-k 10/10 both; ForgetEval 234/385 both, zero errors, all 385 inputs and standard-case verdicts unchanged. All five supersede fixture leaks fixed; purge fixtures unchanged.",
+      "started": "2026-10-26",
+      "status": "completed",
+      "title": "Suppress obsolete payloads in inline recall relations",
+      "updated": "2026-10-26",
+      "worktree": "../automem-evals.worktrees/inline-obsolete-baseline",
+      "worktree_status": {
+        "branch": "test/inline-obsolete-baseline",
+        "cleanup_candidate": true,
+        "path": "/Users/jgarturo/Projects/OpenAI/automem-evals.worktrees/inline-obsolete-baseline",
+        "state": "merged"
+      }
     },
     {
       "artifact_count": 5,
@@ -2816,7 +3120,7 @@
         "data/sweep_runs/postmerge-20261022/**"
       ],
       "branch": "test/postmerge-baseline",
-      "decision": "Baseline complete: LongMemEval 85.4% (six-task average 83.60%); LoCoMo 85.10%. Next #31: suppress obsolete inline-relation content, then one controlled precision experiment and matched graph on/off. Keep #270 tracked separately; AMB/BEAM refresh, new adapters, maturation and architecture work stay parked.",
+      "decision": "Baseline complete; inline fix/evidence merged. Precision diagnostic retrospectively reviewed; next calibrate preference scoring. Keep graph comparison, #270, AMB/BEAM refresh, new adapters and architecture parked.",
       "hypothesis": "Merged embedding, lifecycle, enrichment and tag fixes improve write correctness without introducing retrieval regressions; answer-quality impact requires fresh ingestion.",
       "id": "EXP-POSTMERGE-20261022",
       "notes": "Final batch 2026-10-23T02:15:56.210223+00:00: $9.809397650 accounted, $0.073130570 retained ambiguous/reserved, $10.190602350 remaining of original $20; no reset/refund. LoCoMo storage interruption: 497 rows retained unchanged, 260 conversation 42 rows quarantined/rerun; both finalized accepted-window audits passed. Official benchmark metadata stays in automem; exploratory decision here.",
@@ -2831,7 +3135,7 @@
       "started": "2026-10-22",
       "status": "completed",
       "title": "Combined post-merge baseline and lifecycle follow-up",
-      "updated": "2026-10-23",
+      "updated": "2026-10-26",
       "worktree": null,
       "worktree_status": null
     },
@@ -3424,20 +3728,20 @@
     },
     {
       "branch": "test/inline-obsolete-baseline",
-      "cleanup_candidate": false,
+      "cleanup_candidate": true,
       "dirty_entries": 0,
       "head": "4b94988",
       "path": "/Users/jgarturo/Projects/OpenAI/automem-evals.worktrees/inline-obsolete-baseline",
       "pr": {
         "headRefName": "test/inline-obsolete-baseline",
-        "mergedAt": null,
+        "mergedAt": "2026-11-02T13:02:26Z",
         "number": 78,
-        "state": "OPEN",
+        "state": "MERGED",
         "title": "test(eval): verify inline obsolete suppression against baseline",
-        "updatedAt": "2026-10-26T02:03:22Z",
+        "updatedAt": "2026-11-02T13:02:33Z",
         "url": "https://github.com/verygoodplugins/automem-evals/pull/78"
       },
-      "status": "open-pr"
+      "status": "merged"
     },
     {
       "branch": "feat/mem2actbench-pilot",
@@ -3486,10 +3790,35 @@
       "branch": "test/precision-context-ablation",
       "cleanup_candidate": false,
       "dirty_entries": 18,
-      "head": "f6e68b0",
+      "head": "53d6edf",
       "path": "/Users/jgarturo/Projects/OpenAI/automem-evals.worktrees/precision-context-ablation",
-      "pr": null,
-      "status": "in-flight"
+      "pr": {
+        "headRefName": "test/precision-context-ablation",
+        "mergedAt": null,
+        "number": 82,
+        "state": "OPEN",
+        "title": "test(precision): reconcile context ablation and scoring concerns",
+        "updatedAt": "2026-11-02T13:11:29Z",
+        "url": "https://github.com/verygoodplugins/automem-evals/pull/82"
+      },
+      "status": "open-pr"
+    },
+    {
+      "branch": "agent/kernel-worker/01f6c283",
+      "cleanup_candidate": false,
+      "dirty_entries": 0,
+      "head": "c003a3d",
+      "path": "/Users/jgarturo/Projects/OpenAI/automem-evals/.worktrees/agent-kernel-worker-01f6c283",
+      "pr": {
+        "headRefName": "agent/kernel-worker/01f6c283",
+        "mergedAt": null,
+        "number": 80,
+        "state": "OPEN",
+        "title": "[preserved] Repo: verygoodplugins/automem-evals. Add a docs-only experiment spec (and a trac",
+        "updatedAt": "2026-10-30T13:20:39Z",
+        "url": "https://github.com/verygoodplugins/automem-evals/pull/80"
+      },
+      "status": "open-pr"
     },
     {
       "branch": "agent/kernel-worker/082439ff",
@@ -3614,11 +3943,19 @@
     {
       "branch": "agent/kernel-worker/53c29f42",
       "cleanup_candidate": false,
-      "dirty_entries": 2,
-      "head": "f0abc8a",
+      "dirty_entries": 0,
+      "head": "9a269ad",
       "path": "/Users/jgarturo/Projects/OpenAI/automem-evals/.worktrees/agent-kernel-worker-53c29f42",
-      "pr": null,
-      "status": "in-flight"
+      "pr": {
+        "headRefName": "agent/kernel-worker/53c29f42",
+        "mergedAt": null,
+        "number": 79,
+        "state": "OPEN",
+        "title": "docs(eval): spec Memory Tax raw-history RAG control",
+        "updatedAt": "2026-10-30T02:00:40Z",
+        "url": "https://github.com/verygoodplugins/automem-evals/pull/79"
+      },
+      "status": "open-pr"
     },
     {
       "branch": "agent/kernel-worker/5d7d2e96",
@@ -3688,6 +4025,23 @@
       "path": "/Users/jgarturo/Projects/OpenAI/automem-evals/.worktrees/agent-kernel-worker-6937fb10",
       "pr": null,
       "status": "in-flight"
+    },
+    {
+      "branch": "agent/kernel-worker/6f5d2e77",
+      "cleanup_candidate": false,
+      "dirty_entries": 0,
+      "head": "384057f",
+      "path": "/Users/jgarturo/Projects/OpenAI/automem-evals/.worktrees/agent-kernel-worker-6f5d2e77",
+      "pr": {
+        "headRefName": "agent/kernel-worker/6f5d2e77",
+        "mergedAt": null,
+        "number": 81,
+        "state": "OPEN",
+        "title": "[preserved] Repo: verygoodplugins/automem-evals. Candidate fingerprint opportunity:automem-g",
+        "updatedAt": "2026-11-01T09:26:29Z",
+        "url": "https://github.com/verygoodplugins/automem-evals/pull/81"
+      },
+      "status": "open-pr"
     },
     {
       "branch": "agent/kernel-worker/7271d230",
