@@ -1,5 +1,31 @@
 [
   {
+    "id": "EXP-DECAY-BATCHING-20261227",
+    "title": "Grouped decay writes on a fixed synthetic graph",
+    "status": "completed",
+    "hypothesis": "Prefetching degrees and batching writes can preserve scores while reducing the cost of a decay pass.",
+    "result": "On 2,500 synthetic records, stock took 22.19 s and the grouped median took 2.68 s. A second trial took 25.07 s and 2.66 s respectively. Graph scores agreed exactly and vector payloads agreed within 0.000001.",
+    "decision": "Keep the prototype isolated. Check eligibility, failures, retries, concurrent edits and retrieval parity on more varied graphs before considering a product change.",
+    "started": "2026-12-27",
+    "updated": "2026-12-27",
+    "artifacts": [
+      "docs/session_controlled-retrieval.md",
+      "experiments/decay_batching/README.md",
+      "experiments/decay_batching/replay-cost.html",
+      "experiments/decay_batching/observed/timing.json",
+      "experiments/decay_batching/observed/comparison.json",
+      "experiments/decay_batching/observed/verification/timing.json",
+      "experiments/decay_batching/observed/verification/comparison.json"
+    ],
+    "branch": "codex/local-lifecycle-pilot",
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-LIFECYCLE-PILOT-20261227"
+    ],
+    "notes": "Two small synthetic trials on a four-CPU quota. Annual replay time is a projection. No LLM inference or private corpus."
+  },
+  {
     "id": "EXP-LIFECYCLE-PILOT-20261227",
     "title": "Expiry, durable details and recovery of source briefings",
     "status": "completed",

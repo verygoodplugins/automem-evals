@@ -2,7 +2,7 @@
 
 Historical AMB snapshot: LoCoMo, PersonaMem, BEAM-100K values retained from the index generated 2026-06-22T20:26:29+00:00 because the raw archives are unavailable. These are historical values, not fresh AMB results. Source: origin/main@35fa73d, docs/experiments/index.json; full source commit/hash recorded per retained row in index.json.
 
-Generated: `2026-12-27T15:13:31+00:00`
+Generated: `2026-12-27T16:57:27+00:00`
 
 Refresh with `python3 data/results/postmerge-20261022/refresh_dashboard.py`.
 Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
@@ -17,6 +17,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 - `EXP-GRAPH-VALUE-20261111` **Controlled graph expansion and scope diagnostic** - `in-progress`; Graph expansion can improve linked-fact retrieval within a fixed context budget without returning foreign, stale, or excessive evidence. Decision: Complete isolated no-judge mini/full benchmarks and record comparisons; independently review scope and limit PRs. Do not infer agent success or general graph value from the combined synthetic replay. Artifacts: 1. Updated: `2026-11-13`.
 - `EXP-EVOMEMBENCH` **EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan** - `in-progress`; A tag-isolated AutoMem recall/store backend can be wired into the EvoMemBench CrossEp-Know driver without editing the unlicensed upstream tree; supersession (t_invalid, INVALIDATED_BY) can only be credited on the separate InEp-Know FactConsolidation suite. Decision: Track in issue #90 at medium-low priority: runners/evomembench/ adapter plus a 17-episode CrossEp-Know wiring smoke on a local AutoMem endpoint after an owner-approved cap and a spend-guard path. No vendoring of upstream code or data. InEp-Know FactConsolidation adapter is a separate follow-up. Artifacts: 1. Updated: `2026-11-10`.
 - `EXP-MEME` **MEME multi-entity and evolving memory: Cascade/Absence/Deletion adapter plan** - `in-progress`; Typed AutoMem edges plus t_invalid supersession may deliver the change event or a propagated value in a single retrieval, closing Cascade/Absence/Deletion without Opus-class write-time cost. Decision: Track adapter work in the MEME issue (pending filing); no paid run until the spend guard supports the paper's models or a non-comparable column is chosen, and the owner approves a cap. Publish per-task accuracy with answerer/judge/cost disclosure only after actual AutoMem runs. Artifacts: 1. Updated: `2026-11-04`.
+- `EXP-DECAY-BATCHING-20261227` **Grouped decay writes on a fixed synthetic graph** - `completed`; Prefetching degrees and batching writes can preserve scores while reducing the cost of a decay pass. Decision: Keep the prototype isolated. Check eligibility, failures, retries, concurrent edits and retrieval parity on more varied graphs before considering a product change. Artifacts: 1. Updated: `2026-12-27`.
 - `EXP-LIFECYCLE-PILOT-20261227` **Expiry, durable details and recovery of source briefings** - `completed`; Saving durable facts separately can preserve evidence while expired daily records leave current recall. Decision: Measure extraction quality and history recovery on private, independent restores before changing defaults. Artifacts: 1. Updated: `2026-12-27`.
 - `EXP-SELECTIVE-RANK-20261227` **Selective context enrichment and answer reranking** - `completed`; Restoring only relevant dates and speakers can retain useful evidence. Verifier selection between two drafts may improve generated answers without additional refusals. Decision: Keep defaults unchanged. Prior packing remains the reference. Test prompt selection and verifier discrimination on new histories before paying for two drafts. Artifacts: 1. Updated: `2026-12-27`.
 - `EXP-AWARE-READER-20261226` **Speaker and time context with answer-level verification** - `completed`; Preserving dialogue headers may improve answers. Scoring the actual draft against visible passages may identify unsupported answers while limiting false abstentions. Decision: Keep defaults unchanged. Retain the prior packer as an experimental reference. Test compact headers and draft ranking on new histories. Artifacts: 1. Updated: `2026-12-26`.
@@ -44,6 +45,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ```mermaid
 flowchart LR
+  EXP_DECAY_BATCHING_20261227["EXP-DECAY-BATCHING-20261227: Grouped decay writes on a fixed synthetic graph"]
   EXP_LIFECYCLE_PILOT_20261227["EXP-LIFECYCLE-PILOT-20261227: Expiry, durable details and recovery of source briefings"]
   EXP_SELECTIVE_RANK_20261227["EXP-SELECTIVE-RANK-20261227: Selective context enrichment and answer reranking"]
   EXP_AWARE_READER_20261226["EXP-AWARE-READER-20261226: Speaker and time context with answer-level verification"]
@@ -74,6 +76,7 @@ flowchart LR
   EXP_WRIT["EXP-WRIT: WRIT adapter diagnostics"]
   EXP_MATURATION["EXP-MATURATION: Memory maturation evaluation concept"]
   EXP_ORPHAN_FAMA_MEMORA_RELCHAIN["EXP-ORPHAN-FAMA-MEMORA-RELCHAIN: Undocumented FAMA, Memora, and relation-chain result clusters"]
+  EXP_DECAY_BATCHING_20261227 --> EXP_LIFECYCLE_PILOT_20261227
   EXP_LIFECYCLE_PILOT_20261227 --> EXP_SELECTIVE_RANK_20261227
   EXP_SELECTIVE_RANK_20261227 --> EXP_AWARE_READER_20261226
   EXP_AWARE_READER_20261226 --> EXP_PACKING_ABSTENTION_20261226

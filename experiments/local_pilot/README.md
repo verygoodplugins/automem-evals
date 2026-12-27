@@ -1,10 +1,41 @@
 # Local AutoMem evaluation pilot
 
-[Team kickoff](KICKOFF.md) · [Synthetic lifecycle diagnostics](../lifecycle/README.md) · [Controlled graph and reader results](../../data/results/controlled/README.md) · [Earlier experiment guide](../controlled/README.md)
+[Team kickoff](KICKOFF.md) · [Infrastructure handoff](INFRASTRUCTURE.md) · [Decay prototype](../decay_batching/README.md) · [Replay calculator](../decay_batching/replay-cost.html) · [Synthetic controls](../lifecycle/README.md) · [Earlier findings](../../data/results/controlled/README.md)
 
-**Start with two identical restores.** If the same query produces different evidence on two unchanged copies, measure that variation before attributing a difference to a new policy.
+**Goal** — Replay a year of 5,000 growing memories under three decay policies while keeping ordinary recall free of generative model calls. Investigate whether a repeat run with cached inference can finish within two hours. Measure that target end to end. The [calculator](../decay_batching/replay-cost.html) covers model work and decay only.
 
-This branch includes a read-only inventory, fictional labeling examples, the earlier research code and aggregate results, and two reproducible lab exports. The private sampler, exact client replay, snapshot parity checks, judge calibration and full historical clock are local team tasks. No production backup, traces, model weights, secrets, hosted jobs or automatic PR benchmarks are included.
+**Available now** — A read-only trace inventory, fictional labels, controlled research exports, synthetic lifecycle tests, a grouped-write prototype, recorded timings and an offline calculator. Private history, the complete simulation clock, persistent inference cache, worker, full client replay, judge calibration, cloud lab and CI integration still need local work.
+
+## Three implementation priorities
+
+Build these concurrently. The infrastructure agent can prepare a synthetic-only CPU lab independently. Start two unchanged, unpatched restores for real-data comparisons. Record both production-equivalent settings and stock settings when they differ.
+
+### 1. Accelerate the historical clock
+
+* Replay recorded events in availability order with a deterministic tie breaker. Include writes, edits, invalidations, edges, actual user accesses, deletions and changes to worker settings. Carry original timestamps and time zones separately from first availability. No future content, graph edges or summaries may enter earlier decisions.
+* Advance to the next event or due job. Use the same virtual clock for retrieval, relative dates, enrichment cutoffs, expiration, access freshness, cache buckets, scoring and job eligibility. The existing patch advances consolidation only. Keep real elapsed time for instrumentation, transport timeouts and job leases. Probes must not reinforce memories.
+* Match the configured scheduler's startup, first runs, empty periods, disabled jobs and ordering. The [pinned defaults](https://github.com/verygoodplugins/automem/blob/db9150a52d4ff1bb4bc2d9b9e1d3d7b1cd0eb9fb/automem/config.py#L30-L91) check every minute, decay daily, discover associations weekly and cluster every 30 days. Forgetting and identity synthesis default to off. Read the actual settings before replay. A tick does not imply a full pass. Verify the scheduled decay importance threshold and effective decay rate reach the scorer. The manual route can use different defaults.
+* First simulate 30 days with updates across midnight, a late arrival, a relative-date query and an invalidated fact. Compare a short stepped reference against event jumps. Checkpoint pending events, job cursors, random state, graph/vector snapshot IDs, worker receipts and the simulated time. Resume mid-run and compare state, due-job counts and recall evidence against an uninterrupted run. Expand to 365 days only after parity. Label missing access histories and reconstructed events.
+
+### 2. Cache complete model results and share the local model
+
+* Begin with the existing local Qwen service through oMLX and Splash. Pin the exact build, model files, prompt template, decoding settings, reasoning budget and tokenizer. Start with one background request in flight. Voice and interactive work have priority, followed by ordinary maintenance, then experiments. Pause admission under interactive load or memory pressure. Measure time to first token, voice latency, queue depth, evictions and sustained throughput. Do not silently load a second model.
+* Cache validated outputs persistently. Partition by authorized dataset and scope. Key by the canonical request, operation and schema version, model revision, rendered prompt, source revision, included neighborhood, time-dependent inputs, tool definitions and sampling configuration including seed. Cache hits must never cross a privacy boundary. Reuse an output across policy arms only when those inputs agree. Preserve stochastic repeats as separate samples. A prompt cache alone cannot skip generation.
+* Have a local worker pull jobs, acknowledge completed work durably and retry expired leases without applying duplicate results. Keep model endpoints local. A dependent simulated event waits for its result. Make retry, invalid output and unavailable-model behavior explicit. See [the handoff contract](INFRASTRUCTURE.md#handshake-with-local-inference).
+* Show that an identical warm rerun performs zero new inference for cacheable requests, edits and changed neighbors invalidate affected work, a disconnect causes no duplicate writes, and interactive service remains usable. Compare against an idle baseline and report degradation before increasing concurrency. Use independent human or model calibration for generated memories.
+
+### 3. Verify batched maintenance against stock
+
+* Reproduce [the fixed-clock comparison and stock sizing trial](../decay_batching/README.md) before adapting the prototype. Measure database operations, peak memory, throughput, total elapsed time and score agreement. Keep the comparison separate from retrieval quality experiments.
+* Add sparse and dense graphs, mixed importance, expired and archived records, partial final batches and parallel edits. Compare eligible IDs, every graph score, vector payloads and rendered retrieval results. Inject a failed vector batch and prove a retry reconciles both stores. Report any changed ordering, skipped writes or divergent state. Keep the original path available.
+* First use the prototype to test a performance hypothesis. Any product change belongs in a separately reviewed AutoMem patch. A speedup on a single synthetic chain does not establish safety on a live store.
+
+## Integrated trial
+
+1. **Establish parity.** Run the same 10–20 development requests on identical restores, then compare the clock, worker and write paths individually. See [baseline details](#build-the-baseline).
+2. **Measure quality.** Run the briefing experiment below and compare three explicit rate configurations, including an unchanged reference. Keep everything else fixed within each comparison. Verify stored scores differ on a positive control before interpreting null results. [Relevance weight defaults to zero](https://github.com/verygoodplugins/automem/blob/db9150a52d4ff1bb4bc2d9b9e1d3d7b1cd0eb9fb/automem/utils/scoring.py#L255-L268). Test a nonzero relevance weight or retention threshold as a separately labeled experiment so a rate change has an observable path to the outcome.
+3. **Measure time.** Report a cold preparation run, a repeated run with saved model results and a deliberately changed request. Distinguish wall time from summed work. Include ingestion, embeddings, every maintenance job, replay, reader and judge time, pending work, peak CPU/RAM, token totals, cache hits, failures and spend. Never skip a scheduled job to meet the two-hour target.
+4. **Report.** Record revisions, effective settings, a private snapshot reference, event coverage, assumptions, per-stage timings and paired evidence metrics. Compare representative traffic separately from known failure cases. Reserve the sealed set for finalists. Validate any published benchmark result using the required reader and judge configuration.
 
 ## Inventory explicit requests
 
@@ -41,12 +72,13 @@ Freeze the responses first. Give the judge the pre-call intent, evaluation time,
 
 Record the model build, quantization, prompt, context length, truncation policy and decoding settings. Compare against human judgments on about 20 examples before relying on aggregate preferences. Measure order sensitivity. Use a second model or human review when the first model also produces summaries or tags. On a subset, give a fixed downstream reader each packet and independently assess correctness, support and abstention. Report paired wins, losses, ties and uncertainty by session. Keep generation out of serving recall.
 
-## Experiment order
+## Quality experiments after baseline parity
 
 1. Hold the graph and encoder policy fixed. Cross next-day expiration via `t_invalid` with extracting a durable, source-linked fact. First use reviewed notes to estimate potential, then score real extraction separately. Check history recovery, obsolete neighbors and retained facts. Keep original sources. Expired records may still consume retrieval work.
 2. Re-embed the same IDs and text in separate collections. Test direct search, then a fixed graph, then regenerated inferred semantic edges. Calibrate thresholds per encoder on development cases. Inspect the same neighborhoods and score useful, missing, mistyped and reversed links.
 3. Separate writer tags, spaCy entities, rule-based classification and typed relationships. Test scheduled corrections with original metadata, cited spans, versioning and an option to abstain. Preserve access boundaries. Compare recall impact and background cost.
-4. Replay availability, edits, invalidations, edges, user access and scheduled work on one clock. Advance relative-date parsing and retrieval along with jobs. Keep probes from counting as user access. An old request against today's snapshot measures present-day behavior. Creation time cannot undo later edits or graph changes. Use as-of snapshots or versioned events for historical claims. Label incomplete histories as reconstructions.
+
+Use as-of snapshots or versioned events for historical claims. An old request against today's snapshot measures present-day behavior. Creation time cannot undo later edits or graph changes.
 
 ## Reproduce the earlier experiments
 

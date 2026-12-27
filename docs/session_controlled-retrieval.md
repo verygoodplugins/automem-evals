@@ -9,6 +9,10 @@ public-data canary and original synthetic probes. It consumes no paid API budget
 
 The [lifecycle controls](../experiments/lifecycle/README.md) isolate decay, expiry, extraction, graph formation and response formatting. Keeping a handwritten fact and expiring its briefing recovered all five current answers, unique details and historical originals in the top five. Expiry alone hid every unique detail on current requests. The [private pilot](../experiments/local_pilot/README.md) tests whether this survives automatic extraction on a representative workload. The controlled trials do not establish production performance.
 
+## Decay batching follow-up
+
+The [synthetic decay probe](../experiments/decay_batching/README.md) measures one maintenance pass with a cold relationship cache. Prefetching counts and grouping writes preserved every graph and vector score within the stated tolerances on a 2,500-record chain. The [offline calculator](../experiments/decay_batching/replay-cost.html) separates this projection from inference work. The next steps are the [clock, result cache and batching safety tests](../experiments/local_pilot/README.md#three-implementation-priorities). The [CPU lab](../experiments/local_pilot/INFRASTRUCTURE.md) can start independently on public fixtures.
+
 ## Integration references
 
 - #49 supplies the MemDelta schema, BEAM ablation flags and write accounting. #79

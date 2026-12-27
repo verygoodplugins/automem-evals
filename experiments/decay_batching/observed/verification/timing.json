@@ -1,0 +1,38 @@
+[
+  {
+    "n": 500,
+    "duration_s": 4.618614819002687,
+    "memories_per_second": 108.25756630382239,
+    "pass_number": 1
+  },
+  {
+    "n": 500,
+    "duration_s": 5.027433489005489,
+    "memories_per_second": 99.45432417822168,
+    "pass_number": 2
+  },
+  {
+    "n": 2500,
+    "duration_s": 21.31761840300169,
+    "memories_per_second": 117.27388832741187,
+    "pass_number": 1
+  },
+  {
+    "n": 2500,
+    "duration_s": 18.45389086400246,
+    "memories_per_second": 135.4727855726451,
+    "pass_number": 2
+  },
+  {
+    "n": 5000,
+    "duration_s": 49.21560236499499,
+    "memories_per_second": 101.59379870876663,
+    "pass_number": 1
+  },
+  {
+    "n": 5000,
+    "duration_s": 47.55095469200023,
+    "memories_per_second": 105.1503599115157,
+    "pass_number": 2
+  }
+]

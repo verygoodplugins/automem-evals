@@ -1902,7 +1902,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-12-27T15:13:31+00:00",
+  "generated_at": "2026-12-27T16:57:27+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -2950,7 +2950,8 @@
       "EXP-PACKING-ABSTENTION-20261226",
       "EXP-AWARE-READER-20261226",
       "EXP-SELECTIVE-RANK-20261227",
-      "EXP-LIFECYCLE-PILOT-20261227"
+      "EXP-LIFECYCLE-PILOT-20261227",
+      "EXP-DECAY-BATCHING-20261227"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -2962,12 +2963,43 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 12,
+    "completed": 13,
     "in-progress": 3,
     "parked": 4,
     "superseded": 1
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "docs/session_controlled-retrieval.md"
+      ],
+      "artifacts": [
+        "docs/session_controlled-retrieval.md",
+        "experiments/decay_batching/README.md",
+        "experiments/decay_batching/replay-cost.html",
+        "experiments/decay_batching/observed/timing.json",
+        "experiments/decay_batching/observed/comparison.json",
+        "experiments/decay_batching/observed/verification/timing.json",
+        "experiments/decay_batching/observed/verification/comparison.json"
+      ],
+      "branch": "codex/local-lifecycle-pilot",
+      "decision": "Keep the prototype isolated. Check eligibility, failures, retries, concurrent edits and retrieval parity on more varied graphs before considering a product change.",
+      "hypothesis": "Prefetching degrees and batching writes can preserve scores while reducing the cost of a decay pass.",
+      "id": "EXP-DECAY-BATCHING-20261227",
+      "notes": "Two small synthetic trials on a four-CPU quota. Annual replay time is a projection. No LLM inference or private corpus.",
+      "pr": null,
+      "related": [
+        "EXP-LIFECYCLE-PILOT-20261227"
+      ],
+      "result": "On 2,500 synthetic records, stock took 22.19 s and the grouped median took 2.68 s. A second trial took 25.07 s and 2.66 s respectively. Graph scores agreed exactly and vector payloads agreed within 0.000001.",
+      "started": "2026-12-27",
+      "status": "completed",
+      "title": "Grouped decay writes on a fixed synthetic graph",
+      "updated": "2026-12-27",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [

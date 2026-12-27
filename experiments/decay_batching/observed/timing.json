@@ -1,0 +1,38 @@
+[
+  {
+    "n": 500,
+    "pass_number": 1,
+    "duration_s": 3.0294441989972256,
+    "memories_per_second": 165.046776621766
+  },
+  {
+    "n": 500,
+    "pass_number": 2,
+    "duration_s": 2.39634703000047,
+    "memories_per_second": 208.65091480506558
+  },
+  {
+    "n": 2500,
+    "pass_number": 1,
+    "duration_s": 14.142701099997794,
+    "memories_per_second": 176.76962712592362
+  },
+  {
+    "n": 2500,
+    "pass_number": 2,
+    "duration_s": 20.838327634999587,
+    "memories_per_second": 119.97123971700378
+  },
+  {
+    "n": 5000,
+    "pass_number": 1,
+    "duration_s": 38.37433529999544,
+    "memories_per_second": 130.29541647853884
+  },
+  {
+    "n": 5000,
+    "pass_number": 2,
+    "duration_s": 32.66910591499618,
+    "memories_per_second": 153.0497961287896
+  }
+]
