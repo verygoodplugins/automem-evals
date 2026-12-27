@@ -1,0 +1,6 @@
+defrev_summarize lines=    3121 key_leak_lines=0 summarized=0 autosum=0 did_not_reduce=0 sum_failed=0 openai_chat_http=0 voyage_http=414 circuit_open=0 error_lines=4
+defrev_summarize_b lines=    4007 key_leak_lines=0 summarized=225 autosum=225 did_not_reduce=0 sum_failed=0 openai_chat_http=225 voyage_http=536 circuit_open=0 error_lines=4
+defrev_summarize_a2 lines=    3118 key_leak_lines=0 summarized=0 autosum=0 did_not_reduce=0 sum_failed=0 openai_chat_http=0 voyage_http=414 circuit_open=0 error_lines=4
+defrev_summarize_b2 lines=    4013 key_leak_lines=0 summarized=225 autosum=225 did_not_reduce=0 sum_failed=0 openai_chat_http=225 voyage_http=539 circuit_open=0 error_lines=4
+defrev_summarize_local_a lines=    2941 key_leak_lines=0 summarized=0 autosum=0 did_not_reduce=0 sum_failed=0 openai_chat_http=0 voyage_http=0 circuit_open=0 error_lines=2
+defrev_summarize_local_b lines=    3460 key_leak_lines=0 summarized=225 did_not_reduce=0 sum_failed=0 openai_chat_http=225 voyage_http=0

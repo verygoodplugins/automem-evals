@@ -1,0 +1,73 @@
+# run5-embed: keyless FastEmbed arm. One file, two compose projects:
+#   ARM_VECTOR_SIZE=768  API_PORT=8440 QDRANT_PORT=6440 QDRANT_GRPC_PORT=6441 FALKOR_PORT=6490 FALKOR_UI_PORT=3440 ARM_CPUSET=0-7  docker compose -p defrev_bge768  -f compose.yml up -d
+#   ARM_VECTOR_SIZE=1024 API_PORT=8441 QDRANT_PORT=6442 QDRANT_GRPC_PORT=6443 FALKOR_PORT=6491 FALKOR_UI_PORT=3441 ARM_CPUSET=8-15 docker compose -p defrev_bge1024 -f compose.yml up -d
+# Image built from automem develop 8bb8b2f (detached worktree defrev-run5-embed).
+services:
+  falkordb:
+    image: falkordb/falkordb:v4.20.7
+    ports:
+      - "127.0.0.1:${FALKOR_PORT}:6379"
+      - "127.0.0.1:${FALKOR_UI_PORT}:3000"
+    volumes:
+      - falkordb_data:/data
+    environment:
+      - REDIS_ARGS=--save 60 1 --appendonly yes --appendfsync everysec
+      - FALKORDB_DATA_PATH=/data
+      - REDIS_PASSWORD=
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.11.3
+    ports:
+      - "127.0.0.1:${QDRANT_PORT}:6333"
+      - "127.0.0.1:${QDRANT_GRPC_PORT}:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  flask-api:
+    image: defrev-run5-embed-api:8bb8b2f
+    cpuset: "${ARM_CPUSET}"
+    ports:
+      - "127.0.0.1:${API_PORT}:8001"
+    environment:
+      PORT: "8001"
+      FALKORDB_HOST: falkordb
+      FALKORDB_PORT: "6379"
+      FALKORDB_PASSWORD: ""
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ""
+      QDRANT_ENSURE_PAYLOAD_INDEXES: "true"
+      AUTOMEM_API_TOKEN: test-token
+      ADMIN_API_TOKEN: test-admin-token
+      # Keyless: no paid embedding / LLM provider can be selected.
+      OPENAI_API_KEY: ""
+      VOYAGE_API_KEY: ""
+      OPENAI_BASE_URL: ""
+      EMBEDDING_PROVIDER: local
+      VECTOR_SIZE: "${ARM_VECTOR_SIZE}"
+      VECTOR_SIZE_AUTODETECT: "true"
+      AUTOMEM_MODELS_DIR: /root/.config/automem/models
+      # Consolidation pinned off for the run.
+      CONSOLIDATION_DECAY_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_CREATIVE_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_CLUSTER_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_FORGET_INTERVAL_SECONDS: "0"
+      IDENTITY_SYNTHESIS_ENABLED: "false"
+      # Match the 2026-11-13 BEAM sweep: no inline enrichment mutating data during scoring.
+      JIT_ENRICHMENT_ENABLED: "false"
+    depends_on:
+      falkordb:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    volumes:
+      - fastembed_models:/root/.config/automem/models
+
+volumes:
+  falkordb_data:
+  qdrant_data:
+  fastembed_models:

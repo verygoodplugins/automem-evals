@@ -1,0 +1,45 @@
+# One isolated stack per arm. Image built from automem develop HEAD (tag set by caller).
+# Only the API publishes a host port (loopback). Keys come from an env file holding
+# OPENAI_API_KEY and VOYAGE_API_KEY only (never the full server .env).
+services:
+  falkordb:
+    image: falkordb/falkordb:v4.20.7
+  qdrant:
+    image: qdrant/qdrant:v1.11.3
+  api:
+    image: ${DEFREV_IMAGE}
+    command: ["python", "/experiment/server.py"]
+    depends_on: [falkordb, qdrant]
+    ports:
+      - "127.0.0.1:${DEFREV_API_PORT}:8001"
+    env_file:
+      - ${DEFREV_KEYS_FILE}
+    volumes:
+      - ../server.py:/experiment/server.py:ro
+      - ${DEFREV_MODELS_DIR}:/experiment/models:ro
+    environment:
+      PORT: "8001"
+      FALKORDB_HOST: falkordb
+      FALKORDB_PORT: "6379"
+      FALKORDB_GRAPH: memories
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: memories
+      AUTOMEM_API_TOKEN: defrev-local-token
+      ADMIN_API_TOKEN: defrev-local-admin
+      EMBEDDING_PROVIDER: ${DEFREV_EMBEDDING_PROVIDER}
+      VECTOR_SIZE: ${DEFREV_VECTOR_SIZE}
+      AUTOMEM_MODELS_DIR: /experiment/models
+      MEMORY_AUTO_SUMMARIZE: ${DEFREV_AUTO_SUMMARIZE}
+      CONSOLIDATION_DECAY_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_CREATIVE_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_CLUSTER_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_FORGET_INTERVAL_SECONDS: "0"
+      IDENTITY_SYNTHESIS_ENABLED: "false"
+      JIT_ENRICHMENT_ENABLED: "false"
+      RECALL_ADAPTIVE_FLOOR: "false"
+      HF_HUB_OFFLINE: ${DEFREV_HF_OFFLINE:-0}
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${DEFREV_SUBNET}

@@ -1,0 +1,29 @@
+# defrev run4-gate-bge: keyless FastEmbed stack, project defrev_bge_gate
+services:
+  falkordb:
+    ports: !override
+      - "127.0.0.1:6480:6379"
+      - "127.0.0.1:3430:3000"
+  qdrant:
+    ports: !override
+      - "127.0.0.1:6430:6333"
+  flask-api:
+    ports: !override
+      - "127.0.0.1:8430:8001"
+    environment:
+      EMBEDDING_PROVIDER: "local"
+      VECTOR_SIZE: "768"
+      VECTOR_SIZE_AUTODETECT: "false"
+      VOYAGE_API_KEY: ""
+      OPENAI_API_KEY: ""
+      OPENAI_BASE_URL: ""
+      RECALL_RELEVANCE_GATE: "${ARM_GATE:?set ARM_GATE}"
+      RECALL_RECENCY_BIAS: "off"
+      JIT_ENRICHMENT_ENABLED: "false"
+      SYNC_AUTO_REPAIR: "false"
+      CONSOLIDATION_DECAY_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_CREATIVE_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_CLUSTER_INTERVAL_SECONDS: "0"
+      CONSOLIDATION_FORGET_INTERVAL_SECONDS: "0"
+      IDENTITY_SYNTHESIS_ENABLED: "false"
+      FLASK_DEBUG: "0"

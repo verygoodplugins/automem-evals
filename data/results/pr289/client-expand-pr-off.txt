@@ -1,0 +1,5 @@
+ruleset=bare_tag_1m_v2  scenarios=graph_expansion_v1
+scenario                     server_hits    +client_exp_hits   expanded_added  
+EXP-TP-RATE                  1/1            1/1                +0 (of 0 expanded)
+EXP-TP-AUTH-WITH-GENERIC     3/5            3/5                +0 (of 0 expanded)
+EXP-TP-OBSERVABILITY         1/1            1/1                +0 (of 0 expanded)

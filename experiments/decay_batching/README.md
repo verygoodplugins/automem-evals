@@ -14,9 +14,16 @@ source .venv-decay/bin/activate
 python -m pip install -r experiments/decay_batching/requirements.txt
 bash experiments/decay_batching/run.sh compare
 bash experiments/decay_batching/run.sh timing
+bash experiments/decay_batching/run.sh validate --keepalive
 ```
 
 The [launcher](run.sh) exports committed source into a fresh trial directory under `TMPDIR` or `/tmp`. It prints the path and starts a random Compose project on ephemeral loopback ports. Cleanup removes only that project's containers and volumes. Each successful trial writes its own `comparison.json` or `timing.json`. Copy the reports somewhere persistent before temporary storage is recycled. The committed `observed/` files remain unchanged.
+
+The [mixed-fixture checks](validate.py) write `validation.json`. Each mode accepts an optional `--keepalive` argument to reuse one HTTP connection to Qdrant on loopback. Keep that setting identical across the arms of a comparison. The default retains the original transport. Inspect the first warning on failure and discard the trial. A successful stock return alone cannot establish that the stores agree.
+
+## Local replication and safety
+
+The [Apple Silicon replication](observed/local-arm64/README.md) measured a **10.3×** speedup on the original synthetic chain. The sparse and dense checks also matched all eligible IDs, scores, vector payloads and rendered search packets on idle stores. In both fixtures a second writer exposed two stale scores even though the stores agreed. Keep grouping restricted to isolated replay with exclusive writes and verified retries.
 
 ## Measurements from 27 December 2026
 
@@ -32,7 +39,7 @@ When the packaged launcher was [rerun](observed/verification/comparison.json), t
 
 The [probe](probe.py) seeds indexed IDs, a chain of n−1 relationships, equal importance above the filter and placeholder 1,024-dimensional vectors. It clears the relationship cache between passes. Timing includes database operations and excludes setup and verification. The original host had a four-CPU quota. Comparison order is grouped, stock, grouped, grouped. Every comparison resets initial scores and freezes the scoring instant. The prototype prefetches relationship counts and buffers updates in groups of 128, including the final partial group. It reuses the scorer and intercepts the pinned graph write query. Run on a quiescent synthetic store only.
 
-Before using the idea in the product, test skipped and archived records, unlinked nodes, multiple edges, concurrent edits, partial writes and retry recovery. Randomize timing order, repeat both arms and compare scores, eligibility and retrieval outcomes. This prototype provides no atomicity across the two stores.
+The [mixed-fixture checks](observed/local-arm64/README.md#failure-boundaries) exercise skipped and archived records, unlinked nodes, multiple edges, concurrent edits, partial writes and retry recovery. This prototype provides no atomicity across the two stores.
 
 ## Use the calculator
 

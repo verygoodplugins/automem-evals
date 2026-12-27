@@ -1,0 +1,2 @@
+defrev_bge768-flask-api-1	0.02%	854.4MiB / 105.9GiB
+defrev_bge1024-flask-api-1	0.49%	2.796GiB / 105.9GiB

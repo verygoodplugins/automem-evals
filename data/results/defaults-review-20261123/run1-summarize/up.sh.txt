@@ -1,0 +1,6 @@
+#!/bin/bash
+# usage: up.sh PROJECT PORT SUMMARIZE PROVIDER VSIZE
+set -e
+export DEFREV_IMAGE=defrev-summarize-api:8bb8b2f DEFREV_KEYS_FILE=/private/tmp/claude-501/-Users-jgarturo--claude-spares-spare-kCByAi/1e935231-fcf2-4cf4-ade3-601c9df8d07d/scratchpad/keys.env DEFREV_MODELS_DIR=$HOME/.config/automem/models
+export DEFREV_SUBNET=$6 DEFREV_API_PORT=$2 DEFREV_AUTO_SUMMARIZE=$3 DEFREV_EMBEDDING_PROVIDER=$4 DEFREV_VECTOR_SIZE=$5
+docker compose -p $1 -f /Users/jgarturo/Projects/OpenAI/automem-evals/.worktrees/defrev-run1-summarize/experiments/original_index_eval/summarize_ab/compose.yaml up -d

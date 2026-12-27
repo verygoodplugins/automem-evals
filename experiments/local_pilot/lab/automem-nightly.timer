@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily pinned synthetic recall lab
+ConditionUser=lab-cpu
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 UTC
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

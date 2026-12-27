@@ -1,0 +1,24 @@
+== base_q verification 2026-11-23T02:47:20Z
+0.0 query off false 0 0 0 0 false voyage voyage-4
+2026-11-23 02:47:15,907 | INFO | automem.api | Voyage input_type: query on recall only (stored vectors untyped)
+2026-11-23 02:47:15,913 | INFO | automem.api | Embedding provider: voyage:voyage-4
+2026-11-23 02:47:15,914 | INFO | automem.api | Consolidation scheduler thread started
+2026-11-23 02:47:15,914 | INFO | automem.api | Consolidation scheduler initialized
+health {'status': 'healthy', 'memory_count': 29902, 'vector_count': 29902, 'falkordb': 'connected', 'qdrant': 'connected'} {"embedding": {"exhausted": 0, "failures": 0, "inflight": 0, "last_error": null, "pending": 0, "queue_depth": 0, "retries": 0, "skipped": 0, "successes": 0}, "enrichment": {"failed": 0, "inflight": 0, "pending": 0, "processed": 0, "queue_depth": 0, "status": "running"}, "falkordb": "connected", "graph": "memories", "memory_count": 29902, "original_text_index": "ready", "qdrant": "connected", "status": "healthy", "sync_status": "synced", "timestamp": "2026-11-23T02:47:20.568863+00:00", "vector_count": 29902, "vector_dimensions": {"collection": 1024, "configured": 1024, "effective": 1024, "misma
+{"circuit":{"circuit_open_skips":0,"open":false,"recoveries":0},"classification":{"fallbacks":0,"last_error":null,"last_error_at":null,"llm_attempts":0,"llm_successes":0,"pattern_classifications":0},"inflight":0,"max_attempts":3,"pending":0,"queue_size":0,"stats":{"failures":0,"last_error":null,"last_error_at":null,"last_success_at":null,"last_success_id":null,"processed_total":0,"successes":0},"s
+== gate040_q verification 2026-11-23T02:58:03Z
+0.40 query off false 0 0 0 0 false voyage voyage-4
+2026-11-23 02:57:59,472 | INFO | automem.api | Voyage input_type: query on recall only (stored vectors untyped)
+2026-11-23 02:57:59,477 | INFO | automem.api | Embedding provider: voyage:voyage-4
+2026-11-23 02:57:59,495 | INFO | automem.api | Consolidation scheduler thread started
+2026-11-23 02:57:59,495 | INFO | automem.api | Consolidation scheduler initialized
+health {'status': 'healthy', 'memory_count': 29902, 'vector_count': 29902, 'falkordb': 'connected', 'qdrant': 'connected'} {"embedding": {"exhausted": 0, "failures": 0, "inflight": 0, "last_error": null, "pending": 0, "queue_depth": 0, "retries": 0, "skipped": 0, "successes": 0}, "enrichment": {"failed": 0, "inflight": 0, "pending": 0, "processed": 0, "queue_depth": 0, "status": "running"}, "falkordb": "connected", "graph": "memories", "memory_count": 29902, "original_text_index": "ready", "qdrant": "connected", "status": "healthy", "sync_status": "synced", "timestamp": "2026-11-23T02:58:04.050403+00:00", "vector_count": 29902, "vector_dimensions": {"collection": 1024, "configured": 1024, "effective": 1024, "misma
+{"circuit":{"circuit_open_skips":0,"open":false,"recoveries":0},"classification":{"fallbacks":0,"last_error":null,"last_error_at":null,"llm_attempts":0,"llm_successes":0,"pattern_classifications":0},"inflight":0,"max_attempts":3,"pending":0,"queue_size":0,"stats":{"failures":0,"last_error":null,"last_error_at":null,"last_success_at":null,"last_success_id":null,"processed_total":0,"successes":0},"s
+== base_q_repeat verification 2026-11-23T03:09:00Z
+0.0 query off false 0 0 0 0 false voyage voyage-4
+2026-11-23 03:08:55,897 | INFO | automem.api | Voyage input_type: query on recall only (stored vectors untyped)
+2026-11-23 03:08:55,902 | INFO | automem.api | Embedding provider: voyage:voyage-4
+2026-11-23 03:08:55,905 | INFO | automem.api | Consolidation scheduler thread started
+2026-11-23 03:08:55,905 | INFO | automem.api | Consolidation scheduler initialized
+health {'status': 'healthy', 'memory_count': 29902, 'vector_count': 29902, 'falkordb': 'connected', 'qdrant': 'connected'} {"embedding": {"exhausted": 0, "failures": 0, "inflight": 0, "last_error": null, "pending": 0, "queue_depth": 0, "retries": 0, "skipped": 0, "successes": 0}, "enrichment": {"failed": 0, "inflight": 0, "pending": 0, "processed": 0, "queue_depth": 0, "status": "running"}, "falkordb": "connected", "graph": "memories", "memory_count": 29902, "original_text_index": "ready", "qdrant": "connected", "status": "healthy", "sync_status": "synced", "timestamp": "2026-11-23T03:09:00.248605+00:00", "vector_count": 29902, "vector_dimensions": {"collection": 1024, "configured": 1024, "effective": 1024, "misma
+{"circuit":{"circuit_open_skips":0,"open":false,"recoveries":0},"classification":{"fallbacks":0,"last_error":null,"last_error_at":null,"llm_attempts":0,"llm_successes":0,"pattern_classifications":0},"inflight":0,"max_attempts":3,"pending":0,"queue_size":0,"stats":{"failures":0,"last_error":null,"last_error_at":null,"last_success_at":null,"last_success_id":null,"processed_total":0,"successes":0},"s

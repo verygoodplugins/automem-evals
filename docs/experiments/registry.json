@@ -1,5 +1,81 @@
 [
   {
+    "id": "EXP-BRIEFING-FIELD-20261227",
+    "title": "Historical coverage and selective expiry on real briefings",
+    "status": "completed",
+    "hypothesis": "Dated checkpoints can recover earlier evidence. Selective expiry may reduce older briefing results while preserving the original in history.",
+    "result": "Dated checkpoints improved coverage. Selective expiry preserved logged rankings but hid retrievable passages. A caller-supplied approximate date helped locate briefings. An arbitrary week reduced quote availability on natural questions. The private regression control matched across equivalent server exports.",
+    "decision": "Keep retention unchanged. Use time windows only with date evidence. Compare reviewed server commits on the frozen slice. Test enabled maintenance, concurrent reads and rollback separately before rollout.",
+    "started": "2026-12-27",
+    "updated": "2026-12-27",
+    "artifacts": [
+      "data/results/SUMMARY-20261227-briefing-field.md",
+      "experiments/local_pilot/historical/FIELD.md",
+      "experiments/local_pilot/REGRESSION.md"
+    ],
+    "branch": "codex/local-lifecycle-pilot",
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-SELECTIVE-REPLAY-20261227",
+      "EXP-DECAY-BATCHING-20261227"
+    ],
+    "notes": "Local encoder and fixed graph, with scheduled work disabled. Exact-date and approximate-date questions are source controls. Natural questions have no independent quality labels. Keep all private results outside Git."
+  },
+  {
+    "id": "EXP-SELECTIVE-REPLAY-20261227",
+    "title": "Selective briefing expiry and chronological semantic replay",
+    "status": "completed",
+    "hypothesis": "Keeping uncertain briefings current can preserve reader evidence. A cached year of observed and archive-supplemented events can fit the local budget across three rates.",
+    "result": "Selective expiry supported 15/15 fictional answers and kept 5/5 originals in the historical top five. Only 3/5 originals ranked first. The verified 5,000-source reconstruction finished within two hours. All three score traces and every rendered packet matched on repeat.",
+    "decision": "Keep defaults. Test unseen templates with independent review. Separate missing historical sources from ranking differences. Require crash recovery and consistent guarded write gains before enabling batching.",
+    "started": "2026-12-27",
+    "updated": "2026-12-27",
+    "artifacts": [
+      "data/results/SUMMARY-20261227-selective-replay.md",
+      "experiments/local_pilot/SELECTIVE.md",
+      "experiments/local_pilot/historical/REPLAY.md",
+      "experiments/local_pilot/historical/EVENTS.md",
+      "experiments/local_pilot/historical/SEMANTIC.md",
+      "experiments/local_pilot/historical/OBSERVED.md"
+    ],
+    "branch": "codex/local-lifecycle-pilot",
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-LOCAL-LIFECYCLE-20261227",
+      "EXP-DECAY-BATCHING-20261227"
+    ],
+    "notes": "Local BGE proxy, immutable observed timeline, fixed archive supplement, extractive reader and exclusive stores. No production parity or answer quality claim. Private measurements remain outside Git."
+  },
+  {
+    "id": "EXP-LOCAL-LIFECYCLE-20261227",
+    "title": "Local lifecycle replay, evidence retention and inference reuse",
+    "status": "completed",
+    "hypothesis": "Expiring briefings after saving linked facts can improve outcome retrieval without sacrificing unique details. Cached work and grouped decay can make annual controls practical.",
+    "result": "The cached 5,000-source synthetic year across three policies took 1,403.883 s with disposable stores. All 2,185,947 buffered scores matched the clock. Fresh references agreed on 15 requests. With next-day expiry, handwritten notes recovered 5/5 current details. Qwen extraction recovered 4/5 with 3/5 supported reader answers.",
+    "decision": "Keep defaults. Test selective expiry with independent evidence review and history recovery. Limit grouped writes to quiescent lab data.",
+    "started": "2026-12-27",
+    "updated": "2026-12-27",
+    "artifacts": [
+      "data/results/SUMMARY-20261227-local-lifecycle.md",
+      "data/results/lifecycle-20261227/observations.json",
+      "experiments/local_pilot/RUN.md",
+      "experiments/local_pilot/clock/README.md",
+      "experiments/local_pilot/historical/README.md",
+      "experiments/local_pilot/inference/README.md",
+      "experiments/decay_batching/observed/local-arm64/README.md"
+    ],
+    "branch": "codex/local-lifecycle-pilot",
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-LIFECYCLE-PILOT-20261227",
+      "EXP-DECAY-BATCHING-20261227"
+    ],
+    "notes": "Synthetic schedule and stock database scorer. Static restore controls are separate. Historical semantic replay and human calibration remain open."
+  },
+  {
     "id": "EXP-DECAY-BATCHING-20261227",
     "title": "Grouped decay writes on a fixed synthetic graph",
     "status": "completed",
@@ -15,7 +91,9 @@
       "experiments/decay_batching/observed/timing.json",
       "experiments/decay_batching/observed/comparison.json",
       "experiments/decay_batching/observed/verification/timing.json",
-      "experiments/decay_batching/observed/verification/comparison.json"
+      "experiments/decay_batching/observed/verification/comparison.json",
+      "experiments/local_pilot/lab/RESULTS.md",
+      "experiments/local_pilot/lab/README.md"
     ],
     "branch": "codex/local-lifecycle-pilot",
     "worktree": null,
@@ -23,7 +101,7 @@
     "related": [
       "EXP-LIFECYCLE-PILOT-20261227"
     ],
-    "notes": "Two small synthetic trials on a four-CPU quota. Annual replay time is a projection. No LLM inference or private corpus."
+    "notes": "Two original trials on a four-CPU quota. On the isolated x86 CPU lab, two more trials matched every score with stock to grouped median ratios of 3.95× and 4.71×. Three 5,000-record database pairs fit concurrently. Measure latency serially. Annual replay time is a projection. No LLM inference or private corpus."
   },
   {
     "id": "EXP-LIFECYCLE-PILOT-20261227",
@@ -240,6 +318,55 @@
     "notes": "Five paired HTTP arms using BGE-small and a local SQuAD2 model. Exploratory source coverage and empty-list checks only."
   },
   {
+    "id": "EXP-GATED-FLAG-SWEEP",
+    "title": "Default sweep of off-by-default ranking flags (relevance gate, recency bias, Voyage query input_type)",
+    "status": "completed",
+    "hypothesis": "Some ranking improvements shipped behind off-by-default flags since June are safe and positive enough to become defaults, so users who never read the tech docs get them.",
+    "result": "VOYAGE_INPUT_TYPES=query is the only flag with a CI clearing zero: BEAM keyword-bag queries source MRR@10 +0.020 (CI +0.009, +0.032; 47 better / 13 worse); natural-language BEAM +0.005 (CI spans 0); LoCoMo judge-off flat (15/13, equal to the drift floor); synthetic corpora slightly negative. RECALL_RECENCY_BIAS=auto fires on 16-18/400 BEAM questions and hurts there (MRR -0.009, 0/6), plus 0/2 on LoCoMo; its intent trigger fires on descriptive 'current'/'currently'. RECALL_RELEVANCE_GATE=0.15 is inert everywhere; 0.40 is small and consistently positive but not significant on any single suite (BEAM +0.001 MRR 5/1, LoCoMo +0.45 pt but 4/1 after removing duplicate and drift-prone questions; pooled 9/2, sign p=0.065). all_on is worse than voyage_query alone on natural-language BEAM.",
+    "decision": "Recommend flipping VOYAGE_INPUT_TYPES default to query (Voyage users). RECALL_RELEVANCE_GATE=0.40 is a low-risk candidate second flip (separately changelogged), not proven by this run; 0.15 is not worth shipping. Do not flip RECALL_RECENCY_BIAS until the temporal-intent trigger stops firing on descriptive 'current' and leaves two-event comparisons alone. Flip one flag at a time.",
+    "started": "2026-11-13",
+    "updated": "2026-11-13",
+    "artifacts": [
+      "data/results/SUMMARY-20261113-gated-flag-sweep.md",
+      "data/results/flag-sweep-20261113/*",
+      "data/results/beam-retrieval/sweep-*"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-PR289-VOYAGE-INPUT-TYPES",
+      "EXP-BEAM-RETRIEVAL",
+      "EXP-RULESET-ISO",
+      "EXP-ORPHAN-FAMA-MEMORA-RELCHAIN"
+    ],
+    "notes": "automem develop 2a52c48 plus the PR #289 commit. Same-data A/B: seed once, recreate only the API container per arm, verify env and the Voyage log line in-container. BEAM 100K ingested with time_anchor timestamps and frozen (JIT off); LoCoMo judge-off with OPENAI_API_KEY blank, split over two stacks with their own baselines and repeats. Judge-off LoCoMo is a depth 50-75 set metric, blind to top-10 rank moves."
+  },
+  {
+    "id": "EXP-PR289-VOYAGE-INPUT-TYPES",
+    "title": "PR #289 Voyage input_type roles (VOYAGE_INPUT_TYPES off vs query)",
+    "status": "superseded",
+    "hypothesis": "Embedding recall queries with Voyage input_type=query against untyped stored vectors improves /recall ranking without a re-embed.",
+    "result": "Default off is identical to merge base. query reorders rankings deterministically (floor near zero), but score deltas are within sampling uncertainty: BEAM 100K proxy leans slightly positive (hit@5 +1.7 pt, CIs span 0); synthetic session-start corpora lean slightly negative, mostly from one keyword-string scenario.",
+    "decision": "Superseded by EXP-GATED-FLAG-SWEEP, whose keyword-bag BEAM slice gave the first CI clearing zero (+0.020 MRR@10) and reversed the keyword-query worry raised here.",
+    "started": "2026-11-13",
+    "updated": "2026-11-13",
+    "artifacts": [
+      "data/results/SUMMARY-20261113-pr289-voyage-input-types.md",
+      "data/results/pr289/*",
+      "data/results/beam-retrieval/pr289-beam100k-*"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-GATED-FLAG-SWEEP",
+      "EXP-BEAM-RETRIEVAL",
+      "EXP-RULESET-ISO"
+    ],
+    "notes": "Seed corpora had aged out of phase-2 time_query windows; timestamps were rebased to today for this run (fixed properly in #104). BEAM stack was frozen with JIT enrichment off (~1.4% enriched), so absolute BEAM numbers are not comparable to 2026-06-13. Results posted on automem PR #289."
+  },
+  {
     "id": "EXP-GRAPH-VALUE-20261111",
     "title": "Controlled graph expansion and scope diagnostic",
     "status": "in-progress",
@@ -301,7 +428,9 @@
     "branch": "agent/kernel-worker/c49de4c4",
     "worktree": ".worktrees/agent-kernel-worker-c49de4c4",
     "pr": null,
-    "related": ["EXP-MEME"],
+    "related": [
+      "EXP-MEME"
+    ],
     "notes": "arXiv 2605.18421 v3 (NeurIPS 2026 E&D). Related: #67, #89, #28 scout note. Candidate: opportunity:automem-graph-rag-research-scout. All benchmark figures are paper-reported or recomputed from upstream-committed files, never AutoMem scores."
   },
   {
@@ -321,7 +450,10 @@
     "branch": "agent/kernel-worker/4a5dd6bc",
     "worktree": ".worktrees/agent-kernel-worker-4a5dd6bc",
     "pr": null,
-    "related": ["EXP-CURRENT-STATE", "EXP-MATURATION"],
+    "related": [
+      "EXP-CURRENT-STATE",
+      "EXP-MATURATION"
+    ],
     "notes": "arXiv 2605.12477 (NeurIPS 2026 E&D). Related: #67, PR #68, #50, #31, #62, #14. Candidate: opportunity:automem-graph-rag-research-scout. Paper figures (Cascade 3%, Absence 1% six-system average; Opus 4.7 MD-flat 20-episode subset) are paper-reported baselines, never AutoMem scores. Not run: upstream harness needs an answering LLM and GPT-4o judge for every system."
   },
   {
@@ -438,7 +570,9 @@
     "branch": "feat/matrix-parallel-harness",
     "worktree": "../automem-evals.worktrees/matrix-harness",
     "pr": 19,
-    "related": ["EXP-RULESET-ISO"],
+    "related": [
+      "EXP-RULESET-ISO"
+    ],
     "notes": "Worktree reconciliation should report this branch as merged/cleanup-only if it appears again."
   },
   {
@@ -487,7 +621,10 @@
     "branch": "feat/beam-retrieval-harness",
     "worktree": null,
     "pr": 12,
-    "related": ["EXP-BEAM-SHIM", "EXP-BEAM-JUDGED"],
+    "related": [
+      "EXP-BEAM-SHIM",
+      "EXP-BEAM-JUDGED"
+    ],
     "notes": "Retrieval proxy metrics should not be described as official BEAM scores."
   },
   {
@@ -514,7 +651,9 @@
     "branch": null,
     "worktree": null,
     "pr": null,
-    "related": ["EXP-BEAM-RETRIEVAL"],
+    "related": [
+      "EXP-BEAM-RETRIEVAL"
+    ],
     "notes": "Use for historical failure analysis only."
   },
   {
@@ -537,7 +676,10 @@
     "branch": null,
     "worktree": null,
     "pr": null,
-    "related": ["EXP-PROD-CLEANUP", "EXP-MATRIX"],
+    "related": [
+      "EXP-PROD-CLEANUP",
+      "EXP-MATRIX"
+    ],
     "notes": "compare_rulesets.py is still markdown-only; adding a JSON sidecar remains a later enhancement."
   },
   {
@@ -558,7 +700,10 @@
     "branch": "feat/stage1-corpus-cleanup",
     "worktree": null,
     "pr": 3,
-    "related": ["EXP-RULESET-ISO", "EXP-METADATA"],
+    "related": [
+      "EXP-RULESET-ISO",
+      "EXP-METADATA"
+    ],
     "notes": "Preserve vs cleanup groups are useful vocabulary for later dashboards."
   },
   {
@@ -581,7 +726,9 @@
     "branch": "feat/hook-eval-layer1",
     "worktree": null,
     "pr": 2,
-    "related": ["EXP-PROD-CLEANUP"],
+    "related": [
+      "EXP-PROD-CLEANUP"
+    ],
     "notes": "This is operational regression tooling rather than benchmark scoring."
   },
   {
@@ -602,7 +749,9 @@
     "branch": "test/pr170-current-state-eval-log",
     "worktree": null,
     "pr": 7,
-    "related": ["EXP-NEG-CONTROL"],
+    "related": [
+      "EXP-NEG-CONTROL"
+    ],
     "notes": "Useful status fields include current_only, expectation, and probes passed."
   },
   {
@@ -625,7 +774,9 @@
     "branch": "test/entity-repair-eval-harness",
     "worktree": null,
     "pr": 8,
-    "related": ["EXP-METADATA"],
+    "related": [
+      "EXP-METADATA"
+    ],
     "notes": "Key variants include sync-only, reject-only, canonicalize-safe, and post-migration."
   },
   {
@@ -650,7 +801,10 @@
     "branch": "feat/metadata-signal-diagnosis",
     "worktree": null,
     "pr": 10,
-    "related": ["EXP-ENTITY-REPAIR", "EXP-NEG-CONTROL"],
+    "related": [
+      "EXP-ENTITY-REPAIR",
+      "EXP-NEG-CONTROL"
+    ],
     "notes": "Endpoint comparison has structured summary.json under sweep_runs, but markdown reports are separate."
   },
   {
@@ -670,7 +824,10 @@
     "branch": "feat/negative-control-probes",
     "worktree": null,
     "pr": 11,
-    "related": ["EXP-METADATA", "EXP-CURRENT-STATE"],
+    "related": [
+      "EXP-METADATA",
+      "EXP-CURRENT-STATE"
+    ],
     "notes": "Treat negative controls as safety checks, not quality wins."
   },
   {
@@ -691,7 +848,9 @@
     "branch": "feat/writ-adapter-reporting",
     "worktree": null,
     "pr": 6,
-    "related": ["EXP-AMB"],
+    "related": [
+      "EXP-AMB"
+    ],
     "notes": "third_party/writ may show submodule-local generated files during runs."
   },
   {
@@ -703,11 +862,15 @@
     "decision": "Parked until a concrete maturation runner is prioritized.",
     "started": "2026-06-17",
     "updated": "2026-06-17",
-    "artifacts": ["docs/eval/maturation.md"],
+    "artifacts": [
+      "docs/eval/maturation.md"
+    ],
     "branch": null,
     "worktree": null,
     "pr": null,
-    "related": ["EXP-RULESET-ISO"],
+    "related": [
+      "EXP-RULESET-ISO"
+    ],
     "notes": "Stub record for future backfill."
   },
   {
@@ -728,7 +891,9 @@
     "branch": null,
     "worktree": null,
     "pr": null,
-    "related": ["EXP-METADATA"],
+    "related": [
+      "EXP-METADATA"
+    ],
     "notes": "This placeholder keeps the clusters visible even though their scientific story still needs backfill."
   }
 ]

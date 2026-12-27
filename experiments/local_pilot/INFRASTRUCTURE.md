@@ -2,6 +2,8 @@
 
 [Local team](KICKOFF.md) · [Evaluation plan](README.md) · [First Docker test](../decay_batching/README.md)
 
+**Existing host** — Start with the [operator runbook](lab/README.md), [synthetic results](lab/RESULTS.md) and [host setup](lab/HOST.md). The original setup instructions below describe a fresh machine. The existing operator alias now has only five dispatch commands.
+
 **First deliverable** — A clean CPU server that can reproduce the synthetic decay comparison from an approved commit, with a documented path for a local inference worker. No private dataset or model is needed for acceptance. This guide describes a proposed deployment. It does not create resources, enable Actions or install a worker.
 
 ## Owner setup
@@ -103,7 +105,7 @@ bash experiments/decay_batching/run.sh timing
 
 ## Handshake with local inference
 
-The worker and queue are planned work. Agree on a versioned schema before implementing either end. Default to private transport with authentication and narrowly scoped worker credentials. A local worker polls for jobs over an outbound connection, so the Mac needs no inbound listener. A private VPN or SSH local forwarding to a loopback queue is sufficient for a pilot. Use a separate tunnel identity restricted to forwarding to the queue. Keep oMLX, Docker and administrator access unavailable to workers.
+The [local queue and worker](inference/README.md#handoff-to-the-cpu-lab) implement the v1 envelope and acknowledgement contract. Run `python3.12 -B -m experiments.local_pilot.inference.fixture` for a synthetic local check. The worker has no listener. Remote dispatch still requires private transport with authentication and narrowly scoped worker credentials. A private VPN or SSH local forwarding to a loopback queue is sufficient for a pilot. Use a separate tunnel identity restricted to forwarding to the queue. Keep oMLX, Docker and administrator access unavailable to remote workers.
 
 * The coordinator owns simulated time, snapshots, dependencies, task IDs and a durable lease ledger. Jobs contain approved operation types, request digests, model revision, context version, seed, limits and a scoped input reference. Reject arbitrary commands, URLs and tool invocation. Never let a public PR enqueue a job.
 * The Mac owns admission control and the inference result cache. Resolve input references only inside approved datasets. Keep prompts and outputs local by default. Where data must stay local, run the private coordinator there too. Send only synthetic work or explicitly approved aggregates across the boundary.

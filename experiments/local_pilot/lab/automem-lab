@@ -1,0 +1,19 @@
+#!/bin/sh
+# Root-owned. Invoked as lab-cpu through an exact sudoers allowlist.
+set -eu
+export PATH=/usr/bin:/bin
+[ "$(id -un)" = lab-cpu ] && [ "$#" = 1 ] || exit 64
+mountpoint -q /srv/lab
+uid=$(id -u)
+operation=$1
+case "$operation" in
+    compare|timing|capacity) set -- --unit=lab-benchmark.service --property=RuntimeMaxSec=20min ;;
+    status|report) set -- --pipe --wait --quiet --property=RuntimeMaxSec=30s ;;
+    *) exit 64 ;;
+esac
+cd /srv/lab
+exec env -i HOME=/srv/lab/cpu USER=lab-cpu LOGNAME=lab-cpu PATH=/usr/bin:/bin \
+    XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+    systemd-run --user --collect "$@" --property=UMask=0077 \
+    --working-directory=/srv/lab/release/automem-evals \
+    /srv/lab/release/venv/bin/python -IB /usr/local/lib/automem-lab/run.py "$operation"

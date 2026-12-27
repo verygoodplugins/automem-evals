@@ -1,10 +1,18 @@
 # Local AutoMem evaluation pilot
 
-[Team kickoff](KICKOFF.md) · [Infrastructure handoff](INFRASTRUCTURE.md) · [Decay prototype](../decay_batching/README.md) · [Replay calculator](../decay_batching/replay-cost.html) · [Synthetic controls](../lifecycle/README.md) · [Earlier findings](../../data/results/controlled/README.md)
+**Start here for a PR** — [Run the local regression check](REGRESSION.md) on a private slice, inspect changed packets and see which checks belong in synthetic CI, the server repository and the CPU lab.
+
+[First local trial](../../data/results/SUMMARY-20261227-local-lifecycle.md) · [Run instructions](RUN.md) · [Team kickoff](KICKOFF.md) · [Infrastructure handoff](INFRASTRUCTURE.md) · [Decay prototype](../decay_batching/README.md) · [Replay calculator](../decay_batching/replay-cost.html) · [Synthetic controls](../lifecycle/README.md) · [Earlier findings](../../data/results/controlled/README.md)
 
 **Goal** — Replay a year of 5,000 growing memories under three decay policies while keeping ordinary recall free of generative model calls. Investigate whether a repeat run with cached inference can finish within two hours. Measure that target end to end. The [calculator](../decay_batching/replay-cost.html) covers model work and decay only.
 
-**Available now** — A read-only trace inventory, fictional labels, controlled research exports, synthetic lifecycle tests, a grouped-write prototype, recorded timings and an offline calculator. Private history, the complete simulation clock, persistent inference cache, worker, full client replay, judge calibration, cloud lab and CI integration still need local work.
+**Available now** — The [clock](clock/README.md) runs deterministic chronological controls with restart checks. The [inference worker](inference/README.md) caches validated results and admits one background request to the resident model. The [historical harness](historical/README.md) samples a closed backup and compares isolated restores through the pinned client. The [local replication](../decay_batching/observed/local-arm64/README.md) measures grouped writes and demonstrates two failure modes. Follow [RUN.md](RUN.md) for the integrated experiments.
+
+**[Follow-up results](../../data/results/SUMMARY-20261227-selective-replay.md)** — [Selective expiry](SELECTIVE.md) compares retaining entire briefings with saving a verified source clause before expiry. [Chronological replay](historical/REPLAY.md) uses observed events, a separate archive supplement, a local encoder and the pinned product's search and maintenance paths. [Static semantic controls](historical/SEMANTIC.md) establish repeatability on a fixed graph.
+
+**[Real briefing results](../../data/results/SUMMARY-20261227-briefing-field.md)** — The [field replay](historical/FIELD.md) adds dated checkpoints, verified earlier ID fetches, logged briefing requests and a known-date retrieval control. Keep current retention. Selective expiry hid evidence in targeted searches without removing older top-five briefing entries from logged requests.
+
+The original design below describes the wider research program. Open work includes complete source and access history, compatible historical query embeddings, human calibration and representative voice contention measurements. Keep the synthetic schedule, reconstructed history and database timings separate from production estimates.
 
 ## Three implementation priorities
 

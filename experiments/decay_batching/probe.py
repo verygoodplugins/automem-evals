@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import dotenv
+import httpx
 from falkordb import FalkorDB
 from qdrant_client import QdrantClient, models
 
@@ -39,6 +40,9 @@ class Problems(logging.Handler):
 
     def emit(self, record):
         self.count += 1
+        if self.count == 1:
+            cause = record.exc_info[0].__name__ if record.exc_info else record.levelname
+            print(f"First consolidation warning: {cause}: {record.msg}", file=sys.stderr)
 
 
 def grow(graph, vectors, name, ids, n, start):
@@ -114,17 +118,24 @@ class Bulk(Clocked):
     def _get_relationship_count(self, mid):
         return self.counts[mid]
 
-    def run(self, vectors, n):
+    def prefetch(self):
         self.writes = []
         self.counts = dict(
             self.graph.query(
                 "MATCH (m:Memory) OPTIONAL MATCH (m)-[r]-(o:Memory) RETURN m.id, count(DISTINCT r)"
             ).result_set
         )
+
+    def run(self, vectors, n):
+        self.prefetch()
         check(len(self.counts) == n and sum(self.counts.values()) == 2 * (n - 1), "Degree mismatch")
         result = self.consolidate(mode="decay", dry_run=False, decay_threshold=0.3)
         check(len(self.writes) == len(self.vector_store.writes) == n, "Incomplete buffered updates")
-        for i in range(0, n, BATCH):
+        self.flush(vectors)
+        return result
+
+    def flush(self, vectors):
+        for i in range(0, len(self.writes), BATCH):
             self.graph.query(
                 "UNWIND $updates AS u MATCH (m:Memory {id:u.id}) SET m.relevance_score = u.score",
                 dict(updates=self.writes[i : i + BATCH]),
@@ -136,7 +147,6 @@ class Bulk(Clocked):
                 and all(r.status == models.UpdateStatus.COMPLETED for r in replies),
                 "Qdrant failed to commit the entire batch",
             )
-        return result
 
 
 def verify(graph, vectors, name, ids):
@@ -153,12 +163,20 @@ def verify(graph, vectors, name, ids):
     return scores
 
 
-def main(mode, graph_port, vector_port):
+def vector_client(port, transport):
+    # qdrant-client 1.11.3 opens a new connection per loopback request by default.
+    options = {}
+    if transport == "keepalive":
+        options["limits"] = httpx.Limits(max_connections=1, max_keepalive_connections=1)
+    return QdrantClient(url=f"http://127.0.0.1:{port}", timeout=30, **options)
+
+
+def main(mode, graph_port, vector_port, transport="default"):
     issues = Problems()
     logging.getLogger("consolidation").addHandler(issues)
     name = "scratch" + uuid.uuid4().hex
     graph = FalkorDB(host="127.0.0.1", port=graph_port).select_graph(name)
-    vectors = QdrantClient(url=f"http://127.0.0.1:{vector_port}", timeout=30)
+    vectors = vector_client(vector_port, transport)
     graph.query("CREATE INDEX FOR (m:Memory) ON (m.id)")
     vectors.create_collection(
         name, vectors_config=models.VectorParams(size=1024, distance=models.Distance.COSINE)
@@ -194,7 +212,7 @@ def main(mode, graph_port, vector_port):
                 result["success"]
                 and result["steps"]["decay"]["processed"] == size
                 and not issues.count,
-                "Decay failed, logged warnings or skipped records",
+                f"Decay failed, logged {issues.count} warnings or skipped records at size {size}",
             )
             if variant == "stock":
                 check(
@@ -203,6 +221,8 @@ def main(mode, graph_port, vector_port):
                 )
             scores = verify(graph, vectors, name, ids)
             row = dict(n=size, duration_s=elapsed, memories_per_second=size / elapsed)
+            if transport != "default":
+                row["transport"] = transport
             if compare:
                 if reference is None:
                     reference = scores
@@ -218,5 +238,5 @@ def main(mode, graph_port, vector_port):
 
 
 if __name__ == "__main__":
-    check(len(sys.argv) == 4 and sys.argv[1] in ("compare", "timing"), "Run via run.sh")
-    main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]))
+    check(len(sys.argv) in (4, 5) and sys.argv[1] in ("compare", "timing"), "Run via run.sh")
+    main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), *sys.argv[4:])
