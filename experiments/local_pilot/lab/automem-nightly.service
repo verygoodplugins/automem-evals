@@ -1,0 +1,13 @@
+[Unit]
+Description=Run the approved synthetic comparison and sizing sweep
+ConditionUser=lab-cpu
+ConditionPathIsMountPoint=/srv/lab
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=22min
+UMask=0077
+# Share the dispatch unit with interactive operators. A busy lab rejects the run.
+ExecStart=/usr/bin/systemd-run --user --wait --collect --unit=lab-benchmark.service --property=RuntimeMaxSec=20min --property=UMask=0077 --working-directory=/srv/lab/release/automem-evals /srv/lab/release/venv/bin/python -IB /usr/local/lib/automem-lab/run.py nightly

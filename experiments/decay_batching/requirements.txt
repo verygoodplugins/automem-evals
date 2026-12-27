@@ -1,0 +1,4 @@
+# Optional synthetic decay lab (Python 3.12)
+falkordb==1.0.9
+qdrant-client==1.11.3
+python-dotenv==1.0.1

@@ -4,6 +4,15 @@
 
 Use this repo for high-churn benchmark work such as ruleset experiments, seeded corpora, scenario authoring, cross-agent comparisons, and timestamped result artifacts. Use the main `automem` repo for official benchmark harnesses, published baselines, and any benchmark numbers referenced in docs, CI, or release notes.
 
+## Local lifecycle pilot
+
+Start with the [team prompt](experiments/local_pilot/KICKOFF.md) and [three implementation priorities](experiments/local_pilot/README.md#three-implementation-priorities). A separate operator can follow the [infrastructure handoff](experiments/local_pilot/INFRASTRUCTURE.md) in parallel.
+
+* [Decay batching probe](experiments/decay_batching/README.md) and [offline replay calculator](experiments/decay_batching/replay-cost.html)
+* [Synthetic lifecycle lab](experiments/lifecycle/README.md) and [earlier graph and reader results](data/results/controlled/README.md)
+
+Keep private datasets and credentials outside this repository.
+
 ## Repo Boundary
 
 This repo owns:

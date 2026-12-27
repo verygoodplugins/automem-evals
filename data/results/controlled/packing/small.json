@@ -1,0 +1,3631 @@
+{
+  "reader": "small",
+  "revision": "311454e83bc784267fd7eef5940ee854144abbec",
+  "prior_scores_matched": true,
+  "results": {
+    "locomo_new": {
+      "n": 48,
+      "positives": 48,
+      "decodes": 218,
+      "no_memory": {
+        "exact": 0,
+        "f1": 0.0191,
+        "false_abstentions": 0,
+        "correct_abstentions": 0,
+        "unsupported": 0,
+        "empty": 0
+      },
+      "sources": {
+        "default": {
+          "covered": 35,
+          "literal": 15,
+          "baseline": {
+            "exact": 5,
+            "f1": 0.21786,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.6,
+            "visible": 12,
+            "lost_literal": 3,
+            "weak_positive": 13,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 4,
+            "f1": 0.22298,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 483.6,
+            "visible": 14,
+            "lost_literal": 1,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 1,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 11,
+              "wins": 0,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 33,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 5,
+            "f1": 0.22261,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.3,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 4,
+            "f1": 0.22147,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 483.4,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 4,
+            "f1": 0.18341,
+            "false_abstentions": 13,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 352.3,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 4,
+            "f1": 0.20754,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 362.2,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          }
+        },
+        "reuse": {
+          "covered": 35,
+          "literal": 14,
+          "baseline": {
+            "exact": 4,
+            "f1": 0.20082,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.9,
+            "visible": 11,
+            "lost_literal": 3,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 3,
+            "f1": 0.2034,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 483.2,
+            "visible": 12,
+            "lost_literal": 2,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 2,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 9,
+              "wins": 0,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 34,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 4,
+            "f1": 0.20557,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.7,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 3,
+            "f1": 0.2019,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 482.9,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 4,
+            "f1": 0.18719,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 363,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 3,
+            "f1": 0.18796,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 361.8,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          }
+        },
+        "trigger": {
+          "covered": 35,
+          "literal": 14,
+          "baseline": {
+            "exact": 4,
+            "f1": 0.20082,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.9,
+            "visible": 11,
+            "lost_literal": 3,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 3,
+            "f1": 0.2034,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 483.2,
+            "visible": 12,
+            "lost_literal": 2,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 2,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 9,
+              "wins": 0,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 34,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 4,
+            "f1": 0.20557,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.7,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 3,
+            "f1": 0.2019,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 482.9,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 4,
+            "f1": 0.18719,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 363,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 3,
+            "f1": 0.18796,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 361.8,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          }
+        },
+        "triggered_candidate": {
+          "covered": 35,
+          "literal": 14,
+          "baseline": {
+            "exact": 4,
+            "f1": 0.20082,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.8,
+            "visible": 11,
+            "lost_literal": 3,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 3,
+            "f1": 0.19322,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 483.6,
+            "visible": 13,
+            "lost_literal": 1,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 1,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 10,
+              "wins": 0,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 34,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 4,
+            "f1": 0.20557,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.6,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 3,
+            "f1": 0.19171,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 483.4,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 4,
+            "f1": 0.18719,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 362.9,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 3,
+            "f1": 0.17777,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 362.2,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          }
+        },
+        "combined": {
+          "covered": 35,
+          "literal": 14,
+          "baseline": {
+            "exact": 4,
+            "f1": 0.2023,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.4,
+            "visible": 11,
+            "lost_literal": 3,
+            "weak_positive": 11,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 3,
+            "f1": 0.23801,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 491.2,
+            "visible": 12,
+            "lost_literal": 2,
+            "weak_positive": 11,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 2,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 9,
+              "wins": 0,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 34,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 4,
+            "f1": 0.20647,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.1,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 3,
+            "f1": 0.23651,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 491.0,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 4,
+            "f1": 0.1991,
+            "false_abstentions": 11,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 372.3,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 3,
+            "f1": 0.21744,
+            "false_abstentions": 11,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 375.7,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 2
+            }
+          }
+        }
+      }
+    },
+    "holdout": {
+      "n": 42,
+      "positives": 24,
+      "decodes": 108,
+      "no_memory": {
+        "exact": 0,
+        "f1": 0.0,
+        "false_abstentions": 1,
+        "correct_abstentions": 0,
+        "unsupported": 18,
+        "empty": 0
+      },
+      "sources": {
+        "default": {
+          "covered": 24,
+          "literal": 24,
+          "baseline": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 24,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "both": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          },
+          "packed_veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          }
+        },
+        "reuse": {
+          "covered": 24,
+          "literal": 24,
+          "baseline": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 24,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "both": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          },
+          "packed_veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          }
+        },
+        "trigger": {
+          "covered": 24,
+          "literal": 24,
+          "baseline": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 24,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "both": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          },
+          "packed_veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          }
+        },
+        "triggered_candidate": {
+          "covered": 24,
+          "literal": 24,
+          "baseline": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 24,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "both": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          },
+          "packed_veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          }
+        },
+        "combined": {
+          "covered": 24,
+          "literal": 24,
+          "baseline": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 14,
+            "f1": 0.66667,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.5,
+            "visible": 24,
+            "lost_literal": 0,
+            "weak_positive": 6,
+            "weak_negative": 18,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 24,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "both": {
+            "exact": 13,
+            "f1": 0.65278,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 18,
+            "empty": 0,
+            "mean_tokens": 81.0,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 1
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          },
+          "packed_veto": {
+            "exact": 11,
+            "f1": 0.54167,
+            "false_abstentions": 6,
+            "correct_abstentions": 18,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 35.0,
+            "vs_baseline": {
+              "wins": 18,
+              "losses": 3
+            }
+          }
+        }
+      }
+    },
+    "locomo": {
+      "n": 136,
+      "positives": 136,
+      "decodes": 632,
+      "no_memory": {
+        "exact": 0,
+        "f1": 0.03375,
+        "false_abstentions": 1,
+        "correct_abstentions": 0,
+        "unsupported": 0,
+        "empty": 1
+      },
+      "sources": {
+        "default": {
+          "covered": 101,
+          "literal": 44,
+          "baseline": {
+            "exact": 4,
+            "f1": 0.09615,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.4,
+            "visible": 31,
+            "lost_literal": 13,
+            "weak_positive": 43,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 7,
+            "f1": 0.09972,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 488.8,
+            "visible": 35,
+            "lost_literal": 9,
+            "weak_positive": 39,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 7,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 28,
+              "wins": 2,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 98,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 4,
+            "f1": 0.09943,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.1,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 7,
+            "f1": 0.10946,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 488.5,
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 3,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 3,
+            "f1": 0.07844,
+            "false_abstentions": 43,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 330.6,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 6,
+            "f1": 0.07706,
+            "false_abstentions": 39,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 352.0,
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 1
+            }
+          }
+        },
+        "reuse": {
+          "covered": 103,
+          "literal": 45,
+          "baseline": {
+            "exact": 5,
+            "f1": 0.09949,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.9,
+            "visible": 31,
+            "lost_literal": 14,
+            "weak_positive": 42,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 7,
+            "f1": 0.10054,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 488.9,
+            "visible": 35,
+            "lost_literal": 10,
+            "weak_positive": 38,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 7,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 28,
+              "wins": 1,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 98,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 2,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 5,
+            "f1": 0.10277,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.6,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 7,
+            "f1": 0.10905,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 488.6,
+            "vs_baseline": {
+              "wins": 2,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 2,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 4,
+            "f1": 0.08178,
+            "false_abstentions": 42,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 334.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 6,
+            "f1": 0.07787,
+            "false_abstentions": 38,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 355.5,
+            "vs_baseline": {
+              "wins": 2,
+              "losses": 1
+            }
+          }
+        },
+        "trigger": {
+          "covered": 103,
+          "literal": 45,
+          "baseline": {
+            "exact": 5,
+            "f1": 0.09949,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.9,
+            "visible": 32,
+            "lost_literal": 13,
+            "weak_positive": 42,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 7,
+            "f1": 0.09972,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 488.5,
+            "visible": 36,
+            "lost_literal": 9,
+            "weak_positive": 38,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 7,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 29,
+              "wins": 1,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 97,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 2,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 5,
+            "f1": 0.10277,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.6,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 7,
+            "f1": 0.10823,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 488.2,
+            "vs_baseline": {
+              "wins": 2,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 2,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 4,
+            "f1": 0.08178,
+            "false_abstentions": 42,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 334.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 6,
+            "f1": 0.07706,
+            "false_abstentions": 38,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 355.4,
+            "vs_baseline": {
+              "wins": 2,
+              "losses": 1
+            }
+          }
+        },
+        "triggered_candidate": {
+          "covered": 101,
+          "literal": 44,
+          "baseline": {
+            "exact": 4,
+            "f1": 0.09615,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.4,
+            "visible": 31,
+            "lost_literal": 13,
+            "weak_positive": 43,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 7,
+            "f1": 0.09972,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 488.8,
+            "visible": 35,
+            "lost_literal": 9,
+            "weak_positive": 39,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 7,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 3,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 28,
+              "wins": 2,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 98,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 4,
+            "f1": 0.09943,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.1,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 7,
+            "f1": 0.10946,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 488.5,
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 3,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 3,
+            "f1": 0.07844,
+            "false_abstentions": 43,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 330.6,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 6,
+            "f1": 0.07706,
+            "false_abstentions": 39,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 352.0,
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 1
+            }
+          }
+        },
+        "combined": {
+          "covered": 103,
+          "literal": 45,
+          "baseline": {
+            "exact": 5,
+            "f1": 0.09519,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.7,
+            "visible": 31,
+            "lost_literal": 14,
+            "weak_positive": 40,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 8,
+            "f1": 0.10755,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 486.6,
+            "visible": 34,
+            "lost_literal": 11,
+            "weak_positive": 34,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 7,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 4,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 27,
+              "wins": 2,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 98,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 5,
+            "f1": 0.09361,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 484.4,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 8,
+            "f1": 0.11668,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 486.3,
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 3,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 4,
+            "f1": 0.07084,
+            "false_abstentions": 40,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 341.7,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 7,
+            "f1": 0.09466,
+            "false_abstentions": 34,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 367.7,
+            "vs_baseline": {
+              "wins": 3,
+              "losses": 1
+            }
+          }
+        }
+      }
+    },
+    "longmemeval": {
+      "n": 30,
+      "positives": 30,
+      "decodes": 122,
+      "no_memory": {
+        "exact": 0,
+        "f1": 0.04465,
+        "false_abstentions": 1,
+        "correct_abstentions": 0,
+        "unsupported": 0,
+        "empty": 0
+      },
+      "sources": {
+        "default": {
+          "covered": 26,
+          "literal": 14,
+          "baseline": {
+            "exact": 0,
+            "f1": 0.05284,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.7,
+            "visible": 5,
+            "lost_literal": 9,
+            "weak_positive": 16,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 1,
+            "f1": 0.14109,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.9,
+            "visible": 10,
+            "lost_literal": 4,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 5,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 5,
+              "wins": 1,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 20,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": 0.05661,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.1,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 1,
+            "f1": 0.14928,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": 0.02234,
+            "false_abstentions": 16,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 211.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 1,
+            "f1": 0.10962,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 304.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          }
+        },
+        "reuse": {
+          "covered": 26,
+          "literal": 14,
+          "baseline": {
+            "exact": 0,
+            "f1": 0.05284,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.7,
+            "visible": 5,
+            "lost_literal": 9,
+            "weak_positive": 16,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 1,
+            "f1": 0.14109,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.9,
+            "visible": 10,
+            "lost_literal": 4,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 5,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 5,
+              "wins": 1,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 20,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": 0.05661,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.1,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 1,
+            "f1": 0.14928,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": 0.02234,
+            "false_abstentions": 16,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 211.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 1,
+            "f1": 0.10962,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 304.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          }
+        },
+        "trigger": {
+          "covered": 26,
+          "literal": 14,
+          "baseline": {
+            "exact": 0,
+            "f1": 0.05284,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.7,
+            "visible": 5,
+            "lost_literal": 9,
+            "weak_positive": 16,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 1,
+            "f1": 0.14109,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.9,
+            "visible": 10,
+            "lost_literal": 4,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 5,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 5,
+              "wins": 1,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 20,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": 0.05661,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.1,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 1,
+            "f1": 0.14928,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": 0.02234,
+            "false_abstentions": 16,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 211.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 1,
+            "f1": 0.10962,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 304.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          }
+        },
+        "triggered_candidate": {
+          "covered": 26,
+          "literal": 14,
+          "baseline": {
+            "exact": 0,
+            "f1": 0.05284,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.7,
+            "visible": 5,
+            "lost_literal": 9,
+            "weak_positive": 16,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 1,
+            "f1": 0.14109,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.9,
+            "visible": 10,
+            "lost_literal": 4,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 5,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 5,
+              "wins": 1,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 20,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": 0.05661,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.1,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 1,
+            "f1": 0.14928,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": 0.02234,
+            "false_abstentions": 16,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 211.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 1,
+            "f1": 0.10962,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 304.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          }
+        },
+        "combined": {
+          "covered": 27,
+          "literal": 15,
+          "baseline": {
+            "exact": 0,
+            "f1": 0.05284,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.7,
+            "visible": 6,
+            "lost_literal": 9,
+            "weak_positive": 16,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 1,
+            "f1": 0.14109,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.9,
+            "visible": 11,
+            "lost_literal": 4,
+            "weak_positive": 12,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 5,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 6,
+              "wins": 1,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 19,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": 0.05661,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 451.2,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 1,
+            "f1": 0.14928,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 507.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 1,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": 0.02234,
+            "false_abstentions": 16,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 211.6,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 1,
+            "f1": 0.10962,
+            "false_abstentions": 12,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 304.5,
+            "vs_baseline": {
+              "wins": 1,
+              "losses": 0
+            }
+          }
+        }
+      }
+    },
+    "longmemeval_abs": {
+      "n": 29,
+      "positives": 0,
+      "decodes": 141,
+      "no_memory": {
+        "exact": 0,
+        "f1": null,
+        "false_abstentions": 0,
+        "correct_abstentions": 0,
+        "unsupported": 29,
+        "empty": 0
+      },
+      "sources": {
+        "default": {
+          "covered": 0,
+          "literal": 0,
+          "baseline": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 451.6,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 25,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 506.3,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 22,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "n": 29,
+              "both": 0,
+              "neither": 29,
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "p": 1,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 450.8,
+            "vs_baseline": {
+              "n": 29,
+              "both": 0,
+              "neither": 29,
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "p": 1,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "both": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 505.5,
+            "vs_baseline": {
+              "n": 29,
+              "both": 0,
+              "neither": 29,
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "p": 1,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 25,
+            "unsupported": 4,
+            "empty": 0,
+            "mean_tokens": 61.7,
+            "vs_baseline": {
+              "wins": 25,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 22,
+            "unsupported": 7,
+            "empty": 0,
+            "mean_tokens": 123.3,
+            "vs_baseline": {
+              "wins": 22,
+              "losses": 0
+            }
+          }
+        },
+        "reuse": {
+          "covered": 0,
+          "literal": 0,
+          "baseline": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 451.6,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 25,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 506.3,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 22,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 450.7,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 505.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 25,
+            "unsupported": 4,
+            "empty": 0,
+            "mean_tokens": 61.7,
+            "vs_baseline": {
+              "wins": 25,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 22,
+            "unsupported": 7,
+            "empty": 0,
+            "mean_tokens": 123.3,
+            "vs_baseline": {
+              "wins": 22,
+              "losses": 0
+            }
+          }
+        },
+        "trigger": {
+          "covered": 0,
+          "literal": 0,
+          "baseline": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 451.6,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 25,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 506.3,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 22,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 450.8,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 505.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 25,
+            "unsupported": 4,
+            "empty": 0,
+            "mean_tokens": 61.7,
+            "vs_baseline": {
+              "wins": 25,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 22,
+            "unsupported": 7,
+            "empty": 0,
+            "mean_tokens": 123.3,
+            "vs_baseline": {
+              "wins": 22,
+              "losses": 0
+            }
+          }
+        },
+        "triggered_candidate": {
+          "covered": 0,
+          "literal": 0,
+          "baseline": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 451.6,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 25,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 506.3,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 22,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 450.8,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 505.5,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 25,
+            "unsupported": 4,
+            "empty": 0,
+            "mean_tokens": 61.7,
+            "vs_baseline": {
+              "wins": 25,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 22,
+            "unsupported": 7,
+            "empty": 0,
+            "mean_tokens": 123.3,
+            "vs_baseline": {
+              "wins": 22,
+              "losses": 0
+            }
+          }
+        },
+        "combined": {
+          "covered": 0,
+          "literal": 0,
+          "baseline": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 452.1,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 25,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 506.2,
+            "visible": 0,
+            "lost_literal": 0,
+            "weak_positive": 0,
+            "weak_negative": 22,
+            "unscored": 0,
+            "recovered": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "retained": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "in_neither": {
+              "n": 0,
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "warning": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 451.2,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 29,
+            "empty": 0,
+            "mean_tokens": 505.4,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 25,
+            "unsupported": 4,
+            "empty": 0,
+            "mean_tokens": 61.7,
+            "vs_baseline": {
+              "wins": 25,
+              "losses": 0
+            }
+          },
+          "packed_veto": {
+            "exact": 0,
+            "f1": null,
+            "false_abstentions": 0,
+            "correct_abstentions": 22,
+            "unsupported": 7,
+            "empty": 0,
+            "mean_tokens": 123.3,
+            "vs_baseline": {
+              "wins": 22,
+              "losses": 0
+            }
+          }
+        }
+      }
+    },
+    "public_positive": {
+      "n": 214,
+      "positives": 214,
+      "decodes": 972,
+      "no_memory": {
+        "exact": 0,
+        "f1": 0.03199,
+        "false_abstentions": 2,
+        "correct_abstentions": 0,
+        "unsupported": 0,
+        "empty": 1
+      },
+      "sources": {
+        "default": {
+          "covered": 162,
+          "literal": 73,
+          "baseline": {
+            "exact": 9,
+            "f1": 0.11738,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 479.9,
+            "visible": 48,
+            "lost_literal": 25,
+            "weak_positive": 72,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 12,
+            "f1": 0.13317,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.3,
+            "visible": 59,
+            "lost_literal": 14,
+            "weak_positive": 63,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 15,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 4,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 44,
+              "wins": 3,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 151,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "n": 214,
+              "both": 7,
+              "neither": 200,
+              "wins": 5,
+              "losses": 2,
+              "delta": 0.014018691588785047,
+              "p": 0.453125,
+              "ci95": [
+                -0.009345794392523364,
+                0.037383177570093455
+              ]
+            }
+          },
+          "warning": {
+            "exact": 9,
+            "f1": 0.12106,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 479.5,
+            "vs_baseline": {
+              "n": 214,
+              "both": 9,
+              "neither": 205,
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "p": 1,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "both": {
+            "exact": 12,
+            "f1": 0.14016,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.0,
+            "vs_baseline": {
+              "n": 214,
+              "both": 7,
+              "neither": 200,
+              "wins": 5,
+              "losses": 2,
+              "delta": 0.014018691588785047,
+              "p": 0.453125,
+              "ci95": [
+                -0.009345794392523364,
+                0.037383177570093455
+              ]
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 5,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 7,
+            "f1": 0.09412,
+            "false_abstentions": 72,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 318.8,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 2
+            }
+          },
+          "packed_veto": {
+            "exact": 11,
+            "f1": 0.11089,
+            "false_abstentions": 63,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 347.7,
+            "vs_baseline": {
+              "wins": 5,
+              "losses": 3
+            }
+          }
+        },
+        "reuse": {
+          "covered": 164,
+          "literal": 73,
+          "baseline": {
+            "exact": 9,
+            "f1": 0.11568,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 480.3,
+            "visible": 47,
+            "lost_literal": 26,
+            "weak_positive": 70,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 11,
+            "f1": 0.12929,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.3,
+            "visible": 57,
+            "lost_literal": 16,
+            "weak_positive": 62,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 15,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 5,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 42,
+              "wins": 2,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 152,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 4,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 9,
+            "f1": 0.11936,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 479.9,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 11,
+            "f1": 0.13551,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.0,
+            "vs_baseline": {
+              "wins": 4,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 4,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 8,
+            "f1": 0.09709,
+            "false_abstentions": 70,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 323.6,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 10,
+            "f1": 0.10702,
+            "false_abstentions": 62,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 349.7,
+            "vs_baseline": {
+              "wins": 4,
+              "losses": 3
+            }
+          }
+        },
+        "trigger": {
+          "covered": 164,
+          "literal": 73,
+          "baseline": {
+            "exact": 9,
+            "f1": 0.11568,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 480.3,
+            "visible": 48,
+            "lost_literal": 25,
+            "weak_positive": 70,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 11,
+            "f1": 0.12878,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.0,
+            "visible": 58,
+            "lost_literal": 15,
+            "weak_positive": 62,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 15,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 5,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 43,
+              "wins": 2,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 151,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 4,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 9,
+            "f1": 0.11936,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 479.9,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 11,
+            "f1": 0.13499,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 489.7,
+            "vs_baseline": {
+              "wins": 4,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 4,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 8,
+            "f1": 0.09709,
+            "false_abstentions": 70,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 323.7,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 10,
+            "f1": 0.1065,
+            "false_abstentions": 62,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 349.7,
+            "vs_baseline": {
+              "wins": 4,
+              "losses": 3
+            }
+          }
+        },
+        "triggered_candidate": {
+          "covered": 162,
+          "literal": 72,
+          "baseline": {
+            "exact": 8,
+            "f1": 0.11355,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 479.9,
+            "visible": 47,
+            "lost_literal": 25,
+            "weak_positive": 71,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 11,
+            "f1": 0.12649,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.3,
+            "visible": 58,
+            "lost_literal": 14,
+            "weak_positive": 63,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 15,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 4,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 43,
+              "wins": 3,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 152,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 5,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 8,
+            "f1": 0.11723,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 479.6,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 11,
+            "f1": 0.13349,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.0,
+            "vs_baseline": {
+              "wins": 5,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 5,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 7,
+            "f1": 0.09497,
+            "false_abstentions": 71,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 321.1,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 10,
+            "f1": 0.10421,
+            "false_abstentions": 63,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 347.7,
+            "vs_baseline": {
+              "wins": 5,
+              "losses": 3
+            }
+          }
+        },
+        "combined": {
+          "covered": 165,
+          "literal": 74,
+          "baseline": {
+            "exact": 9,
+            "f1": 0.11328,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 480.0,
+            "visible": 48,
+            "lost_literal": 26,
+            "weak_positive": 67,
+            "weak_negative": 0,
+            "unscored": 0
+          },
+          "packing": {
+            "exact": 12,
+            "f1": 0.14152,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.6,
+            "visible": 57,
+            "lost_literal": 17,
+            "weak_positive": 57,
+            "weak_negative": 0,
+            "unscored": 0,
+            "recovered": {
+              "n": 15,
+              "wins": 1,
+              "losses": 0
+            },
+            "displaced": {
+              "n": 6,
+              "wins": 0,
+              "losses": 1
+            },
+            "retained": {
+              "n": 42,
+              "wins": 3,
+              "losses": 1
+            },
+            "in_neither": {
+              "n": 151,
+              "wins": 1,
+              "losses": 0
+            },
+            "vs_baseline": {
+              "wins": 5,
+              "losses": 2
+            }
+          },
+          "warning": {
+            "exact": 9,
+            "f1": 0.11374,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 479.7,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "both": {
+            "exact": 12,
+            "f1": 0.14813,
+            "false_abstentions": 0,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 490.4,
+            "vs_baseline": {
+              "wins": 5,
+              "losses": 2
+            },
+            "vs_packing": {
+              "wins": 0,
+              "losses": 0
+            },
+            "vs_warning": {
+              "wins": 5,
+              "losses": 2
+            }
+          },
+          "veto": {
+            "exact": 8,
+            "f1": 0.09281,
+            "false_abstentions": 67,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 0,
+            "mean_tokens": 330.3,
+            "vs_baseline": {
+              "wins": 0,
+              "losses": 1
+            }
+          },
+          "packed_veto": {
+            "exact": 11,
+            "f1": 0.1243,
+            "false_abstentions": 57,
+            "correct_abstentions": 0,
+            "unsupported": 0,
+            "empty": 1,
+            "mean_tokens": 360.7,
+            "vs_baseline": {
+              "wins": 5,
+              "losses": 3
+            }
+          }
+        }
+      }
+    }
+  }
+}

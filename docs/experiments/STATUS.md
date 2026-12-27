@@ -2,7 +2,7 @@
 
 Historical AMB snapshot: LoCoMo, PersonaMem, BEAM-100K values retained from the index generated 2026-06-22T20:26:29+00:00 because the raw archives are unavailable. These are historical values, not fresh AMB results. Source: origin/main@35fa73d, docs/experiments/index.json; full source commit/hash recorded per retained row in index.json.
 
-Generated: `2026-12-27T16:32:23+00:00`
+Generated: `2026-12-27T19:57:40+00:00`
 
 Refresh with `python3 data/results/postmerge-20261022/refresh_dashboard.py`.
 Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
@@ -18,6 +18,18 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 - `EXP-GRAPH-VALUE-20261111` **Controlled graph expansion and scope diagnostic** - `in-progress`; Graph expansion can improve linked-fact retrieval within a fixed context budget without returning foreign, stale, or excessive evidence. Decision: Complete isolated no-judge mini/full benchmarks and record comparisons; independently review scope and limit PRs. Do not infer agent success or general graph value from the combined synthetic replay. Artifacts: 1. Updated: `2026-11-13`.
 - `EXP-EVOMEMBENCH` **EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan** - `in-progress`; A tag-isolated AutoMem recall/store backend can be wired into the EvoMemBench CrossEp-Know driver without editing the unlicensed upstream tree; supersession (t_invalid, INVALIDATED_BY) can only be credited on the separate InEp-Know FactConsolidation suite. Decision: Track in issue #90 at medium-low priority: runners/evomembench/ adapter plus a 17-episode CrossEp-Know wiring smoke on a local AutoMem endpoint after an owner-approved cap and a spend-guard path. No vendoring of upstream code or data. InEp-Know FactConsolidation adapter is a separate follow-up. Artifacts: 1. Updated: `2026-11-10`.
 - `EXP-MEME` **MEME multi-entity and evolving memory: Cascade/Absence/Deletion adapter plan** - `in-progress`; Typed AutoMem edges plus t_invalid supersession may deliver the change event or a propagated value in a single retrieval, closing Cascade/Absence/Deletion without Opus-class write-time cost. Decision: Track adapter work in the MEME issue (pending filing); no paid run until the spend guard supports the paper's models or a non-comparable column is chosen, and the owner approves a cap. Publish per-task accuracy with answerer/judge/cost disclosure only after actual AutoMem runs. Artifacts: 1. Updated: `2026-11-04`.
+- `EXP-BRIEFING-FIELD-20261227` **Historical coverage and selective expiry on real briefings** - `completed`; Dated checkpoints can recover earlier evidence. Selective expiry may reduce older briefing results while preserving the original in history. Decision: Keep retention unchanged. Use time windows only with date evidence. Compare reviewed server commits on the frozen slice. Test enabled maintenance, concurrent reads and rollback separately before rollout. Artifacts: 1. Updated: `2026-12-27`.
+- `EXP-SELECTIVE-REPLAY-20261227` **Selective briefing expiry and chronological semantic replay** - `completed`; Keeping uncertain briefings current can preserve reader evidence. A cached year of observed and archive-supplemented events can fit the local budget across three rates. Decision: Keep defaults. Test unseen templates with independent review. Separate missing historical sources from ranking differences. Require crash recovery and consistent guarded write gains before enabling batching. Artifacts: 1. Updated: `2026-12-27`.
+- `EXP-LOCAL-LIFECYCLE-20261227` **Local lifecycle replay, evidence retention and inference reuse** - `completed`; Expiring briefings after saving linked facts can improve outcome retrieval without sacrificing unique details. Cached work and grouped decay can make annual controls practical. Decision: Keep defaults. Test selective expiry with independent evidence review and history recovery. Limit grouped writes to quiescent lab data. Artifacts: 1. Updated: `2026-12-27`.
+- `EXP-DECAY-BATCHING-20261227` **Grouped decay writes on a fixed synthetic graph** - `completed`; Prefetching degrees and batching writes can preserve scores while reducing the cost of a decay pass. Decision: Keep the prototype isolated. Check eligibility, failures, retries, concurrent edits and retrieval parity on more varied graphs before considering a product change. Artifacts: 1. Updated: `2026-12-27`.
+- `EXP-LIFECYCLE-PILOT-20261227` **Expiry, durable details and recovery of source briefings** - `completed`; Saving durable facts separately can preserve evidence while expired daily records leave current recall. Decision: Measure extraction quality and history recovery on private, independent restores before changing defaults. Artifacts: 1. Updated: `2026-12-27`.
+- `EXP-SELECTIVE-RANK-20261227` **Selective context enrichment and answer reranking** - `completed`; Restoring only relevant dates and speakers can retain useful evidence. Verifier selection between two drafts may improve generated answers without additional refusals. Decision: Keep defaults unchanged. Prior packing remains the reference. Test prompt selection and verifier discrimination on new histories before paying for two drafts. Artifacts: 1. Updated: `2026-12-27`.
+- `EXP-AWARE-READER-20261226` **Speaker and time context with answer-level verification** - `completed`; Preserving dialogue headers may improve answers. Scoring the actual draft against visible passages may identify unsupported answers while limiting false abstentions. Decision: Keep defaults unchanged. Retain the prior packer as an experimental reference. Test compact headers and draft ranking on new histories. Artifacts: 1. Updated: `2026-12-26`.
+- `EXP-PACKING-ABSTENTION-20261226` **Evidence-preserving context packing and reader-aware abstention** - `completed`; Choosing query-relevant passages can preserve more answers in 512 tokens. A warning when those passages lack support could reduce unsupported answers. Decision: Keep defaults. Test packing on new histories with a stronger reader. Avoid automatic vetoes based on weak span support. Artifacts: 1. Updated: `2026-12-26`.
+- `EXP-TRIGGER-READER-20261226` **Confidence trigger, candidate evidence and reader outcomes** - `completed`; A cheap lexical trigger can retain useful retries. Checking only the proposed memory could stop unsupported changes and improve generated answers. Decision: Keep defaults. Test passage selection and explicit reader abstention before more retrieval changes. Use the trigger only in opt-in trials. Artifacts: 1. Updated: `2026-12-26`.
+- `EXP-FAST-VERIFY-20261226` **Single-search adaptive recall and independent verification** - `completed`; Reusing ranked candidates can avoid a second search. A separate BERT model could prevent unsupported substitutions. Decision: Keep defaults. Prefer full-window reuse in adaptive trials. Test evidence attributable to the new memory before gating substitutions. Artifacts: 1. Updated: `2026-12-26`.
+- `EXP-SEMANTIC-ADAPTIVE-20261226` **Native semantic graph and adaptive recall** - `completed`; A scoped semantic neighbor and one confidence-triggered retry can recover missing evidence without discarding useful direct matches. Decision: Keep opt-in. Test independent verification and cheaper triggers before expanding use. Artifacts: 1. Updated: `2026-12-26`.
+- `EXP-SELECTIVE-RECALL-20261226` **Selective graph expansion and evidence-aware abstention** - `completed`; Selective traversal can improve linked evidence coverage and a local answerability check can reject unsupported questions without losing useful results. Decision: Keep both opt-in. Test naturally occurring semantic edges and calibrate abstention on independent conversational examples. Artifacts: 1. Updated: `2026-12-26`.
 - `EXP-GATED-FLAG-SWEEP` **Default sweep of off-by-default ranking flags (relevance gate, recency bias, Voyage query input_type)** - `completed`; Some ranking improvements shipped behind off-by-default flags since June are safe and positive enough to become defaults, so users who never read the tech docs get them. Decision: Recommend flipping VOYAGE_INPUT_TYPES default to query (Voyage users). RECALL_RELEVANCE_GATE=0.40 is a low-risk candidate second flip (separately changelogged), not proven by this run; 0.15 is not worth shipping. Do not flip RECALL_RECENCY_BIAS until the temporal-intent trigger stops firing on descriptive 'current' and leaves two-event comparisons alone. Flip one flag at a time. Artifacts: 65. Updated: `2026-11-13`.
 - `EXP-ORIGINAL-TEXT-20261111` **Original-text index versus chunk retrieval diagnostic** - `completed`; A separate native original-text index can recover facts lost during summarization without crossing scope or lifecycle boundaries; chunk vectors may improve evidence coverage. Decision: Use explicit legacy trust only in disposable tests; do not infer agent success or production latency. Investigate calibrated abstention and a matched server chunk arm. Artifacts: 1. Updated: `2026-11-11`.
 - `EXP-PRECISION-CONTEXT-20261026` **Paired support-label context pruning diagnostic** - `completed`; Removing off-label retrieved context may improve preference answer correctness while preserving all retrieved labeled support. Decision: Keep retrieval unchanged; validate the scorer with privacy-reviewed synthetic regressions and a fresh holdout before the next matched preference-to-answer experiment. Artifacts: 7. Updated: `2026-11-11`.
@@ -38,6 +50,18 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ```mermaid
 flowchart LR
+  EXP_BRIEFING_FIELD_20261227["EXP-BRIEFING-FIELD-20261227: Historical coverage and selective expiry on real briefings"]
+  EXP_SELECTIVE_REPLAY_20261227["EXP-SELECTIVE-REPLAY-20261227: Selective briefing expiry and chronological semantic replay"]
+  EXP_LOCAL_LIFECYCLE_20261227["EXP-LOCAL-LIFECYCLE-20261227: Local lifecycle replay, evidence retention and inference reuse"]
+  EXP_DECAY_BATCHING_20261227["EXP-DECAY-BATCHING-20261227: Grouped decay writes on a fixed synthetic graph"]
+  EXP_LIFECYCLE_PILOT_20261227["EXP-LIFECYCLE-PILOT-20261227: Expiry, durable details and recovery of source briefings"]
+  EXP_SELECTIVE_RANK_20261227["EXP-SELECTIVE-RANK-20261227: Selective context enrichment and answer reranking"]
+  EXP_AWARE_READER_20261226["EXP-AWARE-READER-20261226: Speaker and time context with answer-level verification"]
+  EXP_PACKING_ABSTENTION_20261226["EXP-PACKING-ABSTENTION-20261226: Evidence-preserving context packing and reader-aware abstention"]
+  EXP_TRIGGER_READER_20261226["EXP-TRIGGER-READER-20261226: Confidence trigger, candidate evidence and reader outcomes"]
+  EXP_FAST_VERIFY_20261226["EXP-FAST-VERIFY-20261226: Single-search adaptive recall and independent verification"]
+  EXP_SEMANTIC_ADAPTIVE_20261226["EXP-SEMANTIC-ADAPTIVE-20261226: Native semantic graph and adaptive recall"]
+  EXP_SELECTIVE_RECALL_20261226["EXP-SELECTIVE-RECALL-20261226: Selective graph expansion and evidence-aware abstention"]
   EXP_GATED_FLAG_SWEEP["EXP-GATED-FLAG-SWEEP: Default sweep of off-by-default ranking flags (relevance gate, recency bias, Voyage query input_type)"]
   EXP_PR289_VOYAGE_INPUT_TYPES["EXP-PR289-VOYAGE-INPUT-TYPES: PR #289 Voyage input_type roles (VOYAGE_INPUT_TYPES off vs query)"]
   EXP_GRAPH_VALUE_20261111["EXP-GRAPH-VALUE-20261111: Controlled graph expansion and scope diagnostic"]
@@ -62,6 +86,26 @@ flowchart LR
   EXP_WRIT["EXP-WRIT: WRIT adapter diagnostics"]
   EXP_MATURATION["EXP-MATURATION: Memory maturation evaluation concept"]
   EXP_ORPHAN_FAMA_MEMORA_RELCHAIN["EXP-ORPHAN-FAMA-MEMORA-RELCHAIN: Undocumented FAMA, Memora, and relation-chain result clusters"]
+  EXP_BRIEFING_FIELD_20261227 --> EXP_SELECTIVE_REPLAY_20261227
+  EXP_BRIEFING_FIELD_20261227 --> EXP_DECAY_BATCHING_20261227
+  EXP_SELECTIVE_REPLAY_20261227 --> EXP_LOCAL_LIFECYCLE_20261227
+  EXP_SELECTIVE_REPLAY_20261227 --> EXP_DECAY_BATCHING_20261227
+  EXP_LOCAL_LIFECYCLE_20261227 --> EXP_LIFECYCLE_PILOT_20261227
+  EXP_LOCAL_LIFECYCLE_20261227 --> EXP_DECAY_BATCHING_20261227
+  EXP_DECAY_BATCHING_20261227 --> EXP_LIFECYCLE_PILOT_20261227
+  EXP_LIFECYCLE_PILOT_20261227 --> EXP_SELECTIVE_RANK_20261227
+  EXP_SELECTIVE_RANK_20261227 --> EXP_AWARE_READER_20261226
+  EXP_AWARE_READER_20261226 --> EXP_PACKING_ABSTENTION_20261226
+  EXP_PACKING_ABSTENTION_20261226 --> EXP_TRIGGER_READER_20261226
+  EXP_TRIGGER_READER_20261226 --> EXP_FAST_VERIFY_20261226
+  EXP_TRIGGER_READER_20261226 --> EXP_SEMANTIC_ADAPTIVE_20261226
+  EXP_FAST_VERIFY_20261226 --> EXP_SEMANTIC_ADAPTIVE_20261226
+  EXP_SEMANTIC_ADAPTIVE_20261226 --> EXP_SELECTIVE_RECALL_20261226
+  EXP_SEMANTIC_ADAPTIVE_20261226 --> EXP_GRAPH_VALUE_20261111
+  EXP_SEMANTIC_ADAPTIVE_20261226 --> EXP_NEG_CONTROL
+  EXP_SELECTIVE_RECALL_20261226 --> EXP_GRAPH_VALUE_20261111
+  EXP_SELECTIVE_RECALL_20261226 --> EXP_NEG_CONTROL
+  EXP_SELECTIVE_RECALL_20261226 --> EXP_ORIGINAL_TEXT_20261111
   EXP_GATED_FLAG_SWEEP --> EXP_PR289_VOYAGE_INPUT_TYPES
   EXP_GATED_FLAG_SWEEP --> EXP_BEAM_RETRIEVAL
   EXP_GATED_FLAG_SWEEP --> EXP_RULESET_ISO

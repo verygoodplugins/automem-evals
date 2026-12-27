@@ -1,0 +1,98 @@
+{
+  "snapshot": {
+    "top_neighbor_percentiles_10_50_90": [
+      0.509,
+      0.638,
+      0.741
+    ],
+    "thresholds": {
+      "0.6": {
+        "undirected_pairs": 79,
+        "nodes": 50
+      },
+      "0.65": {
+        "undirected_pairs": 38,
+        "nodes": 37
+      },
+      "0.7": {
+        "undirected_pairs": 16,
+        "nodes": 22
+      },
+      "0.75": {
+        "undirected_pairs": 3,
+        "nodes": 6
+      },
+      "0.8": {
+        "undirected_pairs": 1,
+        "nodes": 2
+      },
+      "0.85": {
+        "undirected_pairs": 1,
+        "nodes": 2
+      },
+      "0.9": {
+        "undirected_pairs": 0,
+        "nodes": 0
+      }
+    }
+  },
+  "bge": {
+    "top_neighbor_percentiles_10_50_90": [
+      0.688,
+      0.755,
+      0.823
+    ],
+    "thresholds": {
+      "0.6": {
+        "undirected_pairs": 284,
+        "nodes": 78
+      },
+      "0.65": {
+        "undirected_pairs": 239,
+        "nodes": 77
+      },
+      "0.7": {
+        "undirected_pairs": 146,
+        "nodes": 66
+      },
+      "0.75": {
+        "undirected_pairs": 82,
+        "nodes": 41
+      },
+      "0.8": {
+        "undirected_pairs": 20,
+        "nodes": 18
+      },
+      "0.85": {
+        "undirected_pairs": 1,
+        "nodes": 2
+      },
+      "0.9": {
+        "undirected_pairs": 0,
+        "nodes": 0
+      }
+    }
+  },
+  "routing": {
+    "pairs": {
+      "Context to Context": 1,
+      "Context to Habit": 1,
+      "Context to Memory": 25,
+      "Context to Preference": 2,
+      "Decision to Decision": 10,
+      "Decision to Memory": 1,
+      "Insight to Context": 1,
+      "Insight to Memory": 9,
+      "Insight to Preference": 1,
+      "Pattern to Context": 1,
+      "Pattern to Memory": 6,
+      "Preference to Context": 3,
+      "Preference to Habit": 1,
+      "Preference to Memory": 11,
+      "Preference to Preference": 5
+    },
+    "would_try_provider": 52,
+    "rule_agrees": 16,
+    "rule_disagrees": 10
+  }
+}

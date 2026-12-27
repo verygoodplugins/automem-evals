@@ -1,0 +1,4 @@
+# /etc/sudoers.d/lab-commands, root:root 0440. Remove the bootstrap ALL grant separately.
+lab-admin ALL=(lab-cpu) NOPASSWD: NOSETENV: /usr/local/bin/automem-lab status, \
+    /usr/local/bin/automem-lab report, /usr/local/bin/automem-lab compare, \
+    /usr/local/bin/automem-lab timing, /usr/local/bin/automem-lab capacity

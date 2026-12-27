@@ -1,0 +1,129 @@
+{
+  "dataset_sha256": "c0519be25907005ba873c927c50877471d550873039d96c041554d0075a78ace",
+  "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "maturation": "cold",
+  "scorer": "beam_retrieval_eval.score_question",
+  "k": 100,
+  "overall": {
+    "total_questions": 20,
+    "pass_rate": 0.9,
+    "mean_proxy_score": 0.691,
+    "mean_rubric_overlap": 0.4391,
+    "source_chat_hit_rate": 1.0,
+    "source_chat_hit_denominator": 18,
+    "abstention_evidence_absence_rate": 0.0,
+    "abstention_denominator": 2
+  },
+  "by_question_type": {
+    "abstention": {
+      "description": "Withholding answers when evidence is absent from the conversation",
+      "total": 2,
+      "pass_rate": 0.0,
+      "mean_proxy_score": 0.0,
+      "mean_rubric_overlap": 0.6167,
+      "source_chat_hit_rate": null,
+      "source_chat_hit_denominator": 0,
+      "abstention_evidence_absence_rate": 0.0,
+      "abstention_denominator": 2
+    },
+    "contradiction_resolution": {
+      "description": "Detecting and reconciling inconsistent statements across dialogue turns",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.761,
+      "mean_rubric_overlap": 0.4026,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    },
+    "event_ordering": {
+      "description": "Reconstructing the chronological sequence of events and developments",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.9466,
+      "mean_rubric_overlap": 0.8666,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    },
+    "information_extraction": {
+      "description": "Recalling specific entities, dates, numbers, and factual details",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.7674,
+      "mean_rubric_overlap": 0.4186,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    },
+    "instruction_following": {
+      "description": "Sustained adherence to user-specified constraints and formatting preferences",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.7286,
+      "mean_rubric_overlap": 0.3215,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    },
+    "knowledge_update": {
+      "description": "Revising stored facts when new or corrected information appears",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.7667,
+      "mean_rubric_overlap": 0.4166,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    },
+    "multi_session_reasoning": {
+      "description": "Integrating evidence scattered across non-adjacent dialogue segments",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.7591,
+      "mean_rubric_overlap": 0.3979,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    },
+    "preference_following": {
+      "description": "Adapting responses to evolving user preferences and personal choices",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.6778,
+      "mean_rubric_overlap": 0.1944,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    },
+    "summarization": {
+      "description": "Abstracting and compressing dialogue content into concise summaries",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.7296,
+      "mean_rubric_overlap": 0.3241,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    },
+    "temporal_reasoning": {
+      "description": "Reasoning about explicit and implicit time relations, durations, and sequences",
+      "total": 2,
+      "pass_rate": 1.0,
+      "mean_proxy_score": 0.7727,
+      "mean_rubric_overlap": 0.4315,
+      "source_chat_hit_rate": 1.0,
+      "source_chat_hit_denominator": 2,
+      "abstention_evidence_absence_rate": null,
+      "abstention_denominator": 0
+    }
+  }
+}

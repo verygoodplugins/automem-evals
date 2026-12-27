@@ -1,6 +1,72 @@
 {
-  "artifact_overlay_root": "/Users/jgarturo/Projects/OpenAI/automem-evals.worktrees/graph-value-probe",
+  "artifact_overlay_root": ".",
   "artifacts": [
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/controlled/policies.md",
+      "title": "Selective graph expansion and evidence-aware abstention"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/controlled/tracks/README.md",
+      "title": "Semantic graphs and adaptive retrieval"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/controlled/efficiency/README.md",
+      "title": "Single-search adaptive recall and independent verification"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/controlled/reader/README.md",
+      "title": "Confidence trigger, candidate verification and generated answers"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/controlled/packing/README.md",
+      "title": "What reaches the reader after AutoMem recall?"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/controlled/aware/README.md",
+      "title": "Do speaker labels, session dates and draft verification improve AutoMem answers?"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/controlled/rank/README.md",
+      "title": "Does adding context or choosing between drafts improve AutoMem answers?"
+    },
+    {
+      "created_at": null,
+      "kind": "session-note",
+      "path": "docs/session_controlled-retrieval.md",
+      "title": "Controlled retrieval and maturation"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261227-local-lifecycle.md",
+      "title": "AutoMem lifecycle pilot, 27 December 2026"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261227-selective-replay.md",
+      "title": "Selective expiry and historical replay, 27 December 2026"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261227-briefing-field.md",
+      "title": "Historical coverage and real daily briefings"
+    },
     {
       "created_at": "2026-04-17T23:09:40",
       "kind": "ruleset-comparison",
@@ -2439,7 +2505,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-12-27T16:32:23+00:00",
+  "generated_at": "2026-12-27T19:57:40+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3481,7 +3547,19 @@
       "EXP-PR289-VOYAGE-INPUT-TYPES",
       "EXP-PRECISION-CONTEXT-20261026",
       "EXP-ORIGINAL-TEXT-20261111",
-      "EXP-GRAPH-VALUE-20261111"
+      "EXP-GRAPH-VALUE-20261111",
+      "EXP-SELECTIVE-RECALL-20261226",
+      "EXP-SEMANTIC-ADAPTIVE-20261226",
+      "EXP-FAST-VERIFY-20261226",
+      "EXP-TRIGGER-READER-20261226",
+      "EXP-PACKING-ABSTENTION-20261226",
+      "EXP-AWARE-READER-20261226",
+      "EXP-SELECTIVE-RANK-20261227",
+      "EXP-LIFECYCLE-PILOT-20261227",
+      "EXP-DECAY-BATCHING-20261227",
+      "EXP-LOCAL-LIFECYCLE-20261227",
+      "EXP-SELECTIVE-REPLAY-20261227",
+      "EXP-BRIEFING-FIELD-20261227"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3493,12 +3571,390 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 5,
+    "completed": 17,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261227-briefing-field.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261227-briefing-field.md",
+        "experiments/local_pilot/historical/FIELD.md",
+        "experiments/local_pilot/REGRESSION.md"
+      ],
+      "branch": "codex/local-lifecycle-pilot",
+      "decision": "Keep retention unchanged. Use time windows only with date evidence. Compare reviewed server commits on the frozen slice. Test enabled maintenance, concurrent reads and rollback separately before rollout.",
+      "hypothesis": "Dated checkpoints can recover earlier evidence. Selective expiry may reduce older briefing results while preserving the original in history.",
+      "id": "EXP-BRIEFING-FIELD-20261227",
+      "notes": "Local encoder and fixed graph, with scheduled work disabled. Exact-date and approximate-date questions are source controls. Natural questions have no independent quality labels. Keep all private results outside Git.",
+      "pr": null,
+      "related": [
+        "EXP-SELECTIVE-REPLAY-20261227",
+        "EXP-DECAY-BATCHING-20261227"
+      ],
+      "result": "Dated checkpoints improved coverage. Selective expiry preserved logged rankings but hid retrievable passages. A caller-supplied approximate date helped locate briefings. An arbitrary week reduced quote availability on natural questions. The private regression control matched across equivalent server exports.",
+      "started": "2026-12-27",
+      "status": "completed",
+      "title": "Historical coverage and selective expiry on real briefings",
+      "updated": "2026-12-27",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261227-selective-replay.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261227-selective-replay.md",
+        "experiments/local_pilot/SELECTIVE.md",
+        "experiments/local_pilot/historical/REPLAY.md",
+        "experiments/local_pilot/historical/EVENTS.md",
+        "experiments/local_pilot/historical/SEMANTIC.md",
+        "experiments/local_pilot/historical/OBSERVED.md"
+      ],
+      "branch": "codex/local-lifecycle-pilot",
+      "decision": "Keep defaults. Test unseen templates with independent review. Separate missing historical sources from ranking differences. Require crash recovery and consistent guarded write gains before enabling batching.",
+      "hypothesis": "Keeping uncertain briefings current can preserve reader evidence. A cached year of observed and archive-supplemented events can fit the local budget across three rates.",
+      "id": "EXP-SELECTIVE-REPLAY-20261227",
+      "notes": "Local BGE proxy, immutable observed timeline, fixed archive supplement, extractive reader and exclusive stores. No production parity or answer quality claim. Private measurements remain outside Git.",
+      "pr": null,
+      "related": [
+        "EXP-LOCAL-LIFECYCLE-20261227",
+        "EXP-DECAY-BATCHING-20261227"
+      ],
+      "result": "Selective expiry supported 15/15 fictional answers and kept 5/5 originals in the historical top five. Only 3/5 originals ranked first. The verified 5,000-source reconstruction finished within two hours. All three score traces and every rendered packet matched on repeat.",
+      "started": "2026-12-27",
+      "status": "completed",
+      "title": "Selective briefing expiry and chronological semantic replay",
+      "updated": "2026-12-27",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261227-local-lifecycle.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261227-local-lifecycle.md",
+        "data/results/lifecycle-20261227/observations.json",
+        "experiments/local_pilot/RUN.md",
+        "experiments/local_pilot/clock/README.md",
+        "experiments/local_pilot/historical/README.md",
+        "experiments/local_pilot/inference/README.md",
+        "experiments/decay_batching/observed/local-arm64/README.md"
+      ],
+      "branch": "codex/local-lifecycle-pilot",
+      "decision": "Keep defaults. Test selective expiry with independent evidence review and history recovery. Limit grouped writes to quiescent lab data.",
+      "hypothesis": "Expiring briefings after saving linked facts can improve outcome retrieval without sacrificing unique details. Cached work and grouped decay can make annual controls practical.",
+      "id": "EXP-LOCAL-LIFECYCLE-20261227",
+      "notes": "Synthetic schedule and stock database scorer. Static restore controls are separate. Historical semantic replay and human calibration remain open.",
+      "pr": null,
+      "related": [
+        "EXP-LIFECYCLE-PILOT-20261227",
+        "EXP-DECAY-BATCHING-20261227"
+      ],
+      "result": "The cached 5,000-source synthetic year across three policies took 1,403.883 s with disposable stores. All 2,185,947 buffered scores matched the clock. Fresh references agreed on 15 requests. With next-day expiry, handwritten notes recovered 5/5 current details. Qwen extraction recovered 4/5 with 3/5 supported reader answers.",
+      "started": "2026-12-27",
+      "status": "completed",
+      "title": "Local lifecycle replay, evidence retention and inference reuse",
+      "updated": "2026-12-27",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "docs/session_controlled-retrieval.md"
+      ],
+      "artifacts": [
+        "docs/session_controlled-retrieval.md",
+        "experiments/decay_batching/README.md",
+        "experiments/decay_batching/replay-cost.html",
+        "experiments/decay_batching/observed/timing.json",
+        "experiments/decay_batching/observed/comparison.json",
+        "experiments/decay_batching/observed/verification/timing.json",
+        "experiments/decay_batching/observed/verification/comparison.json",
+        "experiments/local_pilot/lab/RESULTS.md",
+        "experiments/local_pilot/lab/README.md"
+      ],
+      "branch": "codex/local-lifecycle-pilot",
+      "decision": "Keep the prototype isolated. Check eligibility, failures, retries, concurrent edits and retrieval parity on more varied graphs before considering a product change.",
+      "hypothesis": "Prefetching degrees and batching writes can preserve scores while reducing the cost of a decay pass.",
+      "id": "EXP-DECAY-BATCHING-20261227",
+      "notes": "Two original trials on a four-CPU quota. On the isolated x86 CPU lab, two more trials matched every score with stock to grouped median ratios of 3.95\u00d7 and 4.71\u00d7. Three 5,000-record database pairs fit concurrently. Measure latency serially. Annual replay time is a projection. No LLM inference or private corpus.",
+      "pr": null,
+      "related": [
+        "EXP-LIFECYCLE-PILOT-20261227"
+      ],
+      "result": "On 2,500 synthetic records, stock took 22.19 s and the grouped median took 2.68 s. A second trial took 25.07 s and 2.66 s respectively. Graph scores agreed exactly and vector payloads agreed within 0.000001.",
+      "started": "2026-12-27",
+      "status": "completed",
+      "title": "Grouped decay writes on a fixed synthetic graph",
+      "updated": "2026-12-27",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "docs/session_controlled-retrieval.md"
+      ],
+      "artifacts": [
+        "docs/session_controlled-retrieval.md",
+        "experiments/lifecycle/README.md",
+        "experiments/lifecycle/results/retention.json",
+        "experiments/lifecycle/results/geometry.json",
+        "experiments/lifecycle/results/payload.json"
+      ],
+      "branch": null,
+      "decision": "Measure extraction quality and history recovery on private, independent restores before changing defaults.",
+      "hypothesis": "Saving durable facts separately can preserve evidence while expired daily records leave current recall.",
+      "id": "EXP-LIFECYCLE-PILOT-20261227",
+      "notes": "Synthetic mechanism controls with the consolidation clock patch. The private pilot remains unscored.",
+      "pr": null,
+      "related": [
+        "EXP-SELECTIVE-RANK-20261227"
+      ],
+      "result": "Five synthetic projects. Expiry alone recovered 5/5 current outcomes and 0/5 unique details in the top five. With handwritten fact extraction, all five outcomes, details and historical originals were recovered. Three outcomes ranked first.",
+      "started": "2026-12-27",
+      "status": "completed",
+      "title": "Expiry, durable details and recovery of source briefings",
+      "updated": "2026-12-27",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/controlled/rank/README.md"
+      ],
+      "artifacts": [
+        "data/results/controlled/rank/README.md",
+        "data/results/controlled/rank/base.json",
+        "data/results/controlled/rank/large.json",
+        "data/results/controlled/rank/previous.json",
+        "data/results/controlled/rank/retrieval.json",
+        "data/results/controlled/rank/timing.json"
+      ],
+      "branch": null,
+      "decision": "Keep defaults unchanged. Prior packing remains the reference. Test prompt selection and verifier discrimination on new histories before paying for two drafts.",
+      "hypothesis": "Restoring only relevant dates and speakers can retain useful evidence. Verifier selection between two drafts may improve generated answers without additional refusals.",
+      "id": "EXP-SELECTIVE-RANK-20261227",
+      "notes": "Fresh LongMemEval-S, 24 intact and 24 filtered histories plus 12 source-withholding probes. Separate 96-question LoCoMo replay with the prior graph and packer. Local FLAN-T5 Large, Base and BERT. No remote judge.",
+      "pr": null,
+      "related": [
+        "EXP-AWARE-READER-20261226"
+      ],
+      "result": "On 48 fresh questions, prior packing raised Large F1 from 24.41% to 36.65%. Enrichment and reranking together reached 36.08% for Large and 34.17% for Base. Combined graph and default retrieval returned identical lists. Prior LoCoMo graph replay reproduced 45.35% F1.",
+      "started": "2026-12-27",
+      "status": "completed",
+      "title": "Selective context enrichment and answer reranking",
+      "updated": "2026-12-27",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/controlled/aware/README.md"
+      ],
+      "artifacts": [
+        "data/results/controlled/aware/README.md",
+        "data/results/controlled/aware/base.json",
+        "data/results/controlled/aware/context.json",
+        "data/results/controlled/aware/large.json",
+        "data/results/controlled/aware/retrieval.json",
+        "data/results/controlled/aware/timing.json"
+      ],
+      "branch": null,
+      "decision": "Keep defaults unchanged. Retain the prior packer as an experimental reference. Test compact headers and draft ranking on new histories.",
+      "hypothesis": "Preserving dialogue headers may improve answers. Scoring the actual draft against visible passages may identify unsupported answers while limiting false abstentions.",
+      "id": "EXP-AWARE-READER-20261226",
+      "notes": "Four live retrieval methods, six held-out LoCoMo histories and two calibration histories. FLAN-T5 Large and Base, local BERT verification, 512-token input budget, no external judge. Category 5 is a separate adversarial refusal diagnostic.",
+      "pr": null,
+      "related": [
+        "EXP-PACKING-ABSTENTION-20261226"
+      ],
+      "result": "With default retrieval, Large exact answers went from 19 to 23 with prior packing and 24 with speaker and time context. F1 was 35.5%, 43.0% and 42.0%. Both calibrated cutoffs were zero. A 0.1 cutoff with the new packer lost six Large exact answers.",
+      "started": "2026-12-26",
+      "status": "completed",
+      "title": "Speaker and time context with answer-level verification",
+      "updated": "2026-12-26",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/controlled/packing/README.md"
+      ],
+      "artifacts": [
+        "data/results/controlled/packing/README.md",
+        "data/results/controlled/packing/base.json",
+        "data/results/controlled/packing/budget.json",
+        "data/results/controlled/packing/small.json",
+        "data/results/controlled/packing/timing.json"
+      ],
+      "branch": null,
+      "decision": "Keep defaults. Test packing on new histories with a stronger reader. Avoid automatic vetoes based on weak span support.",
+      "hypothesis": "Choosing query-relevant passages can preserve more answers in 512 tokens. A warning when those passages lack support could reduce unsupported answers.",
+      "id": "EXP-PACKING-ABSTENTION-20261226",
+      "notes": "Generated answers with FLAN-T5 Base and Small on 285 questions per model. The replay used ordered text captured in the previous HTTP benchmark. Includes a matched evidence budget audit and separate serial reader timing.",
+      "pr": null,
+      "related": [
+        "EXP-TRIGGER-READER-20261226"
+      ],
+      "result": "Default recall plus packing preserved 59 of 73 literal references versus 48. Base exact answers rose from 22 to 24 of 214 and Small from 9 to 12. Adding the warning left Base correct abstentions at 8 of 29 and raised false abstentions from 3 to 8.",
+      "started": "2026-12-26",
+      "status": "completed",
+      "title": "Evidence-preserving context packing and reader-aware abstention",
+      "updated": "2026-12-26",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/controlled/reader/README.md"
+      ],
+      "artifacts": [
+        "data/results/controlled/reader/README.md",
+        "data/results/controlled/reader/additional.json",
+        "data/results/controlled/reader/base_additional.json",
+        "data/results/controlled/reader/base_locomo.json",
+        "data/results/controlled/reader/base_longmem.json",
+        "data/results/controlled/reader/beam.json",
+        "data/results/controlled/reader/beam10.json",
+        "data/results/controlled/reader/locomo.json",
+        "data/results/controlled/reader/longmem.json",
+        "data/results/controlled/reader/small_additional.json",
+        "data/results/controlled/reader/small_locomo.json",
+        "data/results/controlled/reader/small_longmem.json",
+        "data/results/controlled/reader/timing.json",
+        "data/results/controlled/reader/visibility.json"
+      ],
+      "branch": null,
+      "decision": "Keep defaults. Test passage selection and explicit reader abstention before more retrieval changes. Use the trigger only in opt-in trials.",
+      "hypothesis": "A cheap lexical trigger can retain useful retries. Checking only the proposed memory could stop unsupported changes and improve generated answers.",
+      "id": "EXP-TRIGGER-READER-20261226",
+      "notes": "Matched native graph recall, separate timing sample and local generated answers on 285 questions with two pinned FLAN-T5 sizes. Normalized exact match and token F1 without a judge.",
+      "pr": null,
+      "related": [
+        "EXP-FAST-VERIFY-20261226",
+        "EXP-SEMANTIC-ADAPTIVE-20261226"
+      ],
+      "result": "Trigger matched all 243 prior reuse coverage outcomes with 219 versus 369 primary scoring calls. Candidate verification blocked the prior negative promotion and both LoCoMo gains. FLAN-T5 Base abstained on 7/29 negatives with default retrieval versus 25/29 without context.",
+      "started": "2026-12-26",
+      "status": "completed",
+      "title": "Confidence trigger, candidate evidence and reader outcomes",
+      "updated": "2026-12-26",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/controlled/efficiency/README.md"
+      ],
+      "artifacts": [
+        "data/results/controlled/efficiency/README.md",
+        "data/results/controlled/efficiency/additional.json",
+        "data/results/controlled/efficiency/audit.json",
+        "data/results/controlled/efficiency/beam.json",
+        "data/results/controlled/efficiency/beam10.json",
+        "data/results/controlled/efficiency/locomo.json",
+        "data/results/controlled/efficiency/longmem.json",
+        "data/results/controlled/efficiency/reuse.json",
+        "data/results/controlled/efficiency/reuse_extra.json",
+        "data/results/controlled/efficiency/reuse_lme.json",
+        "data/results/controlled/efficiency/timing.json"
+      ],
+      "branch": null,
+      "decision": "Keep defaults. Prefer full-window reuse in adaptive trials. Test evidence attributable to the new memory before gating substitutions.",
+      "hypothesis": "Reusing ranked candidates can avoid a second search. A separate BERT model could prevent unsupported substitutions.",
+      "id": "EXP-FAST-VERIFY-20261226",
+      "notes": "Matched source coverage, native graphs, separate wider-retry audit and warm serial HTTP sample. The models share the SQuAD2 task. No generated answers or paid providers.",
+      "pr": null,
+      "related": [
+        "EXP-SEMANTIC-ADAPTIVE-20261226"
+      ],
+      "result": "Full-window reuse matched adaptive on 184 LoCoMo cases, avoiding 108 wider searches. Short windows lost four hits versus adaptive. BERT missed the prior negative promotion and blocked both prior direct gains.",
+      "started": "2026-12-26",
+      "status": "completed",
+      "title": "Single-search adaptive recall and independent verification",
+      "updated": "2026-12-26",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/controlled/tracks/README.md"
+      ],
+      "artifacts": [
+        "data/results/controlled/tracks/README.md",
+        "data/results/controlled/tracks/native.json",
+        "data/results/controlled/tracks/beam.json",
+        "data/results/controlled/tracks/beam10.json",
+        "data/results/controlled/tracks/union.json",
+        "data/results/controlled/tracks/mutual.json"
+      ],
+      "branch": null,
+      "decision": "Keep opt-in. Test independent verification and cheaper triggers before expanding use.",
+      "hypothesis": "A scoped semantic neighbor and one confidence-triggered retry can recover missing evidence without discarding useful direct matches.",
+      "id": "EXP-SEMANTIC-ADAPTIVE-20261226",
+      "notes": "Native enrichment linker on frozen corpora. The confidence score is uncalibrated. No paid providers or generated answers.",
+      "pr": null,
+      "related": [
+        "EXP-SELECTIVE-RECALL-20261226",
+        "EXP-GRAPH-VALUE-20261111",
+        "EXP-NEG-CONTROL"
+      ],
+      "result": "Combined coverage moved from 101/136 to 103/136 on LoCoMo and from 26/30 to 27/30 on LongMemEval-S. BEAM stayed at 18/20. Advisory flagged 27/29 negatives and 12/30 positives as weak.",
+      "started": "2026-12-26",
+      "status": "completed",
+      "title": "Native semantic graph and adaptive recall",
+      "updated": "2026-12-26",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/controlled/policies.md"
+      ],
+      "artifacts": [
+        "data/results/controlled/policies.md",
+        "data/results/controlled/policies.json",
+        "data/results/controlled/excerpt.json",
+        "data/results/controlled/turns.json"
+      ],
+      "branch": null,
+      "decision": "Keep both opt-in. Test naturally occurring semantic edges and calibrate abstention on independent conversational examples.",
+      "hypothesis": "Selective traversal can improve linked evidence coverage and a local answerability check can reject unsupported questions without losing useful results.",
+      "id": "EXP-SELECTIVE-RECALL-20261226",
+      "notes": "Five paired HTTP arms using BGE-small and a local SQuAD2 model. Exploratory source coverage and empty-list checks only.",
+      "pr": null,
+      "related": [
+        "EXP-GRAPH-VALUE-20261111",
+        "EXP-NEG-CONTROL",
+        "EXP-ORIGINAL-TEXT-20261111"
+      ],
+      "result": "Selective expansion moved linked procedure lookups from 1/16 to 15/16 and tied default on the two public replay sets. Complete checks rejected 15/18 short negatives but lost three paraphrases. On individual LoCoMo turns, coverage fell from 72/136 to 27/136.",
+      "started": "2026-12-26",
+      "status": "completed",
+      "title": "Selective graph expansion and evidence-aware abstention",
+      "updated": "2026-12-26",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 65,
       "artifact_samples": [

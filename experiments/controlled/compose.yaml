@@ -1,0 +1,10 @@
+services:
+  graph:
+    image: falkordb/falkordb@sha256:581f33b16b77e4eaf07ad5c862c470d02bd53113b06aad9b8030620e730d8977
+    ports: ["127.0.0.1:16387:6379"]
+  vectors:
+    image: qdrant/qdrant@sha256:da426bb8aa0ba0a3032b3110e71d0d1516d51a686aa17b39bde4e090ce3b8e7c
+    ports: ["127.0.0.1:16338:6333"]
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__STORAGE__OPTIMIZERS__DEFAULT_SEGMENT_NUMBER: "1"

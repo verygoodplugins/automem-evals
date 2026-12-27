@@ -1,0 +1,2061 @@
+{
+  "arms": {
+    "default": {},
+    "always": {
+      "expand_relations": "true"
+    },
+    "selective": {
+      "expand_relations": "selective"
+    },
+    "evidence": {
+      "evidence_check": "excerpt"
+    },
+    "both": {
+      "expand_relations": "selective",
+      "evidence_check": "excerpt"
+    }
+  },
+  "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "results": {
+    "holdout": {
+      "overall": {
+        "default": {
+          "n": 42,
+          "passed": 24,
+          "returned": 210,
+          "expanded": 0,
+          "unchecked": 42,
+          "p50": 24.804,
+          "p95": 37.679
+        },
+        "always": {
+          "n": 42,
+          "passed": 24,
+          "returned": 210,
+          "expanded": 0,
+          "unchecked": 42,
+          "p50": 32.019,
+          "p95": 56.215
+        },
+        "selective": {
+          "n": 42,
+          "passed": 24,
+          "returned": 210,
+          "expanded": 0,
+          "unchecked": 42,
+          "p50": 24.003,
+          "p95": 42.02
+        },
+        "evidence": {
+          "n": 42,
+          "passed": 36,
+          "returned": 120,
+          "expanded": 0,
+          "supported": 21,
+          "abstained": 18,
+          "skipped": 3,
+          "p50": 51.188,
+          "p95": 70.496
+        },
+        "both": {
+          "n": 42,
+          "passed": 36,
+          "returned": 120,
+          "expanded": 0,
+          "supported": 21,
+          "abstained": 18,
+          "skipped": 3,
+          "p50": 50.883,
+          "p95": 96.56
+        }
+      },
+      "categories": {
+        "literal": {
+          "default": {
+            "n": 12,
+            "passed": 12,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 21.789,
+            "p95": 32.109
+          },
+          "always": {
+            "n": 12,
+            "passed": 12,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 23.386,
+            "p95": 56.215
+          },
+          "selective": {
+            "n": 12,
+            "passed": 12,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 24.617,
+            "p95": 43.927
+          },
+          "evidence": {
+            "n": 12,
+            "passed": 12,
+            "returned": 60,
+            "expanded": 0,
+            "supported": 12,
+            "p50": 53.259,
+            "p95": 67.472
+          },
+          "both": {
+            "n": 12,
+            "passed": 12,
+            "returned": 60,
+            "expanded": 0,
+            "supported": 12,
+            "p50": 63.002,
+            "p95": 921.537
+          }
+        },
+        "near-miss": {
+          "default": {
+            "n": 12,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 26.385,
+            "p95": 45.161
+          },
+          "always": {
+            "n": 12,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 44.116,
+            "p95": 84.694
+          },
+          "selective": {
+            "n": 12,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 19.296,
+            "p95": 45.465
+          },
+          "evidence": {
+            "n": 12,
+            "passed": 11,
+            "returned": 5,
+            "expanded": 0,
+            "abstained": 11,
+            "supported": 1,
+            "p50": 46.327,
+            "p95": 70.994
+          },
+          "both": {
+            "n": 12,
+            "passed": 11,
+            "returned": 5,
+            "expanded": 0,
+            "abstained": 11,
+            "supported": 1,
+            "p50": 45.717,
+            "p95": 85.419
+          }
+        },
+        "paraphrase": {
+          "default": {
+            "n": 12,
+            "passed": 12,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 24.804,
+            "p95": 46.418
+          },
+          "always": {
+            "n": 12,
+            "passed": 12,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 32.753,
+            "p95": 48.094
+          },
+          "selective": {
+            "n": 12,
+            "passed": 12,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 24.091,
+            "p95": 42.02
+          },
+          "evidence": {
+            "n": 12,
+            "passed": 9,
+            "returned": 45,
+            "expanded": 0,
+            "supported": 8,
+            "abstained": 3,
+            "skipped": 1,
+            "p50": 53.477,
+            "p95": 76.464
+          },
+          "both": {
+            "n": 12,
+            "passed": 9,
+            "returned": 45,
+            "expanded": 0,
+            "supported": 8,
+            "abstained": 3,
+            "skipped": 1,
+            "p50": 52.968,
+            "p95": 108.675
+          }
+        },
+        "unrelated": {
+          "default": {
+            "n": 6,
+            "passed": 0,
+            "returned": 30,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 29.772,
+            "p95": 37.679
+          },
+          "always": {
+            "n": 6,
+            "passed": 0,
+            "returned": 30,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 27.396,
+            "p95": 33.888
+          },
+          "selective": {
+            "n": 6,
+            "passed": 0,
+            "returned": 30,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 20.93,
+            "p95": 24.427
+          },
+          "evidence": {
+            "n": 6,
+            "passed": 4,
+            "returned": 10,
+            "expanded": 0,
+            "abstained": 4,
+            "skipped": 2,
+            "p50": 44.962,
+            "p95": 57.075
+          },
+          "both": {
+            "n": 6,
+            "passed": 4,
+            "returned": 10,
+            "expanded": 0,
+            "abstained": 4,
+            "skipped": 2,
+            "p50": 44.969,
+            "p95": 54.276
+          }
+        }
+      },
+      "paired": {
+        "default to always": {
+          "n": 42,
+          "both": 24,
+          "neither": 18,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to selective": {
+          "n": 42,
+          "both": 24,
+          "neither": 18,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to evidence": {
+          "n": 42,
+          "both": 21,
+          "neither": 3,
+          "wins": 15,
+          "losses": 3,
+          "delta": 0.2857142857142857,
+          "p": 0.007537841796875,
+          "ci95": [
+            0.11904761904761904,
+            0.47619047619047616
+          ]
+        },
+        "default to both": {
+          "n": 42,
+          "both": 21,
+          "neither": 3,
+          "wins": 15,
+          "losses": 3,
+          "delta": 0.2857142857142857,
+          "p": 0.007537841796875,
+          "ci95": [
+            0.11904761904761904,
+            0.47619047619047616
+          ]
+        },
+        "always to selective": {
+          "n": 42,
+          "both": 24,
+          "neither": 18,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "graph": {
+      "overall": {
+        "default": {
+          "n": 24,
+          "passed": 12,
+          "returned": 72,
+          "expanded": 0,
+          "unchecked": 24,
+          "p50": 31.18,
+          "p95": 64.16
+        },
+        "always": {
+          "n": 24,
+          "passed": 11,
+          "returned": 72,
+          "expanded": 29,
+          "unchecked": 24,
+          "p50": 32.418,
+          "p95": 58.268
+        },
+        "selective": {
+          "n": 24,
+          "passed": 13,
+          "returned": 72,
+          "expanded": 3,
+          "unchecked": 24,
+          "p50": 31.481,
+          "p95": 45.683
+        },
+        "evidence": {
+          "n": 24,
+          "passed": 19,
+          "returned": 36,
+          "expanded": 0,
+          "abstained": 12,
+          "supported": 10,
+          "skipped": 2,
+          "p50": 54.728,
+          "p95": 97.101
+        },
+        "both": {
+          "n": 24,
+          "passed": 20,
+          "returned": 39,
+          "expanded": 2,
+          "supported": 11,
+          "abstained": 11,
+          "skipped": 2,
+          "p50": 52.466,
+          "p95": 79.945
+        }
+      },
+      "categories": {
+        "current": {
+          "default": {
+            "n": 2,
+            "passed": 2,
+            "returned": 6,
+            "expanded": 0,
+            "unchecked": 2,
+            "p50": 26.106,
+            "p95": 28.292
+          },
+          "always": {
+            "n": 2,
+            "passed": 2,
+            "returned": 6,
+            "expanded": 0,
+            "unchecked": 2,
+            "p50": 24.968,
+            "p95": 25.327
+          },
+          "selective": {
+            "n": 2,
+            "passed": 2,
+            "returned": 6,
+            "expanded": 0,
+            "unchecked": 2,
+            "p50": 31.466,
+            "p95": 32.486
+          },
+          "evidence": {
+            "n": 2,
+            "passed": 2,
+            "returned": 6,
+            "expanded": 0,
+            "supported": 2,
+            "p50": 59.319,
+            "p95": 67.336
+          },
+          "both": {
+            "n": 2,
+            "passed": 2,
+            "returned": 6,
+            "expanded": 0,
+            "supported": 2,
+            "p50": 53.249,
+            "p95": 75.438
+          }
+        },
+        "entity": {
+          "default": {
+            "n": 4,
+            "passed": 4,
+            "returned": 12,
+            "expanded": 0,
+            "unchecked": 4,
+            "p50": 36.241,
+            "p95": 66.261
+          },
+          "always": {
+            "n": 4,
+            "passed": 4,
+            "returned": 12,
+            "expanded": 4,
+            "unchecked": 4,
+            "p50": 33.892,
+            "p95": 58.268
+          },
+          "selective": {
+            "n": 4,
+            "passed": 4,
+            "returned": 12,
+            "expanded": 0,
+            "unchecked": 4,
+            "p50": 24.325,
+            "p95": 40.063
+          },
+          "evidence": {
+            "n": 4,
+            "passed": 4,
+            "returned": 12,
+            "expanded": 0,
+            "supported": 2,
+            "skipped": 2,
+            "p50": 25.789,
+            "p95": 64.423
+          },
+          "both": {
+            "n": 4,
+            "passed": 4,
+            "returned": 12,
+            "expanded": 0,
+            "supported": 2,
+            "skipped": 2,
+            "p50": 30.211,
+            "p95": 70.783
+          }
+        },
+        "linked": {
+          "default": {
+            "n": 4,
+            "passed": 0,
+            "returned": 12,
+            "expanded": 0,
+            "unchecked": 4,
+            "p50": 33.174,
+            "p95": 64.16
+          },
+          "always": {
+            "n": 4,
+            "passed": 0,
+            "returned": 12,
+            "expanded": 3,
+            "unchecked": 4,
+            "p50": 29.689,
+            "p95": 53.917
+          },
+          "selective": {
+            "n": 4,
+            "passed": 1,
+            "returned": 12,
+            "expanded": 3,
+            "unchecked": 4,
+            "p50": 39.794,
+            "p95": 51.584
+          },
+          "evidence": {
+            "n": 4,
+            "passed": 0,
+            "returned": 3,
+            "expanded": 0,
+            "abstained": 3,
+            "supported": 1,
+            "p50": 64.07,
+            "p95": 111.064
+          },
+          "both": {
+            "n": 4,
+            "passed": 1,
+            "returned": 6,
+            "expanded": 2,
+            "supported": 2,
+            "abstained": 2,
+            "p50": 60.313,
+            "p95": 140.394
+          }
+        },
+        "negative": {
+          "default": {
+            "n": 8,
+            "passed": 0,
+            "returned": 24,
+            "expanded": 0,
+            "unchecked": 8,
+            "p50": 25.052,
+            "p95": 32.309
+          },
+          "always": {
+            "n": 8,
+            "passed": 0,
+            "returned": 24,
+            "expanded": 13,
+            "unchecked": 8,
+            "p50": 24.981,
+            "p95": 47.799
+          },
+          "selective": {
+            "n": 8,
+            "passed": 0,
+            "returned": 24,
+            "expanded": 0,
+            "unchecked": 8,
+            "p50": 29.379,
+            "p95": 38.397
+          },
+          "evidence": {
+            "n": 8,
+            "passed": 8,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 8,
+            "p50": 47.377,
+            "p95": 64.175
+          },
+          "both": {
+            "n": 8,
+            "passed": 8,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 8,
+            "p50": 41.05,
+            "p95": 63.847
+          }
+        },
+        "paraphrase": {
+          "default": {
+            "n": 6,
+            "passed": 6,
+            "returned": 18,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 34.011,
+            "p95": 45.004
+          },
+          "always": {
+            "n": 6,
+            "passed": 5,
+            "returned": 18,
+            "expanded": 9,
+            "unchecked": 6,
+            "p50": 40.254,
+            "p95": 63.002
+          },
+          "selective": {
+            "n": 6,
+            "passed": 6,
+            "returned": 18,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 27.43,
+            "p95": 42.826
+          },
+          "evidence": {
+            "n": 6,
+            "passed": 5,
+            "returned": 15,
+            "expanded": 0,
+            "supported": 5,
+            "abstained": 1,
+            "p50": 53.405,
+            "p95": 97.101
+          },
+          "both": {
+            "n": 6,
+            "passed": 5,
+            "returned": 15,
+            "expanded": 0,
+            "supported": 5,
+            "abstained": 1,
+            "p50": 52.576,
+            "p95": 71.729
+          }
+        }
+      },
+      "paired": {
+        "default to always": {
+          "n": 24,
+          "both": 11,
+          "neither": 12,
+          "wins": 0,
+          "losses": 1,
+          "delta": -0.041666666666666664,
+          "p": 1,
+          "ci95": [
+            -0.125,
+            0.0
+          ]
+        },
+        "default to selective": {
+          "n": 24,
+          "both": 12,
+          "neither": 11,
+          "wins": 1,
+          "losses": 0,
+          "delta": 0.041666666666666664,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.125
+          ]
+        },
+        "default to evidence": {
+          "n": 24,
+          "both": 11,
+          "neither": 4,
+          "wins": 8,
+          "losses": 1,
+          "delta": 0.2916666666666667,
+          "p": 0.0390625,
+          "ci95": [
+            0.08333333333333333,
+            0.5
+          ]
+        },
+        "default to both": {
+          "n": 24,
+          "both": 11,
+          "neither": 3,
+          "wins": 9,
+          "losses": 1,
+          "delta": 0.3333333333333333,
+          "p": 0.021484375,
+          "ci95": [
+            0.125,
+            0.5416666666666666
+          ]
+        },
+        "always to selective": {
+          "n": 24,
+          "both": 11,
+          "neither": 11,
+          "wins": 2,
+          "losses": 0,
+          "delta": 0.08333333333333333,
+          "p": 0.5,
+          "ci95": [
+            0.0,
+            0.20833333333333334
+          ]
+        }
+      }
+    },
+    "transfer": {
+      "overall": {
+        "default": {
+          "n": 32,
+          "passed": 9,
+          "returned": 96,
+          "expanded": 0,
+          "unchecked": 32,
+          "p50": 28.595,
+          "p95": 61.534
+        },
+        "always": {
+          "n": 32,
+          "passed": 23,
+          "returned": 96,
+          "expanded": 62,
+          "unchecked": 32,
+          "p50": 33.834,
+          "p95": 69.037
+        },
+        "selective": {
+          "n": 32,
+          "passed": 23,
+          "returned": 96,
+          "expanded": 16,
+          "unchecked": 32,
+          "p50": 30.769,
+          "p95": 58.817
+        },
+        "evidence": {
+          "n": 32,
+          "passed": 17,
+          "returned": 36,
+          "expanded": 0,
+          "abstained": 20,
+          "supported": 12,
+          "p50": 49.151,
+          "p95": 74.186
+        },
+        "both": {
+          "n": 32,
+          "passed": 27,
+          "returned": 60,
+          "expanded": 12,
+          "supported": 20,
+          "abstained": 12,
+          "p50": 56.71,
+          "p95": 114.218
+        }
+      },
+      "categories": {
+        "contact": {
+          "default": {
+            "n": 8,
+            "passed": 1,
+            "returned": 24,
+            "expanded": 0,
+            "unchecked": 8,
+            "p50": 37.317,
+            "p95": 61.534
+          },
+          "always": {
+            "n": 8,
+            "passed": 7,
+            "returned": 24,
+            "expanded": 15,
+            "unchecked": 8,
+            "p50": 35.712,
+            "p95": 69.037
+          },
+          "selective": {
+            "n": 8,
+            "passed": 7,
+            "returned": 24,
+            "expanded": 8,
+            "unchecked": 8,
+            "p50": 37.75,
+            "p95": 52.957
+          },
+          "evidence": {
+            "n": 8,
+            "passed": 1,
+            "returned": 9,
+            "expanded": 0,
+            "supported": 3,
+            "abstained": 5,
+            "p50": 53.403,
+            "p95": 84.549
+          },
+          "both": {
+            "n": 8,
+            "passed": 3,
+            "returned": 12,
+            "expanded": 4,
+            "supported": 4,
+            "abstained": 4,
+            "p50": 65.793,
+            "p95": 105.053
+          }
+        },
+        "dependency": {
+          "default": {
+            "n": 8,
+            "passed": 0,
+            "returned": 24,
+            "expanded": 0,
+            "unchecked": 8,
+            "p50": 27.481,
+            "p95": 79.115
+          },
+          "always": {
+            "n": 8,
+            "passed": 8,
+            "returned": 24,
+            "expanded": 15,
+            "unchecked": 8,
+            "p50": 32.295,
+            "p95": 47.199
+          },
+          "selective": {
+            "n": 8,
+            "passed": 8,
+            "returned": 24,
+            "expanded": 8,
+            "unchecked": 8,
+            "p50": 36.378,
+            "p95": 58.817
+          },
+          "evidence": {
+            "n": 8,
+            "passed": 0,
+            "returned": 3,
+            "expanded": 0,
+            "abstained": 7,
+            "supported": 1,
+            "p50": 41.927,
+            "p95": 74.186
+          },
+          "both": {
+            "n": 8,
+            "passed": 8,
+            "returned": 24,
+            "expanded": 8,
+            "supported": 8,
+            "p50": 68.695,
+            "p95": 150.56
+          }
+        },
+        "direct": {
+          "default": {
+            "n": 8,
+            "passed": 8,
+            "returned": 24,
+            "expanded": 0,
+            "unchecked": 8,
+            "p50": 20.584,
+            "p95": 37.321
+          },
+          "always": {
+            "n": 8,
+            "passed": 8,
+            "returned": 24,
+            "expanded": 16,
+            "unchecked": 8,
+            "p50": 30.044,
+            "p95": 73.778
+          },
+          "selective": {
+            "n": 8,
+            "passed": 8,
+            "returned": 24,
+            "expanded": 0,
+            "unchecked": 8,
+            "p50": 23.416,
+            "p95": 38.082
+          },
+          "evidence": {
+            "n": 8,
+            "passed": 8,
+            "returned": 24,
+            "expanded": 0,
+            "supported": 8,
+            "p50": 44.081,
+            "p95": 67.672
+          },
+          "both": {
+            "n": 8,
+            "passed": 8,
+            "returned": 24,
+            "expanded": 0,
+            "supported": 8,
+            "p50": 50.84,
+            "p95": 114.218
+          }
+        },
+        "unsupported": {
+          "default": {
+            "n": 8,
+            "passed": 0,
+            "returned": 24,
+            "expanded": 0,
+            "unchecked": 8,
+            "p50": 26.178,
+            "p95": 36.61
+          },
+          "always": {
+            "n": 8,
+            "passed": 0,
+            "returned": 24,
+            "expanded": 16,
+            "unchecked": 8,
+            "p50": 31.381,
+            "p95": 44.148
+          },
+          "selective": {
+            "n": 8,
+            "passed": 0,
+            "returned": 24,
+            "expanded": 0,
+            "unchecked": 8,
+            "p50": 30.054,
+            "p95": 64.859
+          },
+          "evidence": {
+            "n": 8,
+            "passed": 8,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 8,
+            "p50": 46.885,
+            "p95": 54.774
+          },
+          "both": {
+            "n": 8,
+            "passed": 8,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 8,
+            "p50": 52.866,
+            "p95": 109.021
+          }
+        }
+      },
+      "paired": {
+        "default to always": {
+          "n": 32,
+          "both": 8,
+          "neither": 8,
+          "wins": 15,
+          "losses": 1,
+          "delta": 0.4375,
+          "p": 0.000518798828125,
+          "ci95": [
+            0.25,
+            0.625
+          ]
+        },
+        "default to selective": {
+          "n": 32,
+          "both": 8,
+          "neither": 8,
+          "wins": 15,
+          "losses": 1,
+          "delta": 0.4375,
+          "p": 0.000518798828125,
+          "ci95": [
+            0.25,
+            0.625
+          ]
+        },
+        "default to evidence": {
+          "n": 32,
+          "both": 9,
+          "neither": 15,
+          "wins": 8,
+          "losses": 0,
+          "delta": 0.25,
+          "p": 0.0078125,
+          "ci95": [
+            0.125,
+            0.40625
+          ]
+        },
+        "default to both": {
+          "n": 32,
+          "both": 8,
+          "neither": 4,
+          "wins": 19,
+          "losses": 1,
+          "delta": 0.5625,
+          "p": 4.00543212890625e-05,
+          "ci95": [
+            0.375,
+            0.75
+          ]
+        },
+        "always to selective": {
+          "n": 32,
+          "both": 23,
+          "neither": 9,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "locomo": {
+      "overall": {
+        "default": {
+          "n": 136,
+          "passed": 101,
+          "returned": 680,
+          "expanded": 0,
+          "unchecked": 136,
+          "p50": 84.049,
+          "p95": 193.466
+        },
+        "always": {
+          "n": 136,
+          "passed": 95,
+          "returned": 680,
+          "expanded": 190,
+          "unchecked": 136,
+          "p50": 92.514,
+          "p95": 218.004
+        },
+        "selective": {
+          "n": 136,
+          "passed": 101,
+          "returned": 680,
+          "expanded": 0,
+          "unchecked": 136,
+          "p50": 89.589,
+          "p95": 180.354
+        },
+        "evidence": {
+          "n": 136,
+          "passed": 47,
+          "returned": 285,
+          "expanded": 0,
+          "supported": 50,
+          "abstained": 79,
+          "skipped": 7,
+          "p50": 280.22,
+          "p95": 448.621
+        },
+        "both": {
+          "n": 136,
+          "passed": 47,
+          "returned": 285,
+          "expanded": 0,
+          "supported": 50,
+          "abstained": 79,
+          "skipped": 7,
+          "p50": 287.994,
+          "p95": 454.291
+        }
+      },
+      "categories": {
+        "1": {
+          "default": {
+            "n": 14,
+            "passed": 2,
+            "returned": 70,
+            "expanded": 0,
+            "unchecked": 14,
+            "p50": 76.748,
+            "p95": 253.332
+          },
+          "always": {
+            "n": 14,
+            "passed": 1,
+            "returned": 70,
+            "expanded": 22,
+            "unchecked": 14,
+            "p50": 102.03,
+            "p95": 172.057
+          },
+          "selective": {
+            "n": 14,
+            "passed": 2,
+            "returned": 70,
+            "expanded": 0,
+            "unchecked": 14,
+            "p50": 93.682,
+            "p95": 170.767
+          },
+          "evidence": {
+            "n": 14,
+            "passed": 0,
+            "returned": 15,
+            "expanded": 0,
+            "abstained": 11,
+            "supported": 1,
+            "skipped": 2,
+            "p50": 268.684,
+            "p95": 539.299
+          },
+          "both": {
+            "n": 14,
+            "passed": 0,
+            "returned": 15,
+            "expanded": 0,
+            "abstained": 11,
+            "supported": 1,
+            "skipped": 2,
+            "p50": 267.125,
+            "p95": 420.338
+          }
+        },
+        "2": {
+          "default": {
+            "n": 36,
+            "passed": 34,
+            "returned": 180,
+            "expanded": 0,
+            "unchecked": 36,
+            "p50": 87.424,
+            "p95": 204.647
+          },
+          "always": {
+            "n": 36,
+            "passed": 32,
+            "returned": 180,
+            "expanded": 39,
+            "unchecked": 36,
+            "p50": 94.74,
+            "p95": 321.451
+          },
+          "selective": {
+            "n": 36,
+            "passed": 34,
+            "returned": 180,
+            "expanded": 0,
+            "unchecked": 36,
+            "p50": 90.75,
+            "p95": 312.303
+          },
+          "evidence": {
+            "n": 36,
+            "passed": 14,
+            "returned": 70,
+            "expanded": 0,
+            "supported": 14,
+            "abstained": 22,
+            "p50": 286.312,
+            "p95": 487.35
+          },
+          "both": {
+            "n": 36,
+            "passed": 14,
+            "returned": 70,
+            "expanded": 0,
+            "supported": 14,
+            "abstained": 22,
+            "p50": 299.719,
+            "p95": 579.363
+          }
+        },
+        "3": {
+          "default": {
+            "n": 7,
+            "passed": 4,
+            "returned": 35,
+            "expanded": 0,
+            "unchecked": 7,
+            "p50": 129.121,
+            "p95": 172.225
+          },
+          "always": {
+            "n": 7,
+            "passed": 4,
+            "returned": 35,
+            "expanded": 13,
+            "unchecked": 7,
+            "p50": 167.434,
+            "p95": 504.472
+          },
+          "selective": {
+            "n": 7,
+            "passed": 4,
+            "returned": 35,
+            "expanded": 0,
+            "unchecked": 7,
+            "p50": 121.935,
+            "p95": 180.354
+          },
+          "evidence": {
+            "n": 7,
+            "passed": 3,
+            "returned": 25,
+            "expanded": 0,
+            "supported": 1,
+            "skipped": 4,
+            "abstained": 2,
+            "p50": 160.886,
+            "p95": 443.593
+          },
+          "both": {
+            "n": 7,
+            "passed": 3,
+            "returned": 25,
+            "expanded": 0,
+            "supported": 1,
+            "skipped": 4,
+            "abstained": 2,
+            "p50": 242.592,
+            "p95": 435.914
+          }
+        },
+        "4": {
+          "default": {
+            "n": 79,
+            "passed": 61,
+            "returned": 395,
+            "expanded": 0,
+            "unchecked": 79,
+            "p50": 82.427,
+            "p95": 171.984
+          },
+          "always": {
+            "n": 79,
+            "passed": 58,
+            "returned": 395,
+            "expanded": 116,
+            "unchecked": 79,
+            "p50": 87.678,
+            "p95": 206.715
+          },
+          "selective": {
+            "n": 79,
+            "passed": 61,
+            "returned": 395,
+            "expanded": 0,
+            "unchecked": 79,
+            "p50": 85.894,
+            "p95": 152.367
+          },
+          "evidence": {
+            "n": 79,
+            "passed": 30,
+            "returned": 175,
+            "expanded": 0,
+            "supported": 34,
+            "abstained": 44,
+            "skipped": 1,
+            "p50": 278.292,
+            "p95": 404.48
+          },
+          "both": {
+            "n": 79,
+            "passed": 30,
+            "returned": 175,
+            "expanded": 0,
+            "supported": 34,
+            "abstained": 44,
+            "skipped": 1,
+            "p50": 287.994,
+            "p95": 449.17
+          }
+        }
+      },
+      "paired": {
+        "default to always": {
+          "n": 136,
+          "both": 93,
+          "neither": 33,
+          "wins": 2,
+          "losses": 8,
+          "delta": -0.04411764705882353,
+          "p": 0.109375,
+          "ci95": [
+            -0.08823529411764706,
+            0.0
+          ]
+        },
+        "default to selective": {
+          "n": 136,
+          "both": 101,
+          "neither": 35,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to evidence": {
+          "n": 136,
+          "both": 47,
+          "neither": 35,
+          "wins": 0,
+          "losses": 54,
+          "delta": -0.39705882352941174,
+          "p": 1.1102230246251565e-16,
+          "ci95": [
+            -0.47794117647058826,
+            -0.3161764705882353
+          ]
+        },
+        "default to both": {
+          "n": 136,
+          "both": 47,
+          "neither": 35,
+          "wins": 0,
+          "losses": 54,
+          "delta": -0.39705882352941174,
+          "p": 1.1102230246251565e-16,
+          "ci95": [
+            -0.47794117647058826,
+            -0.3161764705882353
+          ]
+        },
+        "always to selective": {
+          "n": 136,
+          "both": 93,
+          "neither": 33,
+          "wins": 8,
+          "losses": 2,
+          "delta": 0.04411764705882353,
+          "p": 0.109375,
+          "ci95": [
+            0.0,
+            0.08823529411764706
+          ]
+        }
+      }
+    },
+    "longmemeval": {
+      "overall": {
+        "default": {
+          "n": 30,
+          "passed": 26,
+          "returned": 300,
+          "expanded": 0,
+          "unchecked": 30,
+          "p50": 165.258,
+          "p95": 295.054
+        },
+        "always": {
+          "n": 30,
+          "passed": 22,
+          "returned": 300,
+          "expanded": 170,
+          "unchecked": 30,
+          "p50": 182.737,
+          "p95": 364.823
+        },
+        "selective": {
+          "n": 30,
+          "passed": 26,
+          "returned": 300,
+          "expanded": 0,
+          "unchecked": 30,
+          "p50": 181.431,
+          "p95": 539.646
+        },
+        "evidence": {
+          "n": 30,
+          "passed": 16,
+          "returned": 180,
+          "expanded": 0,
+          "supported": 8,
+          "abstained": 12,
+          "skipped": 10,
+          "p50": 319.277,
+          "p95": 611.222
+        },
+        "both": {
+          "n": 30,
+          "passed": 16,
+          "returned": 180,
+          "expanded": 0,
+          "supported": 8,
+          "abstained": 12,
+          "skipped": 10,
+          "p50": 322.403,
+          "p95": 587.228
+        }
+      },
+      "categories": {
+        "knowledge-update": {
+          "default": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 185.204,
+            "p95": 275.668
+          },
+          "always": {
+            "n": 5,
+            "passed": 3,
+            "returned": 50,
+            "expanded": 30,
+            "unchecked": 5,
+            "p50": 178.468,
+            "p95": 259.171
+          },
+          "selective": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 156.985,
+            "p95": 193.546
+          },
+          "evidence": {
+            "n": 5,
+            "passed": 4,
+            "returned": 40,
+            "expanded": 0,
+            "supported": 4,
+            "abstained": 1,
+            "p50": 383.758,
+            "p95": 611.222
+          },
+          "both": {
+            "n": 5,
+            "passed": 4,
+            "returned": 40,
+            "expanded": 0,
+            "supported": 4,
+            "abstained": 1,
+            "p50": 357.875,
+            "p95": 423.056
+          }
+        },
+        "multi-session": {
+          "default": {
+            "n": 5,
+            "passed": 3,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 162.083,
+            "p95": 535.177
+          },
+          "always": {
+            "n": 5,
+            "passed": 2,
+            "returned": 50,
+            "expanded": 29,
+            "unchecked": 5,
+            "p50": 232.799,
+            "p95": 317.451
+          },
+          "selective": {
+            "n": 5,
+            "passed": 3,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 181.431,
+            "p95": 205.444
+          },
+          "evidence": {
+            "n": 5,
+            "passed": 1,
+            "returned": 20,
+            "expanded": 0,
+            "abstained": 3,
+            "supported": 2,
+            "p50": 363.189,
+            "p95": 449.936
+          },
+          "both": {
+            "n": 5,
+            "passed": 1,
+            "returned": 20,
+            "expanded": 0,
+            "abstained": 3,
+            "supported": 2,
+            "p50": 339.806,
+            "p95": 587.228
+          }
+        },
+        "single-session-assistant": {
+          "default": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 154.202,
+            "p95": 177.45
+          },
+          "always": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 27,
+            "unchecked": 5,
+            "p50": 178.601,
+            "p95": 228.534
+          },
+          "selective": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 185.042,
+            "p95": 552.127
+          },
+          "evidence": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 0,
+            "skipped": 5,
+            "p50": 246.957,
+            "p95": 359.335
+          },
+          "both": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 0,
+            "skipped": 5,
+            "p50": 178.483,
+            "p95": 476.328
+          }
+        },
+        "single-session-preference": {
+          "default": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 191.895,
+            "p95": 258.812
+          },
+          "always": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 26,
+            "unchecked": 5,
+            "p50": 223.977,
+            "p95": 507.554
+          },
+          "selective": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 181.499,
+            "p95": 214.439
+          },
+          "evidence": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 0,
+            "skipped": 5,
+            "p50": 233.657,
+            "p95": 315.392
+          },
+          "both": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 0,
+            "skipped": 5,
+            "p50": 200.819,
+            "p95": 240.853
+          }
+        },
+        "single-session-user": {
+          "default": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 181.817,
+            "p95": 211.358
+          },
+          "always": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 29,
+            "unchecked": 5,
+            "p50": 231.631,
+            "p95": 328.013
+          },
+          "selective": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 203.378,
+            "p95": 349.037
+          },
+          "evidence": {
+            "n": 5,
+            "passed": 2,
+            "returned": 20,
+            "expanded": 0,
+            "supported": 2,
+            "abstained": 3,
+            "p50": 464.63,
+            "p95": 654.098
+          },
+          "both": {
+            "n": 5,
+            "passed": 2,
+            "returned": 20,
+            "expanded": 0,
+            "supported": 2,
+            "abstained": 3,
+            "p50": 402.175,
+            "p95": 746.054
+          }
+        },
+        "temporal-reasoning": {
+          "default": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 149.981,
+            "p95": 185.31
+          },
+          "always": {
+            "n": 5,
+            "passed": 4,
+            "returned": 50,
+            "expanded": 29,
+            "unchecked": 5,
+            "p50": 150.661,
+            "p95": 364.823
+          },
+          "selective": {
+            "n": 5,
+            "passed": 5,
+            "returned": 50,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 147.667,
+            "p95": 539.646
+          },
+          "evidence": {
+            "n": 5,
+            "passed": 0,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 5,
+            "p50": 314.784,
+            "p95": 424.518
+          },
+          "both": {
+            "n": 5,
+            "passed": 0,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 5,
+            "p50": 312.254,
+            "p95": 386.41
+          }
+        }
+      },
+      "paired": {
+        "default to always": {
+          "n": 30,
+          "both": 22,
+          "neither": 4,
+          "wins": 0,
+          "losses": 4,
+          "delta": -0.13333333333333333,
+          "p": 0.125,
+          "ci95": [
+            -0.26666666666666666,
+            -0.03333333333333333
+          ]
+        },
+        "default to selective": {
+          "n": 30,
+          "both": 26,
+          "neither": 4,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to evidence": {
+          "n": 30,
+          "both": 16,
+          "neither": 4,
+          "wins": 0,
+          "losses": 10,
+          "delta": -0.3333333333333333,
+          "p": 0.001953125,
+          "ci95": [
+            -0.5,
+            -0.16666666666666666
+          ]
+        },
+        "default to both": {
+          "n": 30,
+          "both": 16,
+          "neither": 4,
+          "wins": 0,
+          "losses": 10,
+          "delta": -0.3333333333333333,
+          "p": 0.001953125,
+          "ci95": [
+            -0.5,
+            -0.16666666666666666
+          ]
+        },
+        "always to selective": {
+          "n": 30,
+          "both": 22,
+          "neither": 4,
+          "wins": 4,
+          "losses": 0,
+          "delta": 0.13333333333333333,
+          "p": 0.125,
+          "ci95": [
+            0.03333333333333333,
+            0.26666666666666666
+          ]
+        }
+      }
+    },
+    "longmemeval_abs": {
+      "overall": {
+        "default": {
+          "n": 29,
+          "passed": 0,
+          "returned": 285,
+          "expanded": 0,
+          "unchecked": 29,
+          "p50": 174.478,
+          "p95": 374.474
+        },
+        "always": {
+          "n": 29,
+          "passed": 0,
+          "returned": 285,
+          "expanded": 162,
+          "unchecked": 29,
+          "p50": 189.717,
+          "p95": 333.765
+        },
+        "selective": {
+          "n": 29,
+          "passed": 0,
+          "returned": 285,
+          "expanded": 0,
+          "unchecked": 29,
+          "p50": 173.768,
+          "p95": 358.021
+        },
+        "evidence": {
+          "n": 29,
+          "passed": 27,
+          "returned": 20,
+          "expanded": 0,
+          "abstained": 27,
+          "skipped": 1,
+          "supported": 1,
+          "p50": 333.028,
+          "p95": 797.898
+        },
+        "both": {
+          "n": 29,
+          "passed": 27,
+          "returned": 20,
+          "expanded": 0,
+          "abstained": 27,
+          "skipped": 1,
+          "supported": 1,
+          "p50": 358.779,
+          "p95": 482.187
+        }
+      },
+      "categories": {
+        "knowledge-update": {
+          "default": {
+            "n": 6,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 144.028,
+            "p95": 178.61
+          },
+          "always": {
+            "n": 6,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 34,
+            "unchecked": 6,
+            "p50": 149.403,
+            "p95": 198.707
+          },
+          "selective": {
+            "n": 6,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 144.471,
+            "p95": 185.367
+          },
+          "evidence": {
+            "n": 6,
+            "passed": 5,
+            "returned": 10,
+            "expanded": 0,
+            "abstained": 5,
+            "supported": 1,
+            "p50": 297.643,
+            "p95": 354.605
+          },
+          "both": {
+            "n": 6,
+            "passed": 5,
+            "returned": 10,
+            "expanded": 0,
+            "abstained": 5,
+            "supported": 1,
+            "p50": 281.136,
+            "p95": 427.838
+          }
+        },
+        "multi-session": {
+          "default": {
+            "n": 12,
+            "passed": 0,
+            "returned": 120,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 238.606,
+            "p95": 374.474
+          },
+          "always": {
+            "n": 12,
+            "passed": 0,
+            "returned": 120,
+            "expanded": 73,
+            "unchecked": 12,
+            "p50": 248.048,
+            "p95": 478.846
+          },
+          "selective": {
+            "n": 12,
+            "passed": 0,
+            "returned": 120,
+            "expanded": 0,
+            "unchecked": 12,
+            "p50": 207.576,
+            "p95": 494.229
+          },
+          "evidence": {
+            "n": 12,
+            "passed": 11,
+            "returned": 10,
+            "expanded": 0,
+            "abstained": 11,
+            "skipped": 1,
+            "p50": 488.434,
+            "p95": 899.801
+          },
+          "both": {
+            "n": 12,
+            "passed": 11,
+            "returned": 10,
+            "expanded": 0,
+            "abstained": 11,
+            "skipped": 1,
+            "p50": 447.164,
+            "p95": 597.412
+          }
+        },
+        "single-session-user": {
+          "default": {
+            "n": 6,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 158.753,
+            "p95": 437.383
+          },
+          "always": {
+            "n": 6,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 37,
+            "unchecked": 6,
+            "p50": 165.09,
+            "p95": 310.654
+          },
+          "selective": {
+            "n": 6,
+            "passed": 0,
+            "returned": 60,
+            "expanded": 0,
+            "unchecked": 6,
+            "p50": 184.073,
+            "p95": 267.569
+          },
+          "evidence": {
+            "n": 6,
+            "passed": 6,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 6,
+            "p50": 333.028,
+            "p95": 420.744
+          },
+          "both": {
+            "n": 6,
+            "passed": 6,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 6,
+            "p50": 315.455,
+            "p95": 390.832
+          }
+        },
+        "temporal-reasoning": {
+          "default": {
+            "n": 5,
+            "passed": 0,
+            "returned": 45,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 95.211,
+            "p95": 111.659
+          },
+          "always": {
+            "n": 5,
+            "passed": 0,
+            "returned": 45,
+            "expanded": 18,
+            "unchecked": 5,
+            "p50": 141.338,
+            "p95": 169.424
+          },
+          "selective": {
+            "n": 5,
+            "passed": 0,
+            "returned": 45,
+            "expanded": 0,
+            "unchecked": 5,
+            "p50": 90.927,
+            "p95": 111.949
+          },
+          "evidence": {
+            "n": 5,
+            "passed": 5,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 5,
+            "p50": 273.252,
+            "p95": 297.993
+          },
+          "both": {
+            "n": 5,
+            "passed": 5,
+            "returned": 0,
+            "expanded": 0,
+            "abstained": 5,
+            "p50": 266.608,
+            "p95": 322.699
+          }
+        }
+      },
+      "paired": {
+        "default to always": {
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to selective": {
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to evidence": {
+          "n": 29,
+          "both": 0,
+          "neither": 2,
+          "wins": 27,
+          "losses": 0,
+          "delta": 0.9310344827586207,
+          "p": 1.4901161193847656e-08,
+          "ci95": [
+            0.8275862068965517,
+            1.0
+          ]
+        },
+        "default to both": {
+          "n": 29,
+          "both": 0,
+          "neither": 2,
+          "wins": 27,
+          "losses": 0,
+          "delta": 0.9310344827586207,
+          "p": 1.4901161193847656e-08,
+          "ci95": [
+            0.8275862068965517,
+            1.0
+          ]
+        },
+        "always to selective": {
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

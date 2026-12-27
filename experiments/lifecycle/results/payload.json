@@ -1,0 +1,159 @@
+{
+  "diamond": {
+    "api_bytes": 4072,
+    "api_repetitions": 3,
+    "text": {
+      "results": 3,
+      "text_bytes": 755,
+      "structured_bytes": 1324,
+      "total_bytes": 2151,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 1,
+      "tags_in_text": false,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 31
+    },
+    "items": {
+      "results": 3,
+      "text_bytes": 293,
+      "structured_bytes": 1324,
+      "total_bytes": 1752,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 1,
+      "tags_in_text": false,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 31
+    },
+    "detailed": {
+      "results": 3,
+      "text_bytes": 957,
+      "structured_bytes": 2051,
+      "total_bytes": 3104,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 3,
+      "tags_in_text": false,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": true,
+      "first_content_chars": 31
+    },
+    "json": {
+      "results": 3,
+      "text_bytes": 4877,
+      "structured_bytes": 3241,
+      "total_bytes": 8783,
+      "phrase_copies_text": 3,
+      "phrase_copies_structured": 3,
+      "tags_in_text": false,
+      "shows_causal_label_in_text": true,
+      "shows_causal_label_in_structured": true,
+      "first_content_chars": 31
+    }
+  },
+  "long": {
+    "api_bytes": 14165,
+    "api_repetitions": 7,
+    "text": {
+      "results": 1,
+      "text_bytes": 2018,
+      "structured_bytes": 2487,
+      "total_bytes": 4573,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 2,
+      "tags_in_text": true,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 401,
+      "delta_removing_only_tags": 2600
+    },
+    "items": {
+      "results": 1,
+      "text_bytes": 586,
+      "structured_bytes": 2487,
+      "total_bytes": 3160,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 2,
+      "tags_in_text": false,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 401
+    },
+    "detailed": {
+      "results": 1,
+      "text_bytes": 2079,
+      "structured_bytes": 3052,
+      "total_bytes": 5207,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 5,
+      "tags_in_text": true,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 401
+    },
+    "json": {
+      "results": 1,
+      "text_bytes": 14597,
+      "structured_bytes": 12408,
+      "total_bytes": 27742,
+      "phrase_copies_text": 7,
+      "phrase_copies_structured": 7,
+      "tags_in_text": true,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 8280
+    }
+  },
+  "fetch": {
+    "api_bytes": 11778,
+    "api_repetitions": 2,
+    "text": {
+      "results": 1,
+      "text_bytes": 9731,
+      "structured_bytes": 9926,
+      "total_bytes": 19721,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 2,
+      "tags_in_text": true,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 8280
+    },
+    "items": {
+      "results": 1,
+      "text_bytes": 8319,
+      "structured_bytes": 9926,
+      "total_bytes": 18305,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 2,
+      "tags_in_text": false,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 8280
+    },
+    "detailed": {
+      "results": 1,
+      "text_bytes": 9817,
+      "structured_bytes": 10428,
+      "total_bytes": 20317,
+      "phrase_copies_text": 1,
+      "phrase_copies_structured": 2,
+      "tags_in_text": true,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 8280
+    },
+    "json": {
+      "results": 1,
+      "text_bytes": 11324,
+      "structured_bytes": 10428,
+      "total_bytes": 22105,
+      "phrase_copies_text": 2,
+      "phrase_copies_structured": 2,
+      "tags_in_text": true,
+      "shows_causal_label_in_text": false,
+      "shows_causal_label_in_structured": false,
+      "first_content_chars": 8280
+    }
+  }
+}

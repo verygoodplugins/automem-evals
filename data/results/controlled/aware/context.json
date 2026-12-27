@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "questions": 96,
+    "passages": 480,
+    "attributed": 303,
+    "all_attributed": 18,
+    "visible": 23,
+    "visible_with_header": 13
+  },
+  "packing": {
+    "questions": 96,
+    "passages": 910,
+    "attributed": 171,
+    "all_attributed": 0,
+    "visible": 32,
+    "visible_with_header": 9
+  },
+  "aware": {
+    "questions": 96,
+    "passages": 632,
+    "attributed": 632,
+    "all_attributed": 96,
+    "visible": 30,
+    "visible_with_header": 30
+  }
+}

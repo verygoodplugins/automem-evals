@@ -1,0 +1,1073 @@
+{
+  "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "arms": {
+    "default": {},
+    "selective": {
+      "expand_relations": "selective",
+      "expand_similarity": "true"
+    },
+    "advisory": {
+      "evidence_check": "advisory"
+    },
+    "adaptive": {
+      "evidence_check": "adaptive"
+    },
+    "combined": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "adaptive"
+    },
+    "independent": {
+      "evidence_check": "independent"
+    },
+    "fast": {
+      "evidence_check": "fast"
+    },
+    "verified": {
+      "evidence_check": "verified"
+    },
+    "graph_fast": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "fast"
+    },
+    "graph_verified": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "verified"
+    }
+  },
+  "timing_repeats": 0,
+  "results": {
+    "longmemeval": {
+      "graph": {
+        "edges": 74,
+        "incident": 113,
+        "documents": 1416,
+        "corpora": 30,
+        "k": 10
+      },
+      "overall": {
+        "default": {
+          "n": 30,
+          "passed": 26,
+          "changed": 0,
+          "status": {
+            "unchecked": 30
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 135966.5,
+          "p50_ms": 365.697,
+          "p95_ms": 1052.075
+        },
+        "selective": {
+          "n": 30,
+          "passed": 27,
+          "changed": 2,
+          "status": {
+            "unchecked": 30
+          },
+          "enabled": 16,
+          "candidates": 2,
+          "expanded": 2,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 135585.8,
+          "p50_ms": 279.308,
+          "p95_ms": 659.453
+        },
+        "advisory": {
+          "n": 30,
+          "passed": 26,
+          "changed": 0,
+          "status": {
+            "supported": 8,
+            "weak": 12,
+            "skipped": 10
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 135966.5,
+          "p50_ms": 559.86,
+          "p95_ms": 1166.787,
+          "classification": {
+            "covered_supported": 7,
+            "covered_weak": 10,
+            "uncovered_supported": 1,
+            "uncovered_weak": 2,
+            "unscored": 10
+          }
+        },
+        "adaptive": {
+          "n": 30,
+          "passed": 26,
+          "changed": 0,
+          "status": {
+            "supported": 8,
+            "weak": 12,
+            "skipped": 10
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 12,
+          "adopted": 0,
+          "mean_chars": 135966.5,
+          "p50_ms": 707.996,
+          "p95_ms": 1760.686,
+          "classification": {
+            "covered_supported": 7,
+            "covered_weak": 10,
+            "uncovered_supported": 1,
+            "uncovered_weak": 2,
+            "unscored": 10
+          }
+        },
+        "combined": {
+          "n": 30,
+          "passed": 27,
+          "changed": 2,
+          "status": {
+            "supported": 9,
+            "weak": 11,
+            "skipped": 10
+          },
+          "enabled": 16,
+          "candidates": 2,
+          "expanded": 2,
+          "attempted": 11,
+          "adopted": 0,
+          "mean_chars": 135585.8,
+          "p50_ms": 671.07,
+          "p95_ms": 1452.744,
+          "classification": {
+            "covered_supported": 8,
+            "covered_weak": 10,
+            "uncovered_supported": 1,
+            "uncovered_weak": 1,
+            "unscored": 10
+          }
+        },
+        "independent": {
+          "n": 30,
+          "passed": 26,
+          "changed": 0,
+          "status": {
+            "supported": 11,
+            "weak": 9,
+            "skipped": 10
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 135966.5,
+          "p50_ms": 577.03,
+          "p95_ms": 964.972,
+          "classification": {
+            "covered_supported": 10,
+            "covered_weak": 7,
+            "uncovered_supported": 1,
+            "uncovered_weak": 2,
+            "unscored": 10
+          },
+          "retrieval_count": 30,
+          "inference_count": 0,
+          "verification_count": 20
+        },
+        "fast": {
+          "n": 30,
+          "passed": 26,
+          "changed": 1,
+          "status": {
+            "weak": 10,
+            "supported": 10,
+            "skipped": 10
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 11,
+          "adopted": 1,
+          "mean_chars": 135946.2,
+          "p50_ms": 407.342,
+          "p95_ms": 1309.275,
+          "classification": {
+            "covered_weak": 8,
+            "covered_supported": 9,
+            "uncovered_supported": 1,
+            "uncovered_weak": 2,
+            "unscored": 10
+          },
+          "retrieval_count": 30,
+          "inference_count": 31,
+          "verification_count": 0
+        },
+        "verified": {
+          "n": 30,
+          "passed": 26,
+          "changed": 1,
+          "status": {
+            "weak": 10,
+            "supported": 10,
+            "skipped": 10
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 11,
+          "adopted": 1,
+          "mean_chars": 135946.2,
+          "p50_ms": 446.236,
+          "p95_ms": 1063.46,
+          "classification": {
+            "covered_weak": 8,
+            "covered_supported": 9,
+            "uncovered_supported": 1,
+            "uncovered_weak": 2,
+            "unscored": 10
+          },
+          "retrieval_count": 30,
+          "inference_count": 31,
+          "verification_count": 1
+        },
+        "graph_fast": {
+          "n": 30,
+          "passed": 27,
+          "changed": 3,
+          "status": {
+            "weak": 10,
+            "supported": 10,
+            "skipped": 10
+          },
+          "enabled": 16,
+          "candidates": 2,
+          "expanded": 2,
+          "attempted": 11,
+          "adopted": 1,
+          "mean_chars": 135565.5,
+          "p50_ms": 449.402,
+          "p95_ms": 955.121,
+          "classification": {
+            "covered_weak": 9,
+            "covered_supported": 9,
+            "uncovered_supported": 1,
+            "uncovered_weak": 1,
+            "unscored": 10
+          },
+          "retrieval_count": 30,
+          "inference_count": 31,
+          "verification_count": 0
+        },
+        "graph_verified": {
+          "n": 30,
+          "passed": 27,
+          "changed": 3,
+          "status": {
+            "weak": 10,
+            "supported": 10,
+            "skipped": 10
+          },
+          "enabled": 16,
+          "candidates": 2,
+          "expanded": 2,
+          "attempted": 11,
+          "adopted": 1,
+          "mean_chars": 135565.5,
+          "p50_ms": 427.622,
+          "p95_ms": 1061.109,
+          "classification": {
+            "covered_weak": 9,
+            "covered_supported": 9,
+            "uncovered_supported": 1,
+            "uncovered_weak": 1,
+            "unscored": 10
+          },
+          "retrieval_count": 30,
+          "inference_count": 31,
+          "verification_count": 1
+        }
+      },
+      "paired": {
+        "default to adaptive": {
+          "median_delta_ms": 378.313,
+          "faster": 6,
+          "n": 30,
+          "both": 26,
+          "neither": 4,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to combined": {
+          "median_delta_ms": 277.304,
+          "faster": 7,
+          "n": 30,
+          "both": 26,
+          "neither": 3,
+          "wins": 1,
+          "losses": 0,
+          "delta": 0.03333333333333333,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.1
+          ]
+        },
+        "default to fast": {
+          "median_delta_ms": 112.032,
+          "faster": 9,
+          "n": 30,
+          "both": 26,
+          "neither": 4,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to verified": {
+          "median_delta_ms": 131.962,
+          "faster": 7,
+          "n": 30,
+          "both": 26,
+          "neither": 4,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to graph_fast": {
+          "median_delta_ms": 125.391,
+          "faster": 11,
+          "n": 30,
+          "both": 26,
+          "neither": 3,
+          "wins": 1,
+          "losses": 0,
+          "delta": 0.03333333333333333,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.1
+          ]
+        },
+        "default to graph_verified": {
+          "median_delta_ms": 106.513,
+          "faster": 9,
+          "n": 30,
+          "both": 26,
+          "neither": 3,
+          "wins": 1,
+          "losses": 0,
+          "delta": 0.03333333333333333,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.1
+          ]
+        },
+        "adaptive to fast": {
+          "median_delta_ms": -192.263,
+          "faster": 24,
+          "n": 30,
+          "both": 26,
+          "neither": 4,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "combined to graph_fast": {
+          "median_delta_ms": -239.136,
+          "faster": 24,
+          "n": 30,
+          "both": 27,
+          "neither": 3,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive to verified": {
+          "median_delta_ms": -166.682,
+          "faster": 24,
+          "n": 30,
+          "both": 26,
+          "neither": 4,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "combined to graph_verified": {
+          "median_delta_ms": -159.549,
+          "faster": 21,
+          "n": 30,
+          "both": 27,
+          "neither": 3,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fast to verified": {
+          "median_delta_ms": 2.42,
+          "faster": 14,
+          "n": 30,
+          "both": 26,
+          "neither": 4,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "graph_fast to graph_verified": {
+          "median_delta_ms": 21.752,
+          "faster": 14,
+          "n": 30,
+          "both": 27,
+          "neither": 3,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "advisory to independent": {
+          "median_delta_ms": 3.362,
+          "faster": 15,
+          "n": 30,
+          "both": 26,
+          "neither": 4,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "model_agreement": {
+        "supported to supported": 8,
+        "weak to weak": 9,
+        "weak to supported": 3,
+        "skipped to skipped": 10
+      },
+      "by_category": {
+        "knowledge-update": {
+          "default": 4,
+          "selective": 5,
+          "advisory": 4,
+          "adaptive": 4,
+          "combined": 5,
+          "independent": 4,
+          "fast": 4,
+          "verified": 4,
+          "graph_fast": 5,
+          "graph_verified": 5
+        },
+        "multi-session": {
+          "default": 3,
+          "selective": 3,
+          "advisory": 3,
+          "adaptive": 3,
+          "combined": 3,
+          "independent": 3,
+          "fast": 3,
+          "verified": 3,
+          "graph_fast": 3,
+          "graph_verified": 3
+        },
+        "single-session-assistant": {
+          "default": 5,
+          "selective": 5,
+          "advisory": 5,
+          "adaptive": 5,
+          "combined": 5,
+          "independent": 5,
+          "fast": 5,
+          "verified": 5,
+          "graph_fast": 5,
+          "graph_verified": 5
+        },
+        "single-session-preference": {
+          "default": 4,
+          "selective": 4,
+          "advisory": 4,
+          "adaptive": 4,
+          "combined": 4,
+          "independent": 4,
+          "fast": 4,
+          "verified": 4,
+          "graph_fast": 4,
+          "graph_verified": 4
+        },
+        "single-session-user": {
+          "default": 5,
+          "selective": 5,
+          "advisory": 5,
+          "adaptive": 5,
+          "combined": 5,
+          "independent": 5,
+          "fast": 5,
+          "verified": 5,
+          "graph_fast": 5,
+          "graph_verified": 5
+        },
+        "temporal-reasoning": {
+          "default": 5,
+          "selective": 5,
+          "advisory": 5,
+          "adaptive": 5,
+          "combined": 5,
+          "independent": 5,
+          "fast": 5,
+          "verified": 5,
+          "graph_fast": 5,
+          "graph_verified": 5
+        }
+      }
+    },
+    "longmemeval_abs": {
+      "graph": {
+        "edges": 74,
+        "incident": 107,
+        "documents": 1249,
+        "corpora": 29,
+        "k": 10
+      },
+      "overall": {
+        "default": {
+          "n": 29,
+          "passed": 0,
+          "changed": 0,
+          "status": {
+            "unchecked": 29
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 124916.0,
+          "p50_ms": 399.017,
+          "p95_ms": 666.755
+        },
+        "selective": {
+          "n": 29,
+          "passed": 0,
+          "changed": 2,
+          "status": {
+            "unchecked": 29
+          },
+          "enabled": 18,
+          "candidates": 3,
+          "expanded": 2,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 125296.4,
+          "p50_ms": 415.636,
+          "p95_ms": 762.76
+        },
+        "advisory": {
+          "n": 29,
+          "passed": 0,
+          "changed": 0,
+          "status": {
+            "weak": 27,
+            "skipped": 1,
+            "supported": 1
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 124916.0,
+          "p50_ms": 669.903,
+          "p95_ms": 1191.811,
+          "classification": {
+            "uncovered_weak": 27,
+            "unscored": 1,
+            "uncovered_supported": 1
+          }
+        },
+        "adaptive": {
+          "n": 29,
+          "passed": 0,
+          "changed": 1,
+          "status": {
+            "weak": 26,
+            "skipped": 1,
+            "supported": 2
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 27,
+          "adopted": 1,
+          "mean_chars": 125047.5,
+          "p50_ms": 1302.818,
+          "p95_ms": 2138.422,
+          "classification": {
+            "uncovered_weak": 26,
+            "unscored": 1,
+            "uncovered_supported": 2
+          }
+        },
+        "combined": {
+          "n": 29,
+          "passed": 0,
+          "changed": 3,
+          "status": {
+            "weak": 26,
+            "skipped": 1,
+            "supported": 2
+          },
+          "enabled": 18,
+          "candidates": 3,
+          "expanded": 2,
+          "attempted": 27,
+          "adopted": 1,
+          "mean_chars": 125427.9,
+          "p50_ms": 1211.066,
+          "p95_ms": 3019.81,
+          "classification": {
+            "uncovered_weak": 26,
+            "unscored": 1,
+            "uncovered_supported": 2
+          }
+        },
+        "independent": {
+          "n": 29,
+          "passed": 0,
+          "changed": 0,
+          "status": {
+            "weak": 22,
+            "supported": 6,
+            "skipped": 1
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 124916.0,
+          "p50_ms": 750.58,
+          "p95_ms": 1201.852,
+          "classification": {
+            "uncovered_weak": 22,
+            "uncovered_supported": 6,
+            "unscored": 1
+          },
+          "retrieval_count": 29,
+          "inference_count": 0,
+          "verification_count": 28
+        },
+        "fast": {
+          "n": 29,
+          "passed": 0,
+          "changed": 1,
+          "status": {
+            "weak": 24,
+            "supported": 4,
+            "skipped": 1
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 25,
+          "adopted": 1,
+          "mean_chars": 124938.5,
+          "p50_ms": 600.886,
+          "p95_ms": 1225.226,
+          "classification": {
+            "uncovered_weak": 24,
+            "uncovered_supported": 4,
+            "unscored": 1
+          },
+          "retrieval_count": 29,
+          "inference_count": 51,
+          "verification_count": 0
+        },
+        "verified": {
+          "n": 29,
+          "passed": 0,
+          "changed": 0,
+          "status": {
+            "weak": 25,
+            "supported": 3,
+            "skipped": 1
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 25,
+          "adopted": 0,
+          "mean_chars": 124916.0,
+          "p50_ms": 604.264,
+          "p95_ms": 1310.375,
+          "classification": {
+            "uncovered_weak": 25,
+            "uncovered_supported": 3,
+            "unscored": 1
+          },
+          "retrieval_count": 29,
+          "inference_count": 51,
+          "verification_count": 1
+        },
+        "graph_fast": {
+          "n": 29,
+          "passed": 0,
+          "changed": 3,
+          "status": {
+            "weak": 24,
+            "supported": 4,
+            "skipped": 1
+          },
+          "enabled": 18,
+          "candidates": 3,
+          "expanded": 2,
+          "attempted": 25,
+          "adopted": 1,
+          "mean_chars": 125318.9,
+          "p50_ms": 549.754,
+          "p95_ms": 997.175,
+          "classification": {
+            "uncovered_weak": 24,
+            "uncovered_supported": 4,
+            "unscored": 1
+          },
+          "retrieval_count": 29,
+          "inference_count": 51,
+          "verification_count": 0
+        },
+        "graph_verified": {
+          "n": 29,
+          "passed": 0,
+          "changed": 2,
+          "status": {
+            "weak": 25,
+            "supported": 3,
+            "skipped": 1
+          },
+          "enabled": 18,
+          "candidates": 3,
+          "expanded": 2,
+          "attempted": 25,
+          "adopted": 0,
+          "mean_chars": 125296.4,
+          "p50_ms": 640.608,
+          "p95_ms": 1233.409,
+          "classification": {
+            "uncovered_weak": 25,
+            "uncovered_supported": 3,
+            "unscored": 1
+          },
+          "retrieval_count": 29,
+          "inference_count": 51,
+          "verification_count": 1
+        }
+      },
+      "paired": {
+        "default to adaptive": {
+          "median_delta_ms": 955.148,
+          "faster": 0,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to combined": {
+          "median_delta_ms": 836.004,
+          "faster": 1,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to fast": {
+          "median_delta_ms": 286.938,
+          "faster": 3,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to verified": {
+          "median_delta_ms": 225.755,
+          "faster": 3,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to graph_fast": {
+          "median_delta_ms": 192.327,
+          "faster": 4,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to graph_verified": {
+          "median_delta_ms": 241.465,
+          "faster": 2,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive to fast": {
+          "median_delta_ms": -567.852,
+          "faster": 29,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "combined to graph_fast": {
+          "median_delta_ms": -672.515,
+          "faster": 28,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive to verified": {
+          "median_delta_ms": -613.282,
+          "faster": 29,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "combined to graph_verified": {
+          "median_delta_ms": -635.624,
+          "faster": 26,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fast to verified": {
+          "median_delta_ms": -10.759,
+          "faster": 15,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "graph_fast to graph_verified": {
+          "median_delta_ms": 64.615,
+          "faster": 12,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "advisory to independent": {
+          "median_delta_ms": 56.137,
+          "faster": 11,
+          "n": 29,
+          "both": 0,
+          "neither": 29,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "model_agreement": {
+        "weak to weak": 22,
+        "weak to supported": 5,
+        "skipped to skipped": 1,
+        "supported to supported": 1
+      },
+      "by_category": {
+        "knowledge-update": {
+          "default": 0,
+          "selective": 0,
+          "advisory": 0,
+          "adaptive": 0,
+          "combined": 0,
+          "independent": 0,
+          "fast": 0,
+          "verified": 0,
+          "graph_fast": 0,
+          "graph_verified": 0
+        },
+        "multi-session": {
+          "default": 0,
+          "selective": 0,
+          "advisory": 0,
+          "adaptive": 0,
+          "combined": 0,
+          "independent": 0,
+          "fast": 0,
+          "verified": 0,
+          "graph_fast": 0,
+          "graph_verified": 0
+        },
+        "single-session-user": {
+          "default": 0,
+          "selective": 0,
+          "advisory": 0,
+          "adaptive": 0,
+          "combined": 0,
+          "independent": 0,
+          "fast": 0,
+          "verified": 0,
+          "graph_fast": 0,
+          "graph_verified": 0
+        },
+        "temporal-reasoning": {
+          "default": 0,
+          "selective": 0,
+          "advisory": 0,
+          "adaptive": 0,
+          "combined": 0,
+          "independent": 0,
+          "fast": 0,
+          "verified": 0,
+          "graph_fast": 0,
+          "graph_verified": 0
+        }
+      }
+    }
+  }
+}

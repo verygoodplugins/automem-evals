@@ -1,0 +1,82 @@
+{
+  "snapshot": {
+    "dims": 1024,
+    "n": 78,
+    "semantic_pairs": 1,
+    "incident": 2,
+    "cluster_sizes": [],
+    "creative_eligible_pairs": {
+      "parallel_context": 440,
+      "CONTRASTS_WITH": 10,
+      "explains": 7,
+      "shares_theme": 6
+    },
+    "cross_project": {
+      "parallel_context": 103,
+      "CONTRASTS_WITH": 10,
+      "shares_theme": 1
+    },
+    "contrast_row_pairs": [
+      [
+        26,
+        58
+      ],
+      [
+        25,
+        58
+      ],
+      [
+        22,
+        58
+      ],
+      [
+        44,
+        58
+      ],
+      [
+        24,
+        46
+      ],
+      [
+        24,
+        45
+      ],
+      [
+        24,
+        44
+      ],
+      [
+        22,
+        46
+      ],
+      [
+        44,
+        57
+      ],
+      [
+        22,
+        45
+      ]
+    ]
+  },
+  "bge": {
+    "dims": 384,
+    "n": 78,
+    "semantic_pairs": 20,
+    "incident": 18,
+    "cluster_sizes": [
+      29,
+      3,
+      3
+    ],
+    "creative_eligible_pairs": {
+      "explains": 70,
+      "shares_theme": 165
+    },
+    "cross_project": {
+      "explains": 43,
+      "shares_theme": 12
+    },
+    "contrast_row_pairs": []
+  }
+}

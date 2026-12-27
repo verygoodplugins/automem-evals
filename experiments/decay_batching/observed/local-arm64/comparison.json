@@ -1,0 +1,30 @@
+[
+  {
+    "n": 2500,
+    "duration_s": 0.45470025000395253,
+    "memories_per_second": 5498.127612593722,
+    "mode": "bulk",
+    "matched_scores": 2500
+  },
+  {
+    "n": 2500,
+    "duration_s": 4.684205999990809,
+    "memories_per_second": 533.7083808877973,
+    "mode": "stock",
+    "matched_scores": 2500
+  },
+  {
+    "n": 2500,
+    "duration_s": 0.40879637500620447,
+    "memories_per_second": 6115.514111303107,
+    "mode": "bulk",
+    "matched_scores": 2500
+  },
+  {
+    "n": 2500,
+    "duration_s": 0.4618019999907119,
+    "memories_per_second": 5413.575515156456,
+    "mode": "bulk",
+    "matched_scores": 2500
+  }
+]

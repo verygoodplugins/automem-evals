@@ -1,0 +1,890 @@
+{
+  "reader": "Xenova/flan-t5-small",
+  "revision": "311454e83bc784267fd7eef5940ee854144abbec",
+  "results": {
+    "holdout": {
+      "n": 42,
+      "positives": 24,
+      "negatives": 18,
+      "decodes": 84,
+      "overall": {
+        "no_memory": {
+          "correct": 0,
+          "exact": 0,
+          "f1": 0.0,
+          "covered": 0,
+          "covered_exact": 0,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "default": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "selective": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "adaptive": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "combined": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "reuse": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "fast": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "verified": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "trigger": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "candidate": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "triggered_candidate": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        },
+        "graph_both": {
+          "correct": 14,
+          "exact": 14,
+          "f1": 0.66667,
+          "covered": 24,
+          "covered_exact": 14,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 18,
+          "empty": 0
+        }
+      },
+      "paired": {
+        "no_memory to default": {
+          "n": 42,
+          "both": 0,
+          "neither": 28,
+          "wins": 14,
+          "losses": 0,
+          "delta": 0.3333333333333333,
+          "p": 0.0001220703125,
+          "ci95": [
+            0.19047619047619047,
+            0.47619047619047616
+          ],
+          "changed_answers": 39,
+          "f1_delta": 0.66667
+        },
+        "default to selective": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to adaptive": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to combined": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to reuse": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to fast": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to verified": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to trigger": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to candidate": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to triggered_candidate": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to graph_both": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "adaptive to reuse": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "reuse to trigger": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "reuse to candidate": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "reuse to triggered_candidate": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "candidate to triggered_candidate": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "trigger to triggered_candidate": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "verified to candidate": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "combined to graph_both": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "selective to graph_both": {
+          "n": 42,
+          "both": 14,
+          "neither": 28,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        }
+      }
+    },
+    "locomo": {
+      "n": 136,
+      "positives": 136,
+      "negatives": 0,
+      "decodes": 338,
+      "overall": {
+        "no_memory": {
+          "correct": 0,
+          "exact": 0,
+          "f1": 0.03375,
+          "covered": 0,
+          "covered_exact": 0,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 1
+        },
+        "default": {
+          "correct": 4,
+          "exact": 4,
+          "f1": 0.09615,
+          "covered": 101,
+          "covered_exact": 4,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "selective": {
+          "correct": 4,
+          "exact": 4,
+          "f1": 0.09078,
+          "covered": 99,
+          "covered_exact": 4,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "adaptive": {
+          "correct": 5,
+          "exact": 5,
+          "f1": 0.09949,
+          "covered": 103,
+          "covered_exact": 5,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "combined": {
+          "correct": 5,
+          "exact": 5,
+          "f1": 0.09519,
+          "covered": 103,
+          "covered_exact": 5,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "reuse": {
+          "correct": 5,
+          "exact": 5,
+          "f1": 0.09949,
+          "covered": 103,
+          "covered_exact": 5,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "fast": {
+          "correct": 4,
+          "exact": 4,
+          "f1": 0.09885,
+          "covered": 100,
+          "covered_exact": 4,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "verified": {
+          "correct": 4,
+          "exact": 4,
+          "f1": 0.09615,
+          "covered": 101,
+          "covered_exact": 4,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "trigger": {
+          "correct": 5,
+          "exact": 5,
+          "f1": 0.09949,
+          "covered": 103,
+          "covered_exact": 5,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "candidate": {
+          "correct": 4,
+          "exact": 4,
+          "f1": 0.09615,
+          "covered": 101,
+          "covered_exact": 4,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "triggered_candidate": {
+          "correct": 4,
+          "exact": 4,
+          "f1": 0.09615,
+          "covered": 101,
+          "covered_exact": 4,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        },
+        "graph_both": {
+          "correct": 4,
+          "exact": 4,
+          "f1": 0.09078,
+          "covered": 100,
+          "covered_exact": 4,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0
+        }
+      },
+      "paired": {
+        "no_memory to default": {
+          "n": 136,
+          "both": 0,
+          "neither": 132,
+          "wins": 4,
+          "losses": 0,
+          "delta": 0.029411764705882353,
+          "p": 0.125,
+          "ci95": [
+            0.007352941176470588,
+            0.058823529411764705
+          ],
+          "changed_answers": 131,
+          "f1_delta": 0.0624
+        },
+        "default to selective": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 33,
+          "f1_delta": -0.00536
+        },
+        "default to adaptive": {
+          "n": 136,
+          "both": 4,
+          "neither": 131,
+          "wins": 1,
+          "losses": 0,
+          "delta": 0.007352941176470588,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.022058823529411766
+          ],
+          "changed_answers": 9,
+          "f1_delta": 0.00334
+        },
+        "default to combined": {
+          "n": 136,
+          "both": 4,
+          "neither": 131,
+          "wins": 1,
+          "losses": 0,
+          "delta": 0.007352941176470588,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.022058823529411766
+          ],
+          "changed_answers": 40,
+          "f1_delta": -0.00095
+        },
+        "default to reuse": {
+          "n": 136,
+          "both": 4,
+          "neither": 131,
+          "wins": 1,
+          "losses": 0,
+          "delta": 0.007352941176470588,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.022058823529411766
+          ],
+          "changed_answers": 9,
+          "f1_delta": 0.00334
+        },
+        "default to fast": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 5,
+          "f1_delta": 0.0027
+        },
+        "default to verified": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to trigger": {
+          "n": 136,
+          "both": 4,
+          "neither": 131,
+          "wins": 1,
+          "losses": 0,
+          "delta": 0.007352941176470588,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.022058823529411766
+          ],
+          "changed_answers": 6,
+          "f1_delta": 0.00334
+        },
+        "default to candidate": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to triggered_candidate": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "default to graph_both": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 33,
+          "f1_delta": -0.00536
+        },
+        "adaptive to reuse": {
+          "n": 136,
+          "both": 5,
+          "neither": 131,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "reuse to trigger": {
+          "n": 136,
+          "both": 5,
+          "neither": 131,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 3,
+          "f1_delta": 0.0
+        },
+        "reuse to candidate": {
+          "n": 136,
+          "both": 4,
+          "neither": 131,
+          "wins": 0,
+          "losses": 1,
+          "delta": -0.007352941176470588,
+          "p": 1,
+          "ci95": [
+            -0.022058823529411766,
+            0.0
+          ],
+          "changed_answers": 9,
+          "f1_delta": -0.00334
+        },
+        "reuse to triggered_candidate": {
+          "n": 136,
+          "both": 4,
+          "neither": 131,
+          "wins": 0,
+          "losses": 1,
+          "delta": -0.007352941176470588,
+          "p": 1,
+          "ci95": [
+            -0.022058823529411766,
+            0.0
+          ],
+          "changed_answers": 9,
+          "f1_delta": -0.00334
+        },
+        "candidate to triggered_candidate": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "trigger to triggered_candidate": {
+          "n": 136,
+          "both": 4,
+          "neither": 131,
+          "wins": 0,
+          "losses": 1,
+          "delta": -0.007352941176470588,
+          "p": 1,
+          "ci95": [
+            -0.022058823529411766,
+            0.0
+          ],
+          "changed_answers": 6,
+          "f1_delta": -0.00334
+        },
+        "verified to candidate": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        },
+        "combined to graph_both": {
+          "n": 136,
+          "both": 4,
+          "neither": 131,
+          "wins": 0,
+          "losses": 1,
+          "delta": -0.007352941176470588,
+          "p": 1,
+          "ci95": [
+            -0.022058823529411766,
+            0.0
+          ],
+          "changed_answers": 9,
+          "f1_delta": -0.00441
+        },
+        "selective to graph_both": {
+          "n": 136,
+          "both": 4,
+          "neither": 132,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_answers": 0,
+          "f1_delta": 0.0
+        }
+      }
+    }
+  }
+}

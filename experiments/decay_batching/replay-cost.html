@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AutoMem · Replay budget</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f5ef;
+        color: #14302c;
+        font:
+          16px/1.53 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1070px;
+        margin: auto;
+        padding: 35px 22px 50px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 51px);
+        font-weight: 620;
+        letter-spacing: -0.05em;
+        line-height: 1.04;
+        margin: 16px 0 12px;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.025em;
+        margin: 0 0 12px;
+      }
+      p {
+        margin: 6px 0 16px;
+      }
+      .cap {
+        letter-spacing: 0.15em;
+        font-weight: 700;
+        font-size: 12px;
+        color: #216b60;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1.24fr;
+        gap: 18px;
+        margin: 12px auto 18px;
+      }
+      .box {
+        padding: 22px;
+        border: 1px solid #d6ddd4;
+        border-radius: 15px;
+        background: #fff;
+      }
+      .hero {
+        background: #123d39;
+        color: #fff;
+        border: 0;
+      }
+      strong {
+        font-variant-numeric: tabular-nums;
+      }
+      .big {
+        font-size: 33px;
+        display: block;
+        letter-spacing: -0.03em;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+      label,
+      .muted,
+      small,
+      summary {
+        font-size: 14px;
+        color: #48625d;
+      }
+      .hero small,
+      .hero p {
+        color: #d2e7df;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 7px 0;
+      }
+      input {
+        width: 93px;
+        font: inherit;
+        color: #123d39;
+        border: 1px solid #becbc6;
+        background: #f8fbf8;
+        text-align: right;
+        padding: 6px 7px;
+        border-radius: 6px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #dde4de;
+        margin: 16px 0;
+      }
+      .hero hr {
+        border-color: #406661;
+      }
+      button {
+        color: #14302c;
+        background: #e6ede8;
+        font: inherit;
+        font-weight: 550;
+        font-size: 14px;
+        border: 1px solid #cbd9ce;
+        padding: 8px 13px;
+        border-radius: 100px;
+        margin: 0 4px 5px 0;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #c9e6d9;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      a {
+        color: #096853;
+      }
+      figure {
+        margin: 10px 0 19px;
+      }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        gap: 12px;
+      }
+      meter {
+        width: 100%;
+        height: 13px;
+        border: 0;
+        display: block;
+        margin: 7px 0;
+      }
+      .track {
+        background: #38605d;
+        height: 10px;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 6px 0;
+      }
+      .bar {
+        height: 100%;
+        background: #79dbc6;
+        width: 0;
+      }
+      .db {
+        background: #ffc179;
+      }
+      .line {
+        background: #f6faf3;
+      }
+      .box p:last-child {
+        margin-bottom: 0;
+      }
+      li {
+        margin: 5px 0;
+      }
+      ul {
+        padding-left: 20px;
+        margin-bottom: 0;
+      }
+      details {
+        margin-top: 12px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 13px 0 9px;
+      }
+      #msg {
+        color: #ffe0a6;
+        font-size: 14px;
+      }
+      .cost {
+        font-size: 22px;
+      }
+      @media (max-width: 750px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding: 21px 13px;
+        }
+        .box {
+          padding: 17px;
+        }
+        .big {
+          font-size: 27px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="cap">AUTOMEM &nbsp; / &nbsp; CAPACITY PLANNING &nbsp; / &nbsp; 27 DEC 2026</div>
+      <h1>How long would a year take?</h1>
+      <p>
+        Explore a growing corpus, daily decay and offline model calls. The calculator works offline
+        and sends no data.
+      </p>
+      <div id="presets">
+        <button data-p="default">Shared model work</button
+        ><button data-p="small">Compact prompts</button
+        ><button data-p="repeat">Repeat per policy</button
+        ><button data-p="cached">Replay saved outputs</button
+        ><button data-p="hour">Hourly decay</button>
+      </div>
+      <div class="layout">
+        <div class="box">
+          <h2>Workload</h2>
+          <form id="inputs">
+            <label
+              >Final memory count<input type="number" id="records" value="5000" min="1" step="1"
+            /></label>
+            <label>Additional edits<input type="number" id="updates" value="0" min="0" /></label>
+            <label>Simulated days<input type="number" id="days" value="365" min="1" /></label>
+            <label
+              >Policies, including baseline<input type="number" id="policies" value="3" min="1"
+            /></label>
+            <label
+              >Hours between decay runs<input type="number" id="hours" value="24" min="1"
+            /></label>
+            <hr />
+            <h2>Language model</h2>
+            <label
+              >Calls per write or edit, average<input
+                type="number"
+                id="calls"
+                min="0"
+                value="1"
+                step="0.1"
+            /></label>
+            <label
+              >Calls reused by later policies (%)<input
+                type="number"
+                id="share"
+                min="0"
+                max="100"
+                value="100"
+            /></label>
+            <label
+              >Extra independent calls per day per policy<input
+                type="number"
+                id="daily"
+                min="0"
+                value="0"
+                step="0.1"
+            /></label>
+            <label
+              >Fresh input tokens per call<input type="number" id="inp" min="0" value="500"
+            /></label>
+            <label
+              >Generated tokens including reasoning<input
+                type="number"
+                id="out"
+                min="0"
+                value="100"
+            /></label>
+            <label
+              >Prompt processing (tokens/s)<input
+                type="number"
+                id="prefill"
+                min="1"
+                value="763.5"
+                step="0.1"
+            /></label>
+            <label
+              >Generation (tokens/s)<input
+                type="number"
+                id="decode"
+                min="1"
+                value="55.6"
+                step="0.1"
+            /></label>
+            <label
+              >Available model time (%)<input
+                type="number"
+                id="duty"
+                min="1"
+                max="100"
+                value="100"
+            /></label>
+            <details>
+              <summary>Database and pricing assumptions</summary>
+              <label
+                >Stock seconds per 2,500 records<input
+                  type="number"
+                  id="stock"
+                  value="17.49"
+                  min="0"
+                  step=".01"
+              /></label>
+              <label
+                >Grouped seconds per 2,500 records<input
+                  type="number"
+                  id="bulk"
+                  value="2.68"
+                  min="0"
+                  step=".01"
+              /></label>
+              <label
+                >Input USD per million<input type="number" id="ip" value=".75" min="0" step=".01"
+              /></label>
+              <label
+                >Output USD per million<input
+                  type="number"
+                  id="op"
+                  value="4.50"
+                  min="0"
+                  step=".01"
+              /></label>
+            </details>
+          </form>
+        </div>
+        <div>
+          <section class="box hero" aria-live="polite">
+            <h2>Estimated work across all policies</h2>
+            <div class="duo">
+              <div><small>Model requests</small><strong class="big" id="n"></strong></div>
+              <div>
+                <small>Record updates in decay</small><strong class="big" id="rows"></strong>
+              </div>
+            </div>
+            <hr />
+            <div id="times"></div>
+            <div class="duo">
+              <div>
+                <small>Serial with stock decay</small><strong class="big" id="base"></strong>
+              </div>
+              <div>
+                <small>Serial with grouped decay</small><strong class="big" id="fast"></strong>
+              </div>
+            </div>
+            <p id="msg"></p>
+            <small
+              >Illustrative times exclude embedding, ingestion, other jobs, network delays, queue
+              overhead and evaluation. Independent work may overlap. Lockstep replay may have to
+              wait for model results.</small
+            >
+          </section>
+          <section class="box" style="margin-top: 16px">
+            <h2>If the model calls used an API</h2>
+            <strong id="dollars" class="cost"></strong>
+            <p class="muted" id="bill"></p>
+            <p class="muted">
+              Uses GPT-5.4 mini standard token rates by default. Cached prompt tokens, retries and
+              tool charges are excluded. This assumes the same token volume across models. A
+              separate benchmark judge has its own costs.
+            </p>
+          </section>
+          <section class="box line" style="margin-top: 16px">
+            <h2>What can be shared?</h2>
+            <p class="muted">
+              Reuse a result only when the full prompt, source revision, context, model and
+              decoding settings match. Changed neighbors can require new calls. The preset for
+              saved outputs assumes every model result is already available. Prompt caching alone
+              still requires generation.
+            </p>
+          </section>
+        </div>
+      </div>
+      <section class="box">
+        <h2>Where these numbers came from</h2>
+        <ul class="muted">
+          <li>
+            Example local inference rates are 763.5 uncached input tokens/s and 55.6 generated
+            tokens/s. Replace these with sustained measurements from your own workload.
+          </li>
+          <li>
+            Two stock passes at 2,500 records took 14.14 and 20.84 seconds. At 5,000 they took
+            38.37 and 32.67 seconds. A separate fixed-clock comparison at 2,500 took 22.19 seconds
+            for stock and 2.32, 2.68 and 3.12 seconds for grouped requests. All graph scores
+            matched exactly, and vector payloads agreed within 0.000001. Synthetic chain, indexed
+            IDs, local Docker, 4 CPU quota, no LLM. No full year was replayed.
+          </li>
+          <li>
+            Assumes linear growth from zero, every record eligible, constant cost per record, and
+            one pass per full interval. Stock time uses the average of the two 2,500-record trials
+            and grouped time uses the median of three trials. Your storage performance,
+            concurrency, graph density and worker configuration will change the result.
+          </li>
+          <li>
+            Model seconds equal fresh input tokens divided by prompt speed plus generated tokens
+            divided by output speed, adjusted for available time. Extra calls use the same token
+            counts. There is no charge for a model that runs locally in this estimate.
+          </li>
+        </ul>
+        <p class="muted" style="margin-top: 15px">
+          <a
+            href="https://github.com/verygoodplugins/automem/blob/db9150a52d4ff1bb4bc2d9b9e1d3d7b1cd0eb9fb/consolidation.py#L1041-L1143"
+            >AutoMem source</a
+          >
+          · <a href="https://developers.openai.com/api/docs/pricing/">API rates</a>
+        </p>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id),
+        num = (id) => {
+          const f = el(id);
+          return Math.max(+f.min, Math.min(f.max ? +f.max : Infinity, +f.value || 0));
+        };
+      const count = (x) =>
+        new Intl.NumberFormat("en-US", {
+          notation: x >= 1000000 ? "compact" : "standard",
+          maximumFractionDigits: x >= 1000000 ? 2 : 0,
+        }).format(x);
+      const fmt = (x) =>
+        x === 0
+          ? "0 h"
+          : x < 1 / 60
+            ? (x * 3600).toFixed(0) + " sec"
+            : x < 1
+              ? (x * 60).toFixed(1) + " min"
+              : x.toFixed(2) + " h";
+      const as = (id, v) => (el(id).textContent = v);
+      function calc() {
+        const r = num("records"),
+          p = num("policies"),
+          days = num("days"),
+          passes = Math.floor((days * 24) / num("hours"));
+        const work = (r / 2) * p * passes;
+        const req =
+          (r + num("updates")) * num("calls") * (1 + (p - 1) * (1 - num("share") / 100)) +
+          num("daily") * p * days;
+        const secondsPerCall = num("inp") / num("prefill") + num("out") / num("decode");
+        const local = (req * secondsPerCall) / 3600 / (num("duty") / 100);
+        const stock = ((work / 2500) * num("stock")) / 3600,
+          bulk = ((work / 2500) * num("bulk")) / 3600;
+        const usd = (req * (num("inp") * num("ip") + num("out") * num("op"))) / 1e6;
+        as("n", count(req));
+        as("rows", count(work));
+        as("base", fmt(local + stock));
+        as("fast", fmt(local + bulk));
+        const scale = Math.max(2, local, stock, bulk);
+        el("times").innerHTML = [
+          ["Model time at available capacity", local, ""],
+          ["Stock decay", stock, "db"],
+          ["Grouped decay prototype", bulk, "db"],
+          ["Two-hour target", 2, "line"],
+        ]
+          .map(
+            ([label, t, c]) =>
+              "<figure><figcaption>" +
+              label +
+              "<strong>" +
+              fmt(t) +
+              '</strong></figcaption><div class="track"><div class="bar ' +
+              c +
+              '" style="width:' +
+              (100 * t) / scale +
+              '%"></div></div></figure>',
+          )
+          .join("");
+        as(
+          "msg",
+          local + bulk > 2
+            ? "Grouped serial work exceeds two hours by " + fmt(local + bulk - 2) + "."
+            : "Time left inside two hours for all other work with grouped serial decay is " +
+                fmt(2 - local - bulk) +
+                ".",
+        );
+        as(
+          "dollars",
+          usd.toLocaleString("en-US", { style: "currency", currency: "USD" }) + " per replay",
+        );
+        as(
+          "bill",
+          count(req * num("inp")) +
+            " input tokens and " +
+            count(req * num("out")) +
+            " generated tokens.",
+        );
+      }
+      el("inputs").addEventListener("input", calc);
+      el("inputs").onsubmit = (e) => e.preventDefault();
+      el("presets").onclick = (e) => {
+        let k = e.target.dataset.p;
+        if (!k) return;
+        el("inputs").reset();
+        let a = {
+          default: {},
+          small: { inp: 250, out: 50 },
+          repeat: { share: 0 },
+          cached: { calls: 0 },
+          hour: { hours: 1 },
+        }[k];
+        for (let id in a) el(id).value = a[id];
+        calc();
+      };
+      calc();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "locomo": {
+    "n": 136,
+    "previous_tokens": 60727,
+    "previous_visible": 31,
+    "matched_tokens": 58610,
+    "matched_visible": 35,
+    "full_tokens": 61320,
+    "full_visible": 35
+  },
+  "locomo_new": {
+    "n": 48,
+    "previous_tokens": 21345,
+    "previous_visible": 12,
+    "matched_tokens": 20410,
+    "matched_visible": 14,
+    "full_tokens": 21300,
+    "full_visible": 14
+  },
+  "longmemeval": {
+    "n": 30,
+    "previous_tokens": 12145,
+    "previous_visible": 5,
+    "matched_tokens": 12125,
+    "matched_visible": 10,
+    "full_tokens": 13831,
+    "full_visible": 10
+  },
+  "public_positive": {
+    "n": 214,
+    "previous_tokens": 94217,
+    "previous_visible": 48,
+    "matched_tokens": 91145,
+    "matched_visible": 59,
+    "full_tokens": 96451,
+    "full_visible": 59
+  }
+}

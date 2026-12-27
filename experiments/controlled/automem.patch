@@ -1,0 +1,2109 @@
+diff --git a/automem/api/consolidation.py b/automem/api/consolidation.py
+index 1520527..4e22a62 100644
+--- a/automem/api/consolidation.py
++++ b/automem/api/consolidation.py
+@@ -1,8 +1,11 @@
+ from __future__ import annotations
+
++import os
++from datetime import datetime
+ from typing import Any, Callable, Dict, List, Optional
+
+ from flask import Blueprint, abort, jsonify, request
++from werkzeug.exceptions import HTTPException
+
+
+ def create_consolidation_blueprint_full(
+@@ -32,10 +35,24 @@ def create_consolidation_blueprint_full(
+         try:
+             vector_store = get_qdrant_client()
+             consolidator = memory_consolidator_cls(graph, vector_store)
++            if "reference_time" in data:
++                if os.environ.get("AUTOMEM_EVAL_CLOCK") != "1":
++                    abort(400, description="Evaluation clock is disabled")
++                if mode not in ("decay", "cluster", "creative", "forget"):
++                    abort(400, description="Use a single evaluation pass")
++                try:
++                    instant = datetime.fromisoformat(
++                        str(data["reference_time"]).replace("Z", "+00:00")
++                    )
++                    consolidator.set_evaluation_clock(instant)
++                except ValueError as exc:
++                    abort(400, description=str(exc))
+             results = consolidator.consolidate(mode=mode, dry_run=dry_run)
+             if not dry_run:
+                 persist_run(graph, results)
+             return jsonify({"status": "success", "consolidation": results}), 200
++        except HTTPException:
++            raise
+         except Exception as e:
+             logger.error(f"Consolidation failed: {e}")
+             return jsonify({"error": "Consolidation failed", "details": str(e)}), 500
+diff --git a/automem/api/recall.py b/automem/api/recall.py
+index b23c6c5..f7e628c 100644
+--- a/automem/api/recall.py
++++ b/automem/api/recall.py
+@@ -29,6 +29,7 @@ from automem.config import (
+     expand_relation_query_types,
+     normalize_relation_type,
+ )
++from automem.search import recall_policy
+ from automem.search.runtime_recall_helpers import _hydrate_vector_relations
+ from automem.utils.graph import _serialize_node
+ from automem.utils.scoring import active_score_weights
+@@ -1955,16 +1956,29 @@ def handle_recall(
+         except (TypeError, ValueError):
+             return None
+
+-    expand_relations = _parse_bool_param(
++    expansion_mode = (
+         request.args.get("expand_relations")
+         or request.args.get("expand_associations")
+-        or request.args.get("expand"),
+-        False,
++        or request.args.get("expand")
++        or ""
+     )
+-    expand_respect_tags = _parse_bool_param(
+-        request.args.get("expand_respect_tags"),
+-        False,
++    selective = expansion_mode.strip().lower() == "selective"
++    expand_similarity = _parse_bool_param(request.args.get("expand_similarity"), False)
++    expand_relations = (
++        recall_policy.should_expand(query_text, sort_param, limit) and not multi_queries
++        if selective
++        else _parse_bool_param(expansion_mode, False)
++    )
++    expand_respect_tags = (
++        selective
++        or (expand_relations and expand_similarity)
++        or _parse_bool_param(request.args.get("expand_respect_tags"), False)
+     )
++    evidence_param = (request.args.get("evidence_check") or "").strip().lower()
++    reuse_candidates = evidence_param in recall_policy.REUSE_MODES
++    advisory = reuse_candidates or evidence_param in {"advisory", "adaptive", "independent"}
++    excerpt = evidence_param == "excerpt"
++    evidence_requested = excerpt or _parse_bool_param(evidence_param, False)
+     # Opt-in scope fallback (issue #130): when tag scoping plus a semantic
+     # query leaves the response under the requested limit, fill the remaining
+     # slots from an unscoped vector search (results flagged outside_tag_scope).
+@@ -2109,10 +2123,15 @@ def handle_recall(
+         mid = str(result.get("id") or mem.get("id") or mem.get("memory_id") or "")
+         return (primary, secondary, mid)
+
++    cached_candidates: List[Dict[str, Any]] = []
++    retrieval_count = 0
++
+     def _run_single_query(
+         query_str: str, per_query_limit: int
+     ) -> Tuple[List[Dict[str, Any]], bool, Optional[Dict[str, Any]], int]:
+         """Run recall for one query string; returns (results, context_injected, context_profile, vector_match_count)."""
++        nonlocal retrieval_count
++        retrieval_count += 1
+         local_seen: set[str] = set()
+         language_hint = _detect_language_hint(
+             language_hint_param, context_label, query_str, active_path
+@@ -2353,6 +2372,12 @@ def handle_recall(
+                 if context_injected:
+                     local_results = _rank_local_results(local_results)
+
++        if reuse_candidates and not is_multi:
++            # Cache only the direct pool already checked for scope, lifecycle
++            # and deduplication. Never widen the backend request for fast modes.
++            end = min(recall_max_limit, max(per_query_limit, limit) + 5)
++            cached_candidates.extend(local_results[:end])
++
+         local_results = _guarantee_priority_results(
+             local_results, context_profile, per_query_limit, priority_aliases=state_priority_aliases
+         )
+@@ -2453,10 +2478,28 @@ def handle_recall(
+     }
+     query_tokens = extract_keywords(query_text.lower()) if query_text else []
+
+-    if expand_relations and graph is not None:
++    if expand_similarity:
++        # Native semantic links are internal enrichment edges, excluded by default.
++        default_expand_rel_set.add("SIMILAR_TO")
++        if (
++            selective
++            and not is_multi
++            and not priority_ids_input
++            and query_text
++            and sort_param == "score"
++            and limit > 1
++            and len(seed_results) >= 2
++        ):
++            # A narrow lead is an independent reason to consult a semantic neighbor.
++            gap = seed_results[0]["final_score"] - seed_results[1]["final_score"]
++            expand_relations = expand_relations or 0 <= gap <= 0.05
++    if selective:
++        # Chronology and replacement edges alone do not establish topical support.
++        default_expand_rel_set -= {"OCCURRED_BEFORE", "INVALIDATED_BY", "EVOLVED_INTO"}
++    if expand_relations and graph is not None and default_expand_rel_set:
+         expansion_results = _expand_related_memories(
+             graph=graph,
+-            seed_results=seed_results,
++            seed_results=seed_results[:2] if selective else seed_results,
+             seen_ids=seen_ids,
+             result_passes_filters=result_passes_filters,
+             compute_metadata_score=compute_metadata_score,
+@@ -2472,7 +2515,9 @@ def handle_recall(
+             expansion_limit=expansion_limit,
+             allowed_relations=default_expand_rel_set,
+             logger=logger,
+-            expand_min_strength=expand_min_strength,
++            expand_min_strength=(
++                max(0.5, expand_min_strength or 0) if selective else expand_min_strength
++            ),
+             expand_min_importance=expand_min_importance,
+             exclude_tags=exclude_tags,
+             expand_respect_tags=expand_respect_tags,
+@@ -2604,6 +2649,10 @@ def handle_recall(
+             results.sort(key=_score_sort_key)
+         elif sort_param in {"time_desc", "time_asc", "updated_desc", "updated_asc"}:
+             results.sort(key=_time_sort_key, reverse=sort_param.endswith("desc"))
++        if selective and expansion_results:
++            results = recall_policy.selective_order(
++                results, seed_results, expansion_results, _result_memory_id
++            )
+         results = _guarantee_priority_results(
+             results, any_context_profile, limit, priority_aliases=state_priority_aliases
+         )
+@@ -2657,6 +2706,64 @@ def handle_recall(
+             logger=logger,
+         )
+
++    evidence_status = None
++    advice = None
++    if advisory:
++        # Keep the query, embedding and every scope constraint fixed. A wider
++        # per-query budget exposes candidates beyond the original ranked cutoff.
++        retry_limit = min(recall_max_limit, max(per_query_limit, limit) + 5)
++        can_retry = (
++            sort_param == "score"
++            and not is_multi
++            and not priority_ids_input
++            and not recency_bias_active
++            and not scope_fallback_active
++            and limit > 1
++            and retry_limit > max(per_query_limit, limit)
++        )
++
++        def _retry_candidates() -> List[Dict[str, Any]]:
++            if reuse_candidates:
++                wider = cached_candidates
++            else:
++                wider, _, _, _ = _run_single_query(query_text, retry_limit)
++            # Recheck the score after lifecycle resolution. Replacements
++            # may carry a different score from their originating candidates.
++            original_ids = {_result_memory_id(row) for row in results} | {""}
++            threshold = max(min_score or 0.0, score_floor_applied or 0.0)
++            return [
++                row
++                for row in wider
++                if _result_memory_id(row) not in original_ids
++                and (not current_only or row.get("_current_state_checked"))
++                and row["final_score"] >= threshold
++            ][:5]
++
++        results, advice = recall_policy.advise(
++            evidence_param,
++            "" if multi_queries else query_text,
++            results,
++            limit,
++            _retry_candidates if can_retry else None,
++        )
++        if reuse_candidates or evidence_param == "independent":
++            advice["retrieval_count"] = retrieval_count
++        if advice.get("unavailable"):
++            logger.warning("Local evidence check or retry unavailable")
++    elif evidence_requested:
++        if multi_queries or not recall_policy.checkable(query_text):
++            evidence_status = "skipped"
++        else:
++            try:
++                evidence_status = recall_policy.evidence_status(
++                    query_text, results, excerpt=excerpt
++                )
++            except Exception:
++                logger.warning("Local evidence check unavailable")
++                abort(503, description="Local evidence model unavailable")
++            if evidence_status == "abstained":
++                results = []
++
+     # Hydrate vector relations after trimming/selection so over-fetched candidates
+     # do not fan out into graph relation queries before most of them are dropped.
+     _hydrate_vector_relations(graph, results, logger)
+@@ -2693,7 +2800,11 @@ def handle_recall(
+
+     # Entity identity injection: look up Entity nodes for entities in query/results
+     entity_identities: List[Dict[str, Any]] = []
+-    if graph is not None and (query_text or results):
++    if (
++        graph is not None
++        and (query_text or results)
++        and evidence_status not in {"abstained", "empty"}
++    ):
+         try:
+             query_entities = _extract_query_entities(query_text) if query_text else []
+             result_entity_slugs: Set[str] = set()
+@@ -2757,10 +2868,10 @@ def handle_recall(
+             and str(result.get("state_replaces") or _result_memory_id(result)) in candidate_ids
+         )
+
+-    if expand_relations:
++    if expand_relations or selective:
+         response["expansion"] = {
+-            "enabled": True,
+-            "seed_count": len(seed_results),
++            "enabled": expand_relations,
++            "seed_count": min(2, len(seed_results)) if selective else len(seed_results),
+             # Existing clients describe expanded_count as returned evidence.
+             # Keep the pre-filter pool visible separately for diagnostics.
+             "expanded_count": _returned_expansion_count(expansion_results),
+@@ -2769,14 +2880,29 @@ def handle_recall(
+             "expansion_limit": expansion_limit,
+             "respect_tags": expand_respect_tags,
+         }
++        if expand_similarity:
++            response["expansion"]["similarity"] = True
++        if selective:
++            response["expansion"]["mode"] = "selective"
++            if not expand_relations:
++                response["expansion"]["seed_count"] = 0
++    if advice is not None:
++        response["evidence_check"] = advice
++    elif evidence_requested:
++        response["evidence_check"] = {
++            "mode": "excerpt" if excerpt else "complete",
++            "status": evidence_status,
++        }
+     if expand_entities:
+         response["entity_expansion"] = {
+             "enabled": True,
+             "expanded_count": _returned_expansion_count(entity_expansion_results),
+             "candidate_count": len(entity_expansion_results),
+-            "entities_found": list(
+-                _extract_entities_from_results(seed_results + expansion_results)
+-            )[:10],
++            "entities_found": (
++                []
++                if evidence_status in {"abstained", "empty"}
++                else list(_extract_entities_from_results(seed_results + expansion_results))[:10]
++            ),
+         }
+     if is_multi:
+         response["queries"] = queries_to_run
+@@ -2869,9 +2995,13 @@ def handle_recall(
+     )
+
+     # Update last_accessed for direct matches (not expanded related memories)
+-    if on_access and seed_results:
+-        if expand_relations or expand_entities:
++    if on_access and seed_results and evidence_status not in {"abstained", "empty"}:
++        adopted = advice is not None and advice["adopted"]
++        if expand_relations or expand_entities or adopted:
+             seed_ids = {_result_memory_id(seed) for seed in seed_results} - {""}
++            if adopted:
++                # The wider pass inserted one direct hit at rank two.
++                seed_ids.add(_result_memory_id(results[1]))
+             accessed_ids = [
+                 _result_memory_id(result)
+                 for result in results
+diff --git a/benchmarks/EXPERIMENT_LOG.md b/benchmarks/EXPERIMENT_LOG.md
+index 12829f6..cb4c4b5 100644
+--- a/benchmarks/EXPERIMENT_LOG.md
++++ b/benchmarks/EXPERIMENT_LOG.md
+@@ -428,10 +428,61 @@ benchmark policy.
+
+ | Date | Benchmark | Scope | Score | Retrieval | Notes |
+ |------|-----------|-------|-------|-----------|-------|
++| 2026-12-27 | Selective context enrichment and answer reranking | 48 new LongMemEval-S queries, 12 source-withholding probes, 96 earlier LoCoMo questions | FLAN-T5 Large F1 24.41% original, 36.65% prior packing, 36.08% both. LoCoMo graph replay reproduced 45.35%. | Fresh HTTP on `db9150a` plus local changes, BGE-small, BERT, FLAN-T5 Base and Large | [Comparison](#selective-context-and-answer-reranking). |
++| 2026-12-26 | Speaker and time context with answer verification | LoCoMo 64 calibration and 144 held-out questions, including adversarial probes | On 96 held-out ordinary questions with default retrieval, Large exact answers 19 → 23 → 24 and F1 35.5% → 43.0% → 42.0% for original, prior and new packing. | Live HTTP on `db9150a` plus local changes, BGE-small, BERT, FLAN-T5 Base and Large | [Reader comparison](#speaker-and-time-context-with-answer-verification). |
++| 2026-12-26 | Context packing and reader abstention | LoCoMo 184, LongMemEval-S 59, short facts 42 | Packing kept 59/73 literal references vs 48/73. Base exact answers 22 → 24 of 214, Small 9 → 12. Adding a warning left packed Base abstentions at 8/29 on negatives. | Replay of previous HTTP results on `db9150a` with local changes, TinyRoBERTa and FLAN-T5 | [Reader policies](#context-packing-and-reader-abstention). |
++| 2026-12-26 | Confidence trigger, candidate evidence and reader outcomes | LoCoMo 184, LongMemEval-S 59, short facts 42, BEAM 20 at two limits | Trigger retained 243/243 reuse coverage decisions on LoCoMo and LongMemEval-S, scoring calls 369 → 219. Base exact answers on positives 22/214 default vs 20/214 trigger. | Local BGE, TinyRoBERTa, BERT, FLAN-T5 Small and Base, local changes on `db9150a` | [Reader comparison](#confidence-trigger-and-reader-comparison). |
++| 2026-12-26 | Candidate reuse and independent verification | LoCoMo 136 + 48, LongMemEval-S 59, BEAM 20 at two limits, short facts 42 | Reuse matched adaptive on 243/243 paired outcomes, saving 147 searches. Serial LoCoMo median 563 → 495 ms vs 95 ms default. | BGE-small, TinyRoBERTa, BERT, local changes on `db9150a` | [Verification audit and limitations](#candidate-reuse-and-verification). |
++| 2026-12-26 | Native semantic expansion and adaptive retrieval | LoCoMo 136, LongMemEval-S 30 positive and 29 negative, BEAM 20, short facts 42 | Combined source coverage 101 → 103/136 and 26 → 27/30. BEAM proxy unchanged at 18/20 for k=100. | BGE-small 384d, local QA, `work` based on `db9150a` | Experimental HTTP comparison. [Native graph details](#native-graph-and-confidence-replay). |
++| 2026-12-26 | Selective expansion and evidence checks | 98 synthetic, 136 LoCoMo and 59 LongMemEval-S questions | Linked procedure coverage 1/16 → 15/16 with selective expansion. Short-fact negatives 0/18 → 15/18 correct empty lists with the complete check, at a cost of 3/24 positive hits. | BGE-small 384d, cold HTTP replay on `work` based on `db9150a`, k=3/5/10 | Exploratory source coverage. Local TinyRoBERTa SQuAD2, no answer generator. See the [policy replay](#selective-recall-policy-replay). |
+ | 2026-04-22 | BEAM 100K V1 raw-dialogue shim | 20 conversations, 400 questions | **76.25% (305/400)**, avg 0.677 | top-k 200 | `gpt-5-mini` answerer/judge, zero errors. Diagnostic result only: BEAM 100K is easier than mem0's published 1M/10M settings, and the V1 shim stores raw dialogue rather than mem0-style extracted facts. |
+ | 2026-04-22 | BEAM 100K V2 fact-extraction shim | 20 conversations, 400 questions | **73.75% (295/400)**, avg 0.653 | top-k 200 | -2.50pp vs V1 overall, within the estimated noise floor. Category signal was useful: abstention +15pp and knowledge_update +7.5pp; event_ordering -20pp and information_extraction -12.5pp. |
+ | 2026-04-24 | LongMemEval partial legacy prefix (50q) | 50 questions, single-session-user type | **82.0% (41/50)** | recall@5 **92.0% (46/50)** | Provisional prefix run with legacy `gpt-4o` answerer; recall_limit=10, no entity/relation expansion. Not reproduced by the current stratified `bench-mini-longmemeval` target and not directly comparable to the older 35.6% / 500-question setup or to a full LongMemEval claim. |
+
++### Selective recall policy replay
++
++The default and selective arms both covered all labelled sources for 101/136 LoCoMo chunk questions and 26/30 answerable LongMemEval-S questions. Unconditional expansion covered 95 and 22 respectively. The public sets contained only sequential edges, which selective mode excludes.
++
++The complete check abstained on none of the public chunk or session cases because every input was too long or ineligible. Replaying LoCoMo with one memory per turn dropped coverage from 72/136 to 27/136 with that check. The experimental excerpt check rejected 27/29 unanswerable LongMemEval-S questions but reduced answerable coverage from 26/30 to 16/30. Keep both policies opt-in.
++
++The snapshot for `locomo-mini` was unavailable. The separate `automem-evals` runner at `experiments/controlled/policies.py` uses pinned public data, matched scopes, fixed vectors and no enrichment or access updates. See `data/results/controlled/policies.md` there for all arms, paired counts, timing and input limitations. These runs do not establish answer accuracy or change the official baselines.
++
++### Native graph and confidence replay
++
++Using AutoMem's semantic neighbor linker after corpus ingestion produced 583 undirected LoCoMo pairs and 74 pairs in each LongMemEval-S split. Selective semantic expansion on its own covered 99 LoCoMo and 27 positive LongMemEval-S questions. Adaptive retrieval alone covered 103 and 26. Combined gained two LoCoMo and one knowledge-update case over default, with no paired losses. The exact paired p-values were 0.50 and 1.00. Median LoCoMo HTTP time rose from 88 to 482 ms on shared cloud hardware.
++
++Advisory kept all result IDs in order. It flagged 27/29 unanswerable and 12/30 answerable histories as weak. One adaptive retry changed a negative to supported. Keep both features opt-in. The `automem-evals` report at `data/results/controlled/tracks/README.md` records full comparisons, density controls, shared CPU caveats and reproduction commands. This is exploratory retrieval evidence only.
++
++### Candidate reuse and verification
++
++On the original LoCoMo sample, default, adaptive, reuse, fast and verified covered all labelled sources in 101, 103, 103, 100 and 101 of 136 cases. The additional 48 questions produced 35, 35, 35, 34 and 34 hits. Reuse retained the longer evidence windows and avoided the second direct search. Short windows reduced median time further to 227 ms but lost four hits against adaptive across both sets. Timing used 24 LoCoMo questions twice with shuffled order after warm-up. The median paired change for reuse versus adaptive was −26 ms. The same queries shared stores, graphs, scope, result budgets and precomputed vectors.
++
++BERT approved the earlier unanswerable promotion and rejected both earlier direct gains when checking the original wider retries. As a standalone advisor it flagged 22/29 unanswerable histories versus 27/29 for TinyRoBERTa. These are uncalibrated list-level signals from models trained for SQuAD2. Keep the existing defaults. This is exploratory source coverage without a reader, judge or official score. See `automem-evals/data/results/controlled/efficiency/README.md` and reproduce with `bash experiments/controlled/run_tracks.sh efficiency` from the sibling eval repository.
++
++### Confidence trigger and reader comparison
++
++The opt-in lexical trigger matched reuse on all paired LoCoMo and LongMemEval-S source-coverage decisions with 41% fewer primary model calls. LoCoMo median HTTP time was 70 ms for default, 435 ms for reuse and 382 ms for trigger on a warm serial sample of 24 questions repeated twice. Trigger p95 rose to 590 ms from 538 ms. Candidate-only BERT verification blocked the prior false promotion but rejected all ten original LoCoMo proposals, including both gains. Keep defaults unchanged.
++
++On 214 answerable public questions, FLAN-T5 Base exact matches were 22 with default, 20 with reuse, 20 with trigger and 20 with both new options. Small scored 9, 9, 9 and 8. Base abstained on 7/29 negatives under default and both new interventions versus 25/29 with no context. These exploratory scores use short local readers, a 512-token input budget, normalized exact match, token F1 and a fixed abstention list. They do not measure performance with a production reader. See `automem-evals/data/results/controlled/reader/README.md`. Run `bash experiments/controlled/run_tracks.sh reader` in the sibling eval repository to reproduce.
++
++### Context packing and reader abstention
++
++This experiment changed only the downstream evaluation reader in automem-evals (`ebb79c2` with local changes). Both readers reproduced prior scores across five retrieval policies and a no-memory control. With default recall, packing raised Base F1 from 23.96% to 27.48% under the same 512-token limit. Base gained eight exact matches and lost six. The paired interval includes zero. A warning on weak packed passages raised false abstentions from 3 to 8 of 214. A forced veto reached 24/29 correct abstentions but also declined 64/214 answerable questions.
++
++Keep defaults unchanged and test packing on new histories. These exploratory scores use local readers and captured ordered results. See `automem-evals/data/results/controlled/packing/README.md` for the comparisons and timing. Run `bash experiments/controlled/run_tracks.sh packing` from the sibling eval repository for a fresh capture and reader run.
++
++### Speaker and time context with answer verification
++
++Four retrieval policies ran on eight isolated LoCoMo histories. Two previously studied conversations served for calibration. On six held-out conversations, default retrieval covered 66/96 ordinary questions and selective graph expansion plus adaptive retrieval covered 69/96. With prior evidence packing both had 23 exact Large answers. Speaker and date packing gained five exact answers and lost four versus prior packing under default retrieval. F1 fell by 0.99 percentage points with a conversation bootstrap interval from −5.39 to +4.11. Base exact answers were 10, 15 and 13 for original, prior and new packing.
++
++Every tested positive threshold for BERT draft verification removed a correct answer in calibration. A separate 0.1 threshold on the new packer raised Large abstentions on adversarial probes from 10/48 to 34/48 and on ordinary questions from 10/96 to 49/96. The adversarial probes are a refusal diagnostic without official reference answers. Keep defaults unchanged. These local generated answers are exploratory. See `automem-evals/data/results/controlled/aware/README.md` and reproduce with `bash experiments/controlled/run_tracks.sh aware` from automem-evals (`ebb79c2` plus local changes).
++
++### Selective context and answer reranking
++
++Default and selective graph plus adaptive recall returned identical top-ten lists on all 48 new questions, with full labelled source coverage for 46. Half the histories had previously used distractors removed. On the 24 intact histories, adding selective dates and speakers and reranking two drafts retained 7/24 Large exact and 8/24 Base exact compared with prior packing. Across all 48, both changes together kept Large at 12/48 exact and increased Base from 10/48 to 12/48. Both Base gains occurred in filtered histories. There were no additional abstentions from reranking on 12 source-withholding probes.
++
++The earlier 96-question LoCoMo capture reproduced 23/96 exact and 45.35% F1 with graph plus prior packing. Both new policies together scored 22/96 and 43.95%. Keep the new options experimental. See `automem-evals/data/results/controlled/rank/README.md` for the fresh and replayed scores, limits and timing. Run `bash experiments/controlled/run_tracks.sh rank` from the sibling automem-evals checkout (`ebb79c2` plus local changes) to reproduce with fresh stores. These are exploratory reader results without a remote judge.
++
+ ## How to add an entry
+
+ 1. Run the benchmark: `make bench-eval BENCH=locomo-mini CONFIG=baseline`
+diff --git a/consolidation.py b/consolidation.py
+index 4b40a23..b0c8d96 100644
+--- a/consolidation.py
++++ b/consolidation.py
+@@ -144,6 +144,7 @@ class MemoryConsolidator:
+         base_decay_rate: float = 0.01,
+         importance_floor_factor: float = 0.3,
+     ):
++        self.reference_time: Optional[datetime] = None
+         self.graph = graph
+         self.vector_store = vector_store
+         self.collection_name = collection_name
+@@ -170,6 +171,21 @@ class MemoryConsolidator:
+             frozenset(protected_types) if protected_types is not None else self.PROTECTED_TYPES
+         )
+
++    def set_evaluation_clock(self, reference_time: datetime) -> None:
++        """For an isolated, quiescent snapshot only. Reject mixed timelines before writes."""
++        if reference_time.utcoffset() is None:
++            raise ValueError("reference_time requires an explicit timezone")
++        rows = self._query_graph("MATCH (m:Memory) RETURN m.timestamp, m.t_valid, m.t_invalid")
++        for timestamp, valid, invalid in rows:
++            for value in [timestamp] + [v for v in (valid, invalid) if v is not None]:
++                parsed = _parse_iso_datetime(value)
++                if parsed is None or parsed > reference_time:
++                    raise ValueError("Incomplete or future history in evaluation snapshot")
++        self.reference_time = reference_time.astimezone(timezone.utc)
++
++    def _memory_time(self) -> datetime:
++        return self.reference_time or datetime.now(timezone.utc)
++
+     def _get_openai_client(self) -> Optional[Any]:
+         """Obtain an OpenAI-compatible client for LLM calls."""
+         try:
+@@ -239,7 +255,7 @@ class MemoryConsolidator:
+         - Importance (explicit user signal)
+         """
+         if current_time is None:
+-            current_time = datetime.now(timezone.utc)
++            current_time = self._memory_time()
+
+         # Parse timestamps
+         created_at = _parse_iso_datetime(memory.get("timestamp")) or current_time
+@@ -249,6 +265,10 @@ class MemoryConsolidator:
+             or current_time
+         )
+
++        if self.reference_time and last_accessed > current_time:
++            # Ingest and access bookkeeping can use the host clock.
++            last_accessed = created_at
++
+         # Calculate age-based decay (hours-scale resolution keeps frequent runs meaningful)
+         age_days = max(0.0, (current_time - created_at).total_seconds() / 86400)
+         decay_factor = math.exp(-self.base_decay_rate * age_days)
+@@ -351,6 +371,10 @@ class MemoryConsolidator:
+             LIMIT $limit
+         """
+
++        if self.reference_time:
++            sample_query = sample_query.replace(
++                "ORDER BY rand()", "ORDER BY m.timestamp, m.content"
++            )
+         sample_rows = self._query_graph(sample_query, {"limit": sample_size})
+         if len(sample_rows) < 2:
+             return associations
+@@ -450,7 +474,7 @@ class MemoryConsolidator:
+                             "kind": connection_kind,
+                             "confidence": confidence,
+                             "similarity": similarity,
+-                            "discovered_at": datetime.now(timezone.utc).isoformat(),
++                            "discovered_at": self._memory_time().isoformat(),
+                         }
+                     )
+
+@@ -612,7 +636,7 @@ class MemoryConsolidator:
+                     "dominant_type": dominant_type,
+                     "time_span_days": time_span_days,
+                     "sample_content": cluster_mems[0].content[:100],
+-                    "created_at": datetime.now(timezone.utc).isoformat(),
++                    "created_at": self._memory_time().isoformat(),
+                 }
+             )
+
+@@ -643,7 +667,7 @@ class MemoryConsolidator:
+         """
+
+         result = self._query_graph(all_memories_query, {})
+-        current_time = datetime.now(timezone.utc)
++        current_time = self._memory_time()
+
+         for row in result:
+             stats["examined"] += 1
+@@ -856,6 +880,9 @@ class MemoryConsolidator:
+             "steps": {},
+         }
+
++        if self.reference_time:
++            results["reference_time"] = self.reference_time.isoformat()
++
+         try:
+             # Step 1: Update relevance scores (decay)
+             if mode in ["full", "decay"]:
+diff --git a/docs/API.md b/docs/API.md
+index 0f7cf37..0f07b7c 100644
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -82,10 +82,11 @@ Recall
+   - **Context hints**: `context`, `language`, `active_path`, `context_tags`, `context_types`, `priority_ids`
+   - **Metadata sidecar search**: Text queries can admit bounded metadata candidates when the query strongly matches whitelisted metadata values. This is enabled by default and controlled by `RECALL_METADATA_SEARCH_ENABLED`; no extra request parameter is required.
+   - **Graph expansion**:
+-    - `expand_relations` - Follow graph edges from seed results to related memories
++    - `expand_relations=false|true|selective` defaults to `false`. Use `true` for standard expansion or `selective` to let one neighbor compete on relational queries. See [Selective expansion and evidence checks](#selective-expansion-and-evidence-checks).
+     - `expand_entities` - Multi-hop reasoning via entity tags (finds "Amanda → Rachel" then "Rachel's job")
+     - `relation_limit` - Max relations per seed (default: 5)
+     - `expansion_limit` - Total max expanded memories (default: 25)
++  - **Evidence check** — `evidence_check=advisory|adaptive|reuse|trigger|candidate|triggered_candidate|fast|verified|independent|true|excerpt` enables a [local answerability check](#selective-expansion-and-evidence-checks). Default off.
+   - **Expansion filtering** (reduce noise in expanded results):
+     - `expand_min_importance` - Minimum importance (0-1) for expanded memories. Seed results are never filtered, only expanded ones. Recommended: 0.3-0.5 for broad context, 0.6+ for focused results.
+     - `expand_min_strength` - Minimum relation strength (0-1) to traverse during graph expansion. Only edges above this threshold are followed. Recommended: 0.3 for exploratory, 0.6+ for high-confidence connections.
+@@ -98,6 +99,66 @@ Recall
+   - When `expand_relations=true`: includes `expansion: { enabled, seed_count, expanded_count, candidate_count, relation_limit }`
+   - `expanded_count` counts expansion results returned after filtering and the total limit; `candidate_count` counts generated expansion candidates before those steps.
+
++#### Selective expansion and evidence checks
++
++These experimental HTTP options are independent. Omit both to keep the existing behavior. For example, this request asks for up to three memories and allows the server to abstain.
++
++```http
++GET /recall?query=Who%20owns%20the%20procedure%20that%20Brass%20depends%20on%3F&limit=3&expand_relations=selective&evidence_check=true
++```
++
++**Selective expansion** looks for English relationship cues such as “depends on”, “owner of” or “linked”. It requires score order, more than one result slot and a single input query. It considers the first two seeds, enforces the request's tag scope even if `expand_respect_tags=false`, and requires edge strength of at least 0.5 or the caller's higher minimum. It excludes `OCCURRED_BEFORE`, `INVALIDATED_BY` and `EVOLVED_INTO` from traversal. State replacement still works independently.
++
++At most one eligible relation candidate competes on score. Selection prefers specific edges over generic `RELATES_TO` and `SIMILAR_TO` edges, then a higher ranked seed, then the candidate score. The best surviving direct match comes first without changing the numeric scores. Existing priority and limit rules still apply. Explicit entity expansion and scope fallback remain separate options. The response includes `expansion.mode="selective"` and `expansion.enabled=false` when the query does not qualify.
++
++**Native semantic links.** Add `expand_similarity=true` to `expand_relations=true` or `selective` to include enrichment-generated `SIMILAR_TO` edges. These modes enforce tag scope. This flag alone never initiates expansion. In selective mode a gap of at most 0.05 between the two leading final scores is an additional trigger for a single score-sorted text query with at least two slots, no decomposition and no explicit priority IDs. The gap is a heuristic. The server echoes `expansion.similarity=true` when requested with either mode. Writer-supplied relationships and state rules are unchanged.
++
++**Evidence checks** require [a local model](ENVIRONMENT_VARIABLES.md#local-evidence-model). The response reports the requested mode in `evidence_check.mode`, with `true` mapped to `complete`. The check runs after filtering, trimming and any requested scope fallback. It uses only top-level memory content, falling back to the memory's summary. It never reads hidden original text or inline related memories. A single English question beginning with who, whom, whose, what, when, where, why, which or how can qualify. Explicit `queries` batches and inputs over 320 UTF-8 bytes are skipped.
++
++**Advisory confidence and adaptive retrieval** retain results even if support is weak. To get a signal without changing result order, pass `evidence_check=advisory`. To allow one wider search, use `adaptive`. The two options work with or without graph expansion.
++
++```http
++GET /recall?query=Who%20owns%20the%20linked%20procedure&limit=5&expand_relations=selective&expand_similarity=true&evidence_check=adaptive
++```
++
++Both modes read excerpts as described below. `confidence` is the sigmoid of the best span logit sum minus the no-answer logit sum. It is an **uncalibrated score**, not a probability that the result list is correct. The initial and final values appear as `initial_status`, `initial_confidence`, `status` and `confidence`. Scores above 0.5 indicate `supported`, otherwise `weak`. Other statuses are `empty`, `inconclusive` or `skipped` with null confidence. The recommendation is `use_results`, `broaden_search`, `verify` after a weak retry, or `unknown` when unscored. Model or retry failure sets `unavailable=true` and preserves the first list.
++
++Adaptive mode retries only a weak, single, score-sorted query with at least two slots and room under the server cap. It skips retries for explicit priorities, active recency reranking, applied scope fallback and multiple or decomposed queries. The direct search takes up to five extra candidates with the same scope, state and time constraints. It reuses a supplied embedding. Otherwise another provider call may be needed. It proposes one unseen candidate at rank two, prioritizing missing question terms and then total overlap. It keeps the leading result and trims the tail to the original limit. The server accepts this list only if it scores as supported. `attempted` and `adopted` distinguish the retry from its outcome.
++
++**Single-search experiments** are opt-in. These modes keep the original list when evidence is weak or a required model is unavailable. See [model setup](ENVIRONMENT_VARIABLES.md#local-evidence-model).
++
++| `evidence_check` | Behavior |
++|---|---|
++| `reuse` | Keep adaptive’s five 52-word windows, scoring and substitution rule. Use only surplus candidates already ranked in this direct search. This isolates the cost and candidate impact of removing the wider search. |
++| `trigger` | Check lexical coverage and ranking ambiguity before running either model. Use the same candidate and five full windows as `reuse` if the trigger fires. |
++| `candidate` | Run `reuse`. Before adopting a substitution, ask BERT whether the new memory alone contains a plausible, previously unseen answer span. |
++| `triggered_candidate` | Run the trigger first. Apply the candidate-only check only to substitutions that pass the primary model. |
++| `fast` | Run TinyRoBERTa on up to three 32-word windows at stride 24. If weak, consider up to five extra candidates already ranked in this direct search, subject to the adaptive eligibility, score and scope checks. Try one substitution with the same rank-two rule. Never issue a wider search. |
++| `verified` | Run the fast policy. Only when it would accept a proposal, ask a separate BERT model to check the proposed list. Require both scores to exceed 0.5. If BERT declines, retain the original list and its initial confidence. |
++| `independent` | Score the original list using BERT alone. Preserve the order and all results. |
++
++The trigger returns `trigger_reason`. It considers distinct case-folded question words of at least three characters after removing common question and function words. It skips model execution if the best excerpt covers all those words (`covered`), there are no such words (`no_terms`), there is no eligible alternative (`no_candidate`), or retry is disabled (`retry_disabled`). Otherwise it runs when the proposed excerpt adds a question word missing from the original excerpts (`new_term`), or shares a question word and the top two scores differ by at most 0.05 (`close_scores`). Other proposals get `low_gain`. Unsupported questions and empty results give `unsupported_query` and `empty`. Skips leave confidence null and preserve the original order. They do not establish that the answer is present.
++
++For the candidate-only check, the server scores just the proposed rank-two memory. It requires a BERT score above 0.5 and a best span absent from the question and all original top-level content and summaries. Whole-word matching applies Unicode NFKC normalization and case folding. A duplicate receives zero credit. A novelty scan exceeding 100 original results or one million characters is inconclusive. The API returns no extracted text. This heuristic may reject common answers and miss paraphrased duplicates. A failed or inconclusive verification preserves the original weak list.
++
++BERT ranks sentences by inverse-frequency query overlap in the first 16,000 characters of each of the top ten memories. It checks up to three distinct passages in a batch, with 128 tokens per question and passage pair. It compares a span of up to 24 tokens within one passage to that passage's no-answer score. Questions over 64 WordPiece tokens are inconclusive. In `verified` and `independent`, the verifier checks whether **any** passage appears to answer the question. It does not establish that the inserted memory provides the answer. Both models were trained for SQuAD2 and can share failure modes.
++
++For these modes, `retrieval_count` counts direct query executions, excluding internal store operations and graph lookups. `inference_count` counts primary scoring attempts. `verification_count` counts calls to BERT, including inconclusive attempts. Check this count before interpreting `verified` and `verification_confidence`. A null verifier score means no decision. For a trigger mode, `attempted` means the primary check found weak evidence and the server proceeded to rescore the proposed list. Inspect `trigger_reason` to distinguish a skipped check from a supported first list.
++
++**Hard checks** (`true` or `excerpt`) can return an empty list.
++
++| `evidence_check.status` | Behavior |
++|---|---|
++| `supported` | A context span of up to 32 tokens beat the model's no-answer score. Return the list unchanged. |
++| `abstained` | No such span won. Return HTTP 200 with `results=[]` and `count=0`, omit entity identities and skip access updates. |
++| `inconclusive` | Insufficient text, or complete mode exceeded five memories, 16,000 content characters or 384 tokens including the question and separators. Keep the entire list. |
++| `skipped` | Unsupported query shape. Keep the list. |
++| `empty` | The eligible query already had no results. |
++
++**Experimental excerpt mode** permits abstention from a partial view. For each of the first five results it scans up to 16,000 characters, takes the 52-word window with the most distinct query terms (stride 40), then truncates the combined input to 384 tokens. It may discard useful results outside those windows. Use this only when false positives are more costly than missed evidence.
++
++A hard check that needs the model returns HTTP 503 if the model cannot load or run. The server never downloads weights during recall. This is an extractive answerability estimate for short facts. It can miss paraphrases or answers that require joining several facts. A positive decision does not certify every result or generate an answer.
++
+ **Expansion Filtering Example:**
+
+ ```bash
+@@ -187,6 +248,15 @@ Consolidation
+   - Body: `{ "mode": "full"|"decay"|"creative"|"cluster"|"forget", "dry_run": true }`
+   - Response: `{ "status": "success", "consolidation": {...} }`
+
++  - For isolated benchmark snapshots only, start the service with `AUTOMEM_EVAL_CLOCK=1`
++    and supply an ISO 8601 `reference_time` with a timezone. Use one of `decay`, `creative`,
++    `cluster` or `forget` per request. The response echoes the UTC instant under
++    `consolidation.reference_time`. Run durations and audit timestamps still use wall time.
++    The service rejects future memory or validity timestamps before applying a pass.
++    Use a dedicated store with all writers and scheduled maintenance stopped. The check
++    scans the graph and does not provide transactional isolation. Leave the flag unset
++    on a live service. Existing requests without this field retain their usual behavior.
++
+ - GET `/consolidate/status`
+   - Response: `{ "status": "success", "next_runs": {...}, "history": [...] }`
+
+diff --git a/docs/ENVIRONMENT_VARIABLES.md b/docs/ENVIRONMENT_VARIABLES.md
+index 35ed60a..198160e 100644
+--- a/docs/ENVIRONMENT_VARIABLES.md
++++ b/docs/ENVIRONMENT_VARIABLES.md
+@@ -444,6 +444,8 @@ Background worker that checks FalkorDB ↔ Qdrant consistency.
+
+ | Variable | Description | Default |
+ |----------|-------------|---------|
++| `AUTOMEM_EVIDENCE_MODEL_DIR` | Local [evidence model](#local-evidence-model) directory for `evidence_check=advisory\|adaptive\|reuse\|trigger\|candidate\|triggered_candidate\|fast\|verified\|true\|excerpt` | Unset |
++| `AUTOMEM_VERIFIER_MODEL_DIR` | Local [BERT verifier](#local-evidence-model) directory for `evidence_check=independent\|verified\|candidate\|triggered_candidate` | Unset |
+ | `RECALL_RELATION_LIMIT` | Max related memories per seed in graph expansion | `5` |
+ | `RECALL_EXPANSION_LIMIT` | Total max expansion results (relations + entities) | `25` |
+ | `RECALL_METADATA_SEARCH_ENABLED` | Enable bounded metadata sidecar recall candidates | `true` |
+@@ -455,6 +457,30 @@ Background worker that checks FalkorDB ↔ Qdrant consistency.
+ | `RECALL_RELEVANCE_GATE` | Within-pool relevance gate: when a query is present and a result's best topical evidence (max of vector/keyword/metadata/exact components) is below this threshold, its query-independent components (importance, confidence, recency, tag overlap) are scaled by `evidence / gate` — a linear ramp. Stops high-importance off-topic memories from dominating tag-scoped recall (issue #130). Negative values clamp to `0.0`, values above `1.0` clamp to `1.0`. | `0.0` (disabled) |
+ | `RECALL_RECENCY_BIAS` | Default mode for the relative-recency re-rank (issues #158/#159): `off` (never), `on` (always), or `auto` (only when the query expresses temporal intent — "latest", "current", "what changed", ...). When active, `SEARCH_WEIGHT_TEMPORAL × relative_recency` is added to each candidate's final score after dedup/expansion, so the newest version of a conflicting fact can outrank an older, heavier one. Per-request override via the `recency_bias` query param; the response echoes `"recency_bias": "on"` when the re-rank ran. Invalid values fall back to `off`. | `off` |
+
++#### Local evidence model
++
++Only [opt-in evidence checks](API.md#selective-expansion-and-evidence-checks) use this model. Provision the files before starting the API. For containers, mount the directory read-only and set the variable to its path inside the container. The standard FastEmbed installation provides NumPy, ONNX Runtime and tokenizers.
++
++```bash
++export AUTOMEM_EVIDENCE_MODEL_DIR="$HOME/.config/automem/evidence"
++mkdir -p "$AUTOMEM_EVIDENCE_MODEL_DIR"
++base=https://huggingface.co/onnx-community/tinyroberta-squad2-ONNX/resolve/7c9f69b7e6228375169a4553bcfa6639152e3a69
++curl -fsSL "$base/tokenizer.json" -o "$AUTOMEM_EVIDENCE_MODEL_DIR/tokenizer.json"
++curl -fsSL "$base/onnx/model_quantized.onnx" -o "$AUTOMEM_EVIDENCE_MODEL_DIR/model_quantized.onnx"
++```
++
++The API checks both SHA-256 digests against `automem/search/recall_policy.py` on first use and caches one CPU session per process. Setting this directory alone does not enable checks. The model is [deepset TinyRoBERTa SQuAD2](https://huggingface.co/deepset/tinyroberta-squad2), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted and quantized by the [ONNX Community](https://huggingface.co/onnx-community/tinyroberta-squad2-ONNX). Weights are separate from the AutoMem distribution.
++
++The `independent` mode uses only the following model. For `verified`, `candidate` and `triggered_candidate`, install both models in **separate** directories. The verifier uses [deepset BERT base uncased SQuAD2](https://huggingface.co/deepset/bert-base-uncased-squad2), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and quantized by the [ONNX Community](https://huggingface.co/onnx-community/bert-base-uncased-squad2-ONNX). The two digests are pinned in `automem/search/evidence_verifier.py`. Each process loads the CPU session on first use.
++
++```bash
++export AUTOMEM_VERIFIER_MODEL_DIR="$HOME/.config/automem/verifier"
++mkdir -p "$AUTOMEM_VERIFIER_MODEL_DIR"
++base=https://huggingface.co/onnx-community/bert-base-uncased-squad2-ONNX/resolve/f48ba2156677a06eed56b16137d9260419aca6a8
++curl -fsSL "$base/tokenizer.json" -o "$AUTOMEM_VERIFIER_MODEL_DIR/tokenizer.json"
++curl -fsSL "$base/onnx/model_quantized.onnx" -o "$AUTOMEM_VERIFIER_MODEL_DIR/model_quantized.onnx"
++```
++
+ ---
+
+ ## Railway Auto-Populated
+diff --git a/tests/test_consolidation_engine.py b/tests/test_consolidation_engine.py
+index a3f7545..7379ef2 100644
+--- a/tests/test_consolidation_engine.py
++++ b/tests/test_consolidation_engine.py
+@@ -346,3 +346,31 @@ def test_failed_consolidation_records_when_it_stopped(dummy_graph, monkeypatch)
+     assert result["error"] == "graph went away"
+     started = datetime.fromisoformat(result["started_at"])
+     assert datetime.fromisoformat(result["completed_at"]) >= started
++
++
++def test_evaluation_clock_rejects_future_and_malformed_history(dummy_graph, monkeypatch):
++    engine = MemoryConsolidator(dummy_graph)
++    cutoff = datetime(2023, 5, 1, tzinfo=timezone.utc)
++    for row in [
++        (None, None, None),
++        ("2023-06-01", None, None),
++        ("2023-04-01", "2023-06-01", None),
++        ("2023-04-01", None, "2023-06-01"),
++    ]:
++        monkeypatch.setattr(engine, "_query_graph", lambda query: [row])
++        with pytest.raises(ValueError):
++            engine.set_evaluation_clock(cutoff)
++    with pytest.raises(ValueError):
++        engine.set_evaluation_clock(cutoff.replace(tzinfo=None))
++    assert engine.reference_time is None
++
++
++def test_evaluation_clock_ignores_wall_clock_access(dummy_graph, monkeypatch):
++    engine = MemoryConsolidator(dummy_graph)
++    cutoff = datetime(2023, 5, 1, tzinfo=timezone.utc)
++    monkeypatch.setattr(engine, "_query_graph", lambda query: [("2023-03-01", None, None)])
++    memory = {"id": "m", "timestamp": "2023-03-01"}
++    expected = engine.calculate_relevance_score(memory, cutoff)
++    engine.set_evaluation_clock(cutoff)
++    assert engine.calculate_relevance_score(dict(memory, last_accessed="2024-01-01")) == expected
++    assert engine._should_protect_memory(memory, engine._memory_time())[0]
+diff --git a/tests/test_recall_expansion_limit.py b/tests/test_recall_expansion_limit.py
+index d27e167..0cb68ae 100644
+--- a/tests/test_recall_expansion_limit.py
++++ b/tests/test_recall_expansion_limit.py
+@@ -39,6 +39,7 @@ def run_recall(monkeypatch):
+         on_access=None,
+         passes_filters=None,
+         original=(),
++        vector=None,
+     ):
+         fallback_calls = []
+         if relation is not None:
+@@ -65,7 +66,7 @@ def run_recall(monkeypatch):
+                 compute_metadata_score=lambda result, *_args: (result["match_score"], {}),
+                 result_passes_filters=passes_filters or (lambda *_args: True),
+                 graph_keyword_search=lambda *_args, **_kwargs: [],
+-                vector_search=lambda *_args, **_kwargs: deepcopy(list(seeds)),
++                vector_search=vector or (lambda *_args, **_kwargs: deepcopy(list(seeds))),
+                 vector_filter_only_tag_search=lambda *_args, **_kwargs: [],
+                 recall_max_limit=50,
+                 logger=Mock(),
+@@ -306,3 +307,564 @@ def test_real_relation_expansion_is_ranked_and_reported_as_returned(run_recall):
+     assert body["count"] == 1
+     assert body["expansion"]["expanded_count"] == 1
+     assert body["expansion"]["candidate_count"] == 1
++
++
++def test_selective_protects_direct_hit_and_ignores_chronology(run_recall):
++    graph = run_recall.graph
++    for target, relation, strength in [
++        ("time", "OCCURRED_BEFORE", 1.0),
++        ("weak", "RELATES_TO", 0.1),
++        ("hub", "RELATES_TO", 1.0),
++        ("child", "PART_OF", 0.9),
++    ]:
++        graph.memories[target] = {"id": target, "content": target}
++        graph.relationships.append(
++            {"id1": "seed", "id2": target, "type": relation, "strength": strength}
++        )
++    graph.memories["seed"] = {"id": "seed", "content": "seed"}
++    body, _ = run_recall(
++        "/recall?query=linked+dependency&limit=3&expand_relations=selective&adaptive_floor=false",
++        [record("seed", 0.4), record("second", 0.3), record("third", 0.2)],
++        relation=None,
++    )
++    assert [r["id"] for r in body["results"]] == ["seed", "child", "second"]
++    assert body["expansion"]["respect_tags"]
++    assert body["expansion"]["candidate_count"] == 2
++    assert body["expansion"]["expanded_count"] == 1
++
++
++@pytest.mark.parametrize(
++    "params",
++    ["query=needle", "query=linked&limit=1", "query=linked&sort=time_desc", "tags=project"],
++)
++def test_selective_skips_direct_or_non_ranked_queries(run_recall, params):
++    body, _ = run_recall("/recall?expand_relations=selective&" + params, [record("seed", 0.4)])
++    expansion = body["expansion"]
++    assert expansion["mode"] == "selective" and not expansion["enabled"]
++    assert expansion["expanded_count"] == expansion["seed_count"] == 0
++
++
++def test_evidence_veto_after_fallback_prevents_access_and_sidecars(run_recall, monkeypatch):
++    judge = Mock(return_value=False)
++    monkeypatch.setattr(recall.recall_policy, "supports_answer", judge)
++    access = Mock()
++    body, calls = run_recall(
++        "/recall?query=Who+is+Ada&tags=proj&scope_fallback=true&evidence_check=true",
++        [record("seed", 0.5)],
++        fallback=[record("fill", 0.3)],
++        on_access=access,
++    )
++    assert len(calls) == 1
++    judge.assert_called_once_with("Who is Ada", "seed\nfill", excerpt=False)
++    assert body["evidence_check"]["status"] == "abstained"
++    assert body["count"] == 0 and not body["results"] and "entities" not in body
++    access.assert_not_called()
++
++
++def test_evidence_is_opt_in_and_skips_keyword_queries(run_recall, monkeypatch):
++    judge = Mock(return_value=True)
++    monkeypatch.setattr(recall.recall_policy, "supports_answer", judge)
++    seeds = [record("seed", 0.5)]
++    default, _ = run_recall("/recall?query=Who+is+Ada", seeds)
++    assert "evidence_check" not in default and "expansion" not in default
++    skipped, _ = run_recall("/recall?query=deployment&evidence_check=true", seeds)
++    assert skipped["evidence_check"]["status"] == "skipped"
++    judge.assert_not_called()
++    accepted, _ = run_recall("/recall?query=Who+is+Ada&evidence_check=true", seeds)
++    assert accepted["evidence_check"]["status"] == "supported"
++    assert accepted["results"] == default["results"]
++    judge.assert_called_once()
++
++
++def test_no_silent_fallback_for_missing_model(run_recall, monkeypatch):
++    from werkzeug.exceptions import ServiceUnavailable
++
++    monkeypatch.delenv("AUTOMEM_EVIDENCE_MODEL_DIR", raising=False)
++    with pytest.raises(ServiceUnavailable):
++        run_recall("/recall?query=When+is+launch&evidence_check=true", [record("seed", 0.8)])
++
++
++def test_selective_enforces_tag_scope_even_with_opt_out(run_recall):
++    from automem.search.runtime_recall_helpers import _result_passes_filters
++
++    graph = run_recall.graph
++    graph.memories["seed"] = {"id": "seed", "tags": ["project"]}
++    for target, tag in (("local", "project"), ("other", "project-foreign")):
++        graph.memories[target] = {"id": target, "content": target, "tags": [tag]}
++        graph.relationships.append(
++            {"id1": "seed", "id2": target, "type": "PART_OF", "strength": 0.95}
++        )
++    body, _ = run_recall(
++        "/recall?query=linked&tags=project&tag_match=exact&expand_relations=selective&expand_respect_tags=false",
++        [record("seed", 0.6, tags=["project"])],
++        relation=None,
++        passes_filters=_result_passes_filters,
++    )
++    assert [r["id"] for r in body["results"]] == ["seed", "local"]
++    assert body["expansion"]["candidate_count"] == 1
++
++
++def test_selective_and_evidence_respect_explicit_multi_queries(run_recall, monkeypatch):
++    judge = Mock()
++    monkeypatch.setattr(recall.recall_policy, "supports_answer", judge)
++    body, _ = run_recall(
++        "/recall?queries=Who+is+linked&queries=Who+else&expand_relations=selective&evidence_check=true",
++        [record("seed", 0.4)],
++    )
++    assert not body["expansion"]["enabled"]
++    assert body["evidence_check"]["status"] == "skipped"
++    judge.assert_not_called()
++
++
++def test_evidence_after_score_floor_does_not_consult_removed_content(run_recall, monkeypatch):
++    judge = Mock()
++    monkeypatch.setattr(recall.recall_policy, "supports_answer", judge)
++    access = Mock()
++    body, _ = run_recall(
++        "/recall?query=Who+is+linked&min_score=0.9&evidence_check=true",
++        [record("seed", 0.4)],
++        on_access=access,
++    )
++    assert body["evidence_check"]["status"] == "empty"
++    judge.assert_not_called()
++    access.assert_not_called()
++
++
++def test_incomplete_check_preserves_recall_and_access(run_recall, monkeypatch):
++    judge = Mock(return_value=False)
++    monkeypatch.setattr(recall.recall_policy, "supports_answer", judge)
++    seeds = [record(str(i), 0.8 - i * 0.01) for i in range(6)]
++    access = Mock()
++    body, _ = run_recall(
++        "/recall?query=How+many&limit=6&evidence_check=true", seeds, on_access=access
++    )
++    assert body["evidence_check"]["status"] == "inconclusive"
++    assert body["count"] == 6
++    access.assert_called_once_with([r["id"] for r in seeds])
++    judge.assert_not_called()
++
++
++def test_combined_veto_hides_expanded_hits_and_entity_names(run_recall, monkeypatch):
++    judge = Mock(return_value=False)
++    monkeypatch.setattr(recall.recall_policy, "supports_answer", judge)
++    monkeypatch.setattr(recall, "_extract_entities_from_results", lambda _: {"secret"})
++    candidate = record("neighbor", 0.9, kind="relation")
++    candidate["related_to"] = [{"type": "PART_OF", "seed_rank": 0}]
++    body, _ = run_recall(
++        "/recall?query=Who+is+linked&expand_relations=selective&expand_entities=true&evidence_check=true&limit=2",
++        [record("seed", 0.7)],
++        relation=[candidate],
++    )
++    judge.assert_called_once_with("Who is linked", "seed\nneighbor", excerpt=False)
++    assert body["evidence_check"]["status"] == "abstained"
++    assert body["expansion"]["expanded_count"] == 0
++    assert body["expansion"]["candidate_count"] == 1
++    assert body["entity_expansion"]["entities_found"] == []
++    assert body["results"] == []
++
++
++def test_only_explicit_excerpt_mode_can_veto_using_partial_text(run_recall, monkeypatch):
++    judge = Mock(return_value=False)
++    monkeypatch.setattr(recall.recall_policy, "supports_answer", judge)
++    seeds = [record(str(i), 0.8 - i * 0.01) for i in range(6)]
++    body, _ = run_recall("/recall?query=How+many&limit=6&evidence_check=excerpt", seeds)
++    assert body["evidence_check"] == {"mode": "excerpt", "status": "abstained"}
++    assert not body["results"]
++    judge.assert_called_once_with("How many", "0\n1\n2\n3\n4", excerpt=True)
++
++
++def test_advisory_is_non_destructive_and_does_not_retry(run_recall, monkeypatch):
++    judge = Mock(return_value=-2.0)
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    seeds = [record("top", 0.9), record("next", 0.8), record("extra", 0.7)]
++    url = "/recall?query=Who+owns+Quartz&limit=2"
++    default, _ = run_recall(url, seeds)
++    vector = Mock(return_value=deepcopy(seeds))
++    body, _ = run_recall(url + "&evidence_check=advisory", [], vector=vector)
++    assert body["results"] == default["results"]
++    check = body["evidence_check"]
++    assert check["status"] == check["initial_status"] == "weak"
++    assert check["confidence"] == check["initial_confidence"] == pytest.approx(0.1192029)
++    assert check["recommendation"] == "broaden_search"
++    assert not check["attempted"] and not check["adopted"]
++    assert vector.call_count == 1
++    judge.assert_called_once_with("Who owns Quartz", "top\nnext", excerpt=True)
++
++
++@pytest.mark.parametrize("mode", ["adaptive", "reuse", "fast", "trigger"])
++def test_wider_pass_adopts_only_scoped_hit(run_recall, monkeypatch, mode):
++    from automem.search.runtime_recall_helpers import _result_passes_filters
++
++    judge = Mock(side_effect=[-1.0, 2.0])
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    access = Mock()
++    seeds = [record("anchor", 0.9, tags=["project"]), record("tail", 0.8, tags=["project"])]
++    wider = [
++        record("foreign", 0.99, tags=["project:other"], content="Who owns Quartz"),
++        record("excluded", 0.98, tags=["project", "skip"], content="Who owns Quartz"),
++        record(
++            "future",
++            0.97,
++            tags=["project"],
++            timestamp="2026-01-01T00:00:00Z",
++            content="Who owns Quartz",
++        ),
++        record(
++            "stale",
++            0.96,
++            tags=["project"],
++            t_invalid="2023-01-01T00:00:00Z",
++            content="Who owns Quartz",
++        ),
++        record("low", 0.1, tags=["project"], content="Who owns Quartz"),
++        record("near", 0.7, tags=["project"], content="Quartz"),
++        record("fresh", 0.6, tags=["project"], content="Ada owns Quartz"),
++    ]
++    vector = Mock(
++        side_effect=[deepcopy(seeds), seeds + wider] if mode == "adaptive" else [seeds + wider]
++    )
++    body, _ = run_recall(
++        "/recall?query=Who+owns+Quartz&limit=2&tags=project&tag_match=exact&exclude_tags=skip"
++        f"&end=2024-06-01T00:00:00Z&embedding=0.3,0.2&min_score=0.4&evidence_check={mode}",
++        [],
++        vector=vector,
++        passes_filters=_result_passes_filters,
++        on_access=access,
++    )
++    if mode in {"fast", "reuse", "trigger"}:
++        check = body["evidence_check"]
++        assert vector.call_count == check["retrieval_count"] == 1
++        assert check["inference_count"] == 2 and check["verification_count"] == 0
++    else:
++        assert vector.call_count == 2
++    for call in vector.call_args_list:
++        assert call.args[2:4] == ("Who owns Quartz", "0.3,0.2")
++        assert call.args[6:] == (["project"], "any", "exact")
++    judge.assert_called_with("Who owns Quartz", "anchor\nAda owns Quartz", excerpt=True)
++    check = body["evidence_check"]
++    assert check["attempted"] and check["adopted"]
++    assert check["initial_status"] == "weak" and check["status"] == "supported"
++    assert check["initial_confidence"] < 0.5 < check["confidence"]
++    assert [r["id"] for r in body["results"]] == ["anchor", "fresh"]
++    access.assert_called_once_with(["anchor", "fresh"])
++
++
++@pytest.mark.parametrize("second", [-2.0, -0.01, None, RuntimeError("failed")])
++def test_adaptive_declines_weak_or_inconclusive_alternative(run_recall, monkeypatch, second):
++    judge = Mock(side_effect=[-1.0, second])
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    seeds = [record("anchor", 0.9), record("tail", 0.8), record("other", 0.7)]
++    body, _ = run_recall("/recall?query=When+is+launch&limit=2&evidence_check=adaptive", seeds)
++    assert [r["id"] for r in body["results"]] == ["anchor", "tail"]
++    check = body["evidence_check"]
++    assert check["attempted"] and not check["adopted"]
++    assert check["initial_status"] == check["status"] == "weak"
++    assert check["initial_confidence"] == check["confidence"]
++    assert judge.call_count == 2
++
++
++@pytest.mark.parametrize(
++    "params,margin",
++    [
++        ("limit=2", 1),
++        ("limit=1", -1),
++        ("limit=2&sort=time_asc", -1),
++        ("limit=2&priority_ids=anchor", -1),
++        ("limit=2&recency_bias=on", -1),
++        ("limit=5&tags=project&scope_fallback=true", -1),
++        ("limit=50", -1),
++        ("limit=2&queries=Who+owns+the+office", -1),
++    ],
++)
++@pytest.mark.parametrize(
++    "mode", ["adaptive", "reuse", "fast", "verified", "trigger", "candidate", "triggered_candidate"]
++)
++def test_adaptive_skips_unsupported_retries(run_recall, monkeypatch, params, margin, mode):
++    judge = Mock(return_value=margin)
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    vector = Mock(return_value=[record("anchor", 0.9), record("tail", 0.8), record("other", 0.7)])
++    body, _ = run_recall(
++        f"/recall?query=When+is+launch&evidence_check={mode}&" + params, [], vector=vector
++    )
++    assert vector.call_count == 1
++    assert not body["evidence_check"]["attempted"]
++    assert not body["evidence_check"]["adopted"]
++
++
++@pytest.mark.parametrize("mode", ["adaptive", "reuse", "fast", "verified"])
++def test_adaptive_respects_applied_floor(run_recall, monkeypatch, mode):
++    judge = Mock(side_effect=[-1, 2])
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    seeds = [record("a", 1), record("b", 0.9), record("c", 0.2), record("d", 0.1)]
++    body, _ = run_recall(f"/recall?query=When+is+launch&limit=4&evidence_check={mode}", seeds)
++    assert body["score_filter"]["adaptive_floor"] == 0.2
++    assert [r["id"] for r in body["results"]] == ["a", "b", "c"]
++    assert body["evidence_check"]["attempted"] and not body["evidence_check"]["adopted"]
++    judge.assert_called_once()
++
++
++def test_advisory_model_unavailable_keeps_results(run_recall, monkeypatch):
++    monkeypatch.delenv("AUTOMEM_EVIDENCE_MODEL_DIR", raising=False)
++    body, _ = run_recall(
++        "/recall?query=When+is+launch&limit=2&evidence_check=adaptive", [record("hit", 0.9)]
++    )
++    assert [r["id"] for r in body["results"]] == ["hit"]
++    assert body["evidence_check"]["status"] == "inconclusive"
++    assert body["evidence_check"]["confidence"] is None
++    assert body["evidence_check"]["unavailable"]
++
++
++def test_adaptive_retry_failure_keeps_first_list_and_reports_unavailable(run_recall, monkeypatch):
++    judge = Mock(return_value=-1)
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    vector = Mock(side_effect=[[record("first", 0.8), record("second", 0.6)], TimeoutError()])
++    body, _ = run_recall(
++        "/recall?query=When+is+launch&limit=2&evidence_check=adaptive", [], vector=vector
++    )
++    assert [r["id"] for r in body["results"]] == ["first", "second"]
++    check = body["evidence_check"]
++    assert check["attempted"] and check["unavailable"] and not check["adopted"]
++    assert check["status"] == check["initial_status"] == "weak"
++    assert vector.call_count == 2
++    judge.assert_called_once()
++
++
++@pytest.mark.parametrize(
++    "mode,second,expected",
++    [
++        ("", 0.79, False),
++        ("&expand_relations=true", 0.79, False),
++        ("&expand_relations=selective", 0.79, False),
++        ("&expand_similarity=true", 0.79, False),
++        ("&expand_relations=selective&expand_similarity=true", 0.6, False),
++        ("&expand_relations=selective&expand_similarity=true", 0.79, True),
++        ("&expand_relations=true&expand_similarity=true", 0.6, True),
++    ],
++)
++def test_native_similarity_requires_opt_in_and_selective_trigger(
++    run_recall, mode, second, expected
++):
++    graph = run_recall.graph
++    graph.memories.update({key: {"id": key, "content": key} for key in ["seed", "neighbor"]})
++    graph.relationships.append(
++        {"id1": "seed", "id2": "neighbor", "type": "SIMILAR_TO", "strength": 0.95}
++    )
++    body, _ = run_recall(
++        "/recall?query=deployment&limit=2" + mode,
++        [record("seed", 0.8), record("direct", second)],
++        relation=None,
++    )
++    keys = [row["id"] for row in body["results"]]
++    assert ("neighbor" in keys) == expected
++    if expected:
++        assert body["expansion"]["similarity"] and body["expansion"]["respect_tags"]
++        if "selective" in mode:
++            assert keys == ["seed", "neighbor"]
++
++
++@pytest.mark.parametrize(
++    "extra", ["&limit=1", "&sort=time_desc", "&queries=two", "&priority_ids=seed"]
++)
++def test_semantic_score_gap_respects_selection_constraints(run_recall, extra):
++    body, _ = run_recall(
++        "/recall?query=deployment&expand_relations=selective&expand_similarity=true" + extra,
++        [record("seed", 0.8), record("direct", 0.79)],
++    )
++    assert not body["expansion"]["enabled"]
++
++
++@pytest.fixture
++def verifier(monkeypatch):
++    from types import SimpleNamespace
++    import sys
++
++    verify = Mock()
++    monkeypatch.setitem(
++        sys.modules,
++        "automem.search.evidence_verifier",
++        SimpleNamespace(verify=verify, verify_candidate=verify),
++    )
++    return verify
++
++
++@pytest.mark.parametrize(
++    "score,adopt", [(0.9, True), (0.5, False), (0.1, False), (None, False), (TimeoutError(), False)]
++)
++def test_verified_requires_independent_support(run_recall, monkeypatch, verifier, score, adopt):
++    verifier.side_effect = [score]
++    judge = Mock(side_effect=[-1.0, 2.0])
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    vector = Mock(return_value=[record("first", 0.8), record("second", 0.7), record("third", 0.6)])
++    body, _ = run_recall(
++        "/recall?query=Where+is+the+office&limit=2&evidence_check=verified", [], vector=vector
++    )
++    check = body["evidence_check"]
++    assert check["attempted"]
++    assert check["retrieval_count"] == vector.call_count == 1
++    assert check["inference_count"] == judge.call_count == 2
++    assert check["verification_count"] == verifier.call_count == 1
++    assert [row["id"] for row in verifier.call_args.args[1]] == ["first", "third"]
++    assert check["verified"] == check["adopted"] == adopt
++    assert check["status"] == ("supported" if adopt else "weak")
++    if isinstance(score, Exception):
++        assert check["unavailable"] and check["verification_confidence"] is None
++    else:
++        assert check["verification_confidence"] == score
++    assert [r["id"] for r in body["results"]] == ["first", "third" if adopt else "second"]
++
++
++@pytest.mark.parametrize("margins", [[1.0], [-1.0, -0.01]])
++def test_verified_only_invokes_checker_for_proposed_adoptions(
++    run_recall, monkeypatch, verifier, margins
++):
++    judge = Mock(side_effect=margins)
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    vector = Mock(return_value=[record("first", 0.8), record("second", 0.7), record("third", 0.6)])
++    body, _ = run_recall(
++        "/recall?query=Where+is+the+office&limit=2&evidence_check=verified", [], vector=vector
++    )
++    check = body["evidence_check"]
++    assert vector.call_count == check["retrieval_count"] == 1
++    assert check["inference_count"] == len(margins)
++    assert not check["adopted"] and check["verification_count"] == 0
++    verifier.assert_not_called()
++    assert [r["id"] for r in body["results"]] == ["first", "second"]
++
++
++@pytest.mark.parametrize(
++    "query,score,status",
++    [
++        ("Where+is+the+office", 0.75, "supported"),
++        ("Where+is+the+office", 0.5, "weak"),
++        ("Where+is+the+office", None, "inconclusive"),
++        ("Where+is+the+office", RuntimeError(), "inconclusive"),
++        ("office", None, "skipped"),
++    ],
++)
++def test_independent_assesses_original_list_only(
++    run_recall, monkeypatch, verifier, query, score, status
++):
++    verifier.side_effect = [score]
++    judge = Mock()
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    vector = Mock(return_value=[record("first", 0.8), record("second", 0.7), record("third", 0.6)])
++    body, _ = run_recall(
++        f"/recall?query={query}&limit=2&evidence_check=independent", [], vector=vector
++    )
++    check = body["evidence_check"]
++    assert vector.call_count == check["retrieval_count"] == 1
++    assert check["verification_count"] == verifier.call_count == int(status != "skipped")
++    assert check["inference_count"] == judge.call_count == 0
++    assert not check["attempted"] and not check["adopted"]
++    assert check["status"] == check["initial_status"] == status
++    assert check["verified"] == (status == "supported")
++    if isinstance(score, Exception):
++        assert check["unavailable"] and check["confidence"] is None
++    else:
++        assert check["confidence"] == check["initial_confidence"] == score
++    assert [r["id"] for r in body["results"]] == ["first", "second"]
++
++
++@pytest.mark.parametrize("mode", ["trigger", "triggered_candidate"])
++@pytest.mark.parametrize(
++    "query,first,alternate,reason",
++    [
++        ("Quartz", "first", "Quartz", "unsupported_query"),
++        ("Who+was+there", "first", "Quartz", "no_terms"),
++        ("Who+owns+Quartz", "Ada owns Quartz", "Quartz", "covered"),
++        ("Who+owns+Quartz", "first", None, "no_candidate"),
++        ("Who+owns+Quartz", "first", "unrelated", "low_gain"),
++        ("Who+owns+Quartz&sort=time_desc", "first", "Quartz", "retry_disabled"),
++    ],
++)
++def test_trigger_skip_avoids_both_models(
++    run_recall, monkeypatch, verifier, mode, query, first, alternate, reason
++):
++    judge = Mock()
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    seeds = [record("top", 0.9, content=first), record("tail", 0.8)]
++    if alternate:
++        seeds.append(record("alternative", 0.7, content=alternate))
++    url = f"/recall?query={query}&limit=2"
++    default, _ = run_recall(url, seeds)
++    body, _ = run_recall(url + f"&evidence_check={mode}", seeds)
++    assert body["results"] == default["results"]
++    info = body["evidence_check"]
++    assert info["status"] == info["initial_status"] == "skipped"
++    assert info["confidence"] is None
++    assert info["trigger_reason"] == reason
++    assert info["retrieval_count"] == 1
++    assert info["inference_count"] == judge.call_count == 0
++    assert info["verification_count"] == verifier.call_count == 0
++    assert not info["adopted"] and not info["attempted"]
++
++
++@pytest.mark.parametrize("mode", ["candidate", "triggered_candidate"])
++@pytest.mark.parametrize(
++    "score,adopt",
++    [(0.501, True), (0.5, False), (0.0, False), (None, False), (TimeoutError(), False)],
++)
++def test_candidate_checks_only_new_row_against_original(
++    run_recall, monkeypatch, verifier, mode, score, adopt
++):
++    verifier.side_effect = [score]
++    judge = Mock(side_effect=[-1.0, 2.0])
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    vector = Mock(
++        return_value=[
++            record("top", 0.9, content="Quartz " + "word " * 45),
++            record("tail", 0.8),
++            record("new", 0.7, content="Ada owns Quartz"),
++        ]
++    )
++    access = Mock()
++    body, _ = run_recall(
++        f"/recall?query=Who+owns+Quartz&limit=2&evidence_check={mode}",
++        [],
++        vector=vector,
++        on_access=access,
++    )
++    info = body["evidence_check"]
++    if mode == "triggered_candidate":
++        assert info["trigger_reason"] == "new_term"
++    else:
++        assert "trigger_reason" not in info
++    assert info["retrieval_count"] == vector.call_count == 1
++    assert info["inference_count"] == judge.call_count == 2
++    assert info["verification_count"] == verifier.call_count == 1
++    question, candidate, original = verifier.call_args.args
++    assert question == "Who owns Quartz"
++    assert candidate["id"] == "new"
++    assert [r["id"] for r in original] == ["top", "tail"]
++    assert all(len(call.args[1].splitlines()[0].split()) == 46 for call in judge.call_args_list)
++    assert info["attempted"] and info["verified"] == info["adopted"] == adopt
++    assert info["status"] == ("supported" if adopt else "weak")
++    if isinstance(score, Exception):
++        assert info["unavailable"] and info["verification_confidence"] is None
++    else:
++        assert info["verification_confidence"] == score
++    expected = ["top", "new" if adopt else "tail"]
++    assert [r["id"] for r in body["results"]] == expected
++    access.assert_called_once_with(expected)
++
++
++@pytest.mark.parametrize("mode", ["candidate", "triggered_candidate"])
++@pytest.mark.parametrize("margins", [[1.0], [-1.0, -0.01]])
++def test_candidate_verification_never_runs_before_would_be_adoption(
++    run_recall, monkeypatch, verifier, mode, margins
++):
++    judge = Mock(side_effect=margins)
++    monkeypatch.setattr(recall.recall_policy, "_model_margin", judge)
++    seeds = [
++        record("Quartz", 0.9),
++        record("second", 0.85),
++        record("other", 0.7, content="Quartz notes"),
++    ]
++    body, _ = run_recall(f"/recall?query=Who+owns+Quartz&limit=2&evidence_check={mode}", seeds)
++    info = body["evidence_check"]
++    if mode == "triggered_candidate":
++        assert info["trigger_reason"] == "close_scores"
++    assert info["inference_count"] == judge.call_count == len(margins)
++    assert info["verification_count"] == verifier.call_count == 0
++    assert not info["adopted"]
++    assert [r["id"] for r in body["results"]] == ["Quartz", "second"]
+diff --git a/automem/search/evidence_verifier.py b/automem/search/evidence_verifier.py
+new file mode 100644
+index 0000000..7ad7edd
+--- /dev/null
++++ b/automem/search/evidence_verifier.py
+@@ -0,0 +1,178 @@
++"""Optional independent verifier for advisory recall. Never retrieves additional memories.
++
++deepset/bert-base-uncased-squad2 (CC BY 4.0), quantized by ONNX Community.
++https://huggingface.co/onnx-community/bert-base-uncased-squad2-ONNX/tree/f48ba2156677a06eed56b16137d9260419aca6a8
++"""
++
++from __future__ import annotations
++
++import hashlib
++import math
++import os
++import re
++import unicodedata
++from collections import Counter
++from functools import lru_cache
++from pathlib import Path
++from threading import Lock
++from typing import Any
++
++_FILES = {
++    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
++    "model_quantized.onnx": "a5ef0bd44e751508342913416cf0d221510671ae591223c4fafd0524c846f51e",
++}
++_LOCK = Lock()
++
++
++@lru_cache(maxsize=1)
++def _load(directory: str) -> tuple[Any, Any]:
++    root = Path(directory)
++    for name, digest in _FILES.items():
++        if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
++            raise ValueError("unexpected verifier revision")
++
++    import onnxruntime as ort
++    from tokenizers import Tokenizer
++
++    tokenizer = Tokenizer.from_file(str(root / "tokenizer.json"))
++    tokenizer.enable_padding()
++    tokenizer.enable_truncation(max_length=128, strategy="only_second")
++    options = ort.SessionOptions()
++    options.intra_op_num_threads = 1
++    model = ort.InferenceSession(
++        str(root / "model_quantized.onnx"), options, providers=["CPUExecutionProvider"]
++    )
++    return tokenizer, model
++
++
++def _passages(query: str, results: list[dict]) -> list[str]:
++    """Pick distinct sources by inverse-frequency overlap, with local sentence context."""
++    terms = set(re.findall(r"\w{3,}", query.casefold()))
++    frequency: Counter[str] = Counter()
++    documents = []
++    for row in results[:10]:
++        memory = row.get("memory") or {}
++        text = memory.get("content") or memory.get("summary")
++        if not isinstance(text, str):
++            continue
++        chunks = []
++        for sentence in re.split(r"(?<=[.!?])\s+|\n+", text[:16000]):
++            words = sentence.split()
++            for i in range(0, len(words), 48):
++                segment = " ".join(words[i : i + 48])
++                matches = terms.intersection(re.findall(r"\w+", segment.casefold()))
++                frequency.update(matches)
++                chunks.append((segment, matches))
++        if chunks:
++            documents.append(chunks)
++
++    ranked = []
++    for chunks in documents:
++        scores = [math.fsum(1 / frequency[t] for t in matches) for _, matches in chunks]
++        best = max(range(len(scores)), key=scores.__getitem__)
++        before = chunks[best - 1][0].split()[-10:] if best else []
++        after = chunks[best + 1][0].split()[:10] if best + 1 < len(chunks) else []
++        passage = " ".join([*before, chunks[best][0], *after])
++        ranked.append((scores[best], passage))
++    ranked.sort(key=lambda pair: -pair[0])
++    return list(dict.fromkeys(text for _, text in ranked))[:3]
++
++
++def verify(query: str, results: list[dict]) -> float | None:
++    """Return the strongest within-passage span vs null score on an uncalibrated scale."""
++    return _score(query, results)
++
++
++def verify_candidate(query: str, candidate: dict, original: list[dict]) -> float | None:
++    """Verify one candidate alone. A repeated answer gets zero novelty credit."""
++    if len(original) > 100:
++        return None
++    candidate_id = candidate.get("id") or (candidate.get("memory") or {}).get("id")
++    if candidate_id and any(
++        candidate_id == (row.get("id") or (row.get("memory") or {}).get("id")) for row in original
++    ):
++        return 0.0
++    return _score(query, [candidate], original=original)
++
++
++def _novel(answer: str, query: str, original: list[dict]) -> bool | None:
++    """Match whole words within each visible field without leaking extracted text."""
++
++    def normalize(text: str) -> str:
++        folded = unicodedata.normalize("NFKC", text).casefold()
++        return " " + " ".join(re.findall(r"\w+", folded)) + " "
++
++    span = normalize(answer)
++    if not span.strip() or span in normalize(query):
++        return False
++
++    remaining = 1_000_000
++    for row in original:
++        memory = row.get("memory") or {}
++        for field in ("content", "summary"):
++            text = memory.get(field)
++            if isinstance(text, str):
++                remaining -= len(text)
++                if remaining < 0:
++                    return None
++                if span in normalize(text):
++                    return False
++    return True
++
++
++def _score(query: str, results: list[dict], *, original: list[dict] | None = None) -> float | None:
++    query = query.strip()
++    if not query or len(query.encode()) > 320 or not results:
++        return None
++    passages = _passages(query, results)
++    if not passages:
++        return None
++    directory = os.getenv("AUTOMEM_VERIFIER_MODEL_DIR")
++    if not directory:
++        raise RuntimeError("verifier model not configured")
++
++    import numpy as np
++
++    with _LOCK:
++        tokenizer, model = _load(directory)
++    # Count the question as the truncatable sequence so pathological long
++    # inputs yield an ineligible result even with only_second truncation.
++    if len(tokenizer.encode("", query, add_special_tokens=False).ids) > 64:
++        return None
++    encoded = tokenizer.encode_batch([(query, p) for p in passages])
++    starts, ends = model.run(
++        ["start_logits", "end_logits"],
++        {
++            "input_ids": np.asarray([e.ids for e in encoded], dtype=np.int64),
++            "attention_mask": np.asarray([e.attention_mask for e in encoded], dtype=np.int64),
++            "token_type_ids": np.asarray([e.type_ids for e in encoded], dtype=np.int64),
++        },
++    )
++    if not np.isfinite(starts).all() or not np.isfinite(ends).all():
++        return None
++    margins = []
++    for e, start, end, passage in zip(encoded, starts, ends, passages, strict=True):
++        positions = [i for i, seq in enumerate(e.sequence_ids) if seq == 1]
++        if positions:
++            best, first, last = max(
++                (
++                    (float(start[i]) + float(end[j]), i, j)
++                    for i in positions
++                    for j in range(i, min(i + 24, positions[-1] + 1))
++                ),
++                key=lambda span: span[0],
++            )
++            if original is not None:
++                offsets = e.offsets
++                answer = passage[offsets[first][0] : offsets[last][1]]
++                novel = _novel(answer, query, original)
++                if novel is None:
++                    return None
++                if not novel:
++                    return 0.0
++            margins.append(best - float(start[0]) - float(end[0]))
++    if not margins:
++        return None
++    best_margin = max(margins)
++    ratio = math.exp(-abs(best_margin))
++    return (1 if best_margin > 0 else ratio) / (1 + ratio)
+diff --git a/automem/search/recall_policy.py b/automem/search/recall_policy.py
+new file mode 100644
+index 0000000..650d0c0
+--- /dev/null
++++ b/automem/search/recall_policy.py
+@@ -0,0 +1,354 @@
++"""Opt-in policies for bounded graph traversal and local evidence checking."""
++
++from __future__ import annotations
++
++import hashlib
++import math
++import os
++import re
++from collections.abc import Callable, Sequence
++from functools import lru_cache
++from pathlib import Path
++from threading import Lock
++from typing import Any
++
++Row = dict[str, Any]
++
++_TRIGGER_MODES = {"trigger", "triggered_candidate"}
++_CANDIDATE_MODES = {"candidate", "triggered_candidate"}
++REUSE_MODES = frozenset({"reuse", "fast", "verified"} | _TRIGGER_MODES | _CANDIDATE_MODES)
++_STOPWORDS = frozenset(
++    "who whose whom what when where why which how the and for from are was were has have had "
++    "does did can could would should will this that these those your you our his her their "
++    "with into about there they she its".split()
++)
++
++# Relational intent, not just a question containing two nouns.
++_RELATIONAL = re.compile(
++    r"\b(?:via|through|linked|related|associated|depends?|dependencies|dependency|"
++    r"derived|connected|relationship|influenced|caused|leads? to|part of|belongs? to|"
++    r"(?:owner|manager|author|leader|creator) of|which .{1,40} uses?)\b",
++    re.IGNORECASE,
++)
++_QUESTION = re.compile(r"^(?:who|whose|whom|what|when|where|why|which|how)\b", re.I)
++_FILES = {
++    "tokenizer.json": "7b62d797c95d1563d3467f48daad0eca3e150f2d587e7e687b557c9ef1b25473",
++    "model_quantized.onnx": "4db70e7a019e32bf652fb9d30a5c24d18b6949fae2f1dd00d9fe6d43052b77cd",
++}
++_load_lock = Lock()
++
++
++def should_expand(query: str, sort: str, limit: int) -> bool:
++    return sort == "score" and limit > 1 and bool(_RELATIONAL.search(query))
++
++
++def selective_order(
++    results: list[Row], seeds: list[Row], expansions: list[Row], memory_id: Callable[[Row], str]
++) -> list[Row]:
++    """Preserve the best surviving direct match and let at most one neighbor compete.
++
++    Use the original edge for provenance even when current-state filtering replaced
++    the target. No filtered candidate is ever reintroduced.
++    """
++    sources = {memory_id(r): r for r in expansions}
++    direct = {memory_id(r) for r in seeds}
++
++    def origin(row: Row) -> str:
++        return row.get("state_replaces") or memory_id(row)
++
++    def rank(row: Row) -> tuple[bool, int, float]:
++        edge = sources[origin(row)]["related_to"][0]
++        specific = edge["type"] not in {"RELATES_TO", "SIMILAR_TO"}
++        return specific, -edge["seed_rank"], row["final_score"]
++
++    eligible = [r for r in results if origin(r) in sources]
++    chosen = max(eligible, key=rank, default=None)
++    kept = [r for r in results if origin(r) not in sources or r is chosen]
++    anchor = next((r for r in kept if memory_id(r) in direct), None)
++    if anchor is None:
++        return kept
++    return [anchor] + [r for r in kept if r is not anchor]
++
++
++def checkable(query: str) -> bool:
++    # Byte-level BPE cannot exceed this many tokens. Reserve room for context and separators.
++    return len(query.encode("utf-8")) <= 320 and bool(_QUESTION.match(query))
++
++
++def evidence_context(results: list[Row]) -> str | None:
++    """Only allow a veto when every returned memory can be checked in full."""
++    if len(results) > 5:
++        return None
++    parts: list[str] = []
++    remaining = 16000
++    for row in results:
++        memory = row.get("memory") or {}
++        text = memory.get("content") or memory.get("summary")
++        if not isinstance(text, str) or len(text) > remaining or not text.strip():
++            return None
++        parts.append(text)
++        remaining -= len(text)
++    return "\n".join(parts)
++
++
++def excerpt_context(query: str, results: list[Row], *, fast: bool = False) -> str:
++    """Experimental partial check. Take one query-focused window per leading result."""
++    terms = set(re.findall(r"\w{3,}", query.casefold()))
++
++    def overlap(window: str) -> int:
++        return len(terms.intersection(re.findall(r"\w+", window.casefold())))
++
++    count, width, stride = (3, 32, 24) if fast else (5, 52, 40)
++    excerpts = []
++    for row in results[:count]:
++        memory = row.get("memory") or {}
++        text = memory.get("content") or memory.get("summary")
++        if not isinstance(text, str):
++            continue
++        words = text[:16000].split()
++        if words:
++            windows = (" ".join(words[i : i + width]) for i in range(0, len(words), stride))
++            excerpts.append(max(windows, key=overlap))
++    return "\n".join(excerpts)
++
++
++def span_margin(
++    start: Sequence[float], end: Sequence[float], sequence_ids: Sequence[int | None]
++) -> float:
++    """Compare the best valid context span (up to 32 tokens) with the CLS null span."""
++    positions = [i for i, sequence in enumerate(sequence_ids) if sequence == 1]
++    if not positions:
++        return -math.inf
++    null = float(start[0]) + float(end[0])
++    best = max(
++        float(start[i]) + float(max(end[i : min(i + 32, positions[-1] + 1)])) for i in positions
++    )
++    return best - null
++
++
++def span_supported(
++    start: Sequence[float], end: Sequence[float], sequence_ids: Sequence[int | None]
++) -> bool:
++    return span_margin(start, end, sequence_ids) > 0
++
++
++@lru_cache(maxsize=1)
++def _load_model(directory: str) -> tuple[Any, Any]:
++    # No provider, network fallback, or model imports during ordinary recall.
++    root = Path(directory)
++    for name, digest in _FILES.items():
++        if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
++            raise ValueError("unexpected evidence model revision")
++    import onnxruntime as ort
++    from tokenizers import Tokenizer
++
++    tokenizer = Tokenizer.from_file(str(root / "tokenizer.json"))
++    tokenizer.enable_truncation(max_length=384, strategy="only_second")
++    options = ort.SessionOptions()
++    options.intra_op_num_threads = 1
++    model = ort.InferenceSession(
++        str(root / "model_quantized.onnx"), options, providers=["CPUExecutionProvider"]
++    )
++    return tokenizer, model
++
++
++def _model_margin(query: str, context: str, *, excerpt: bool) -> float | None:
++    """Only numeric evidence leaves the local TinyRoBERTa SQuAD2 model."""
++    if not context:
++        return None
++    directory = os.getenv("AUTOMEM_EVIDENCE_MODEL_DIR")
++    if not directory:
++        raise RuntimeError("evidence model not configured")
++    import numpy as np
++
++    with _load_lock:
++        tokenizer, model = _load_model(directory)
++    encoding = tokenizer.encode(query, context)
++    if not excerpt and encoding.overflowing:
++        # Only the explicit excerpt mode allows a veto on partial context.
++        return None
++    start, end = model.run(
++        ["start_logits", "end_logits"],
++        {
++            "input_ids": np.asarray([encoding.ids], dtype=np.int64),
++            "attention_mask": np.asarray([encoding.attention_mask], dtype=np.int64),
++        },
++    )
++    return span_margin(start[0], end[0], encoding.sequence_ids)
++
++
++def supports_answer(query: str, context: str, *, excerpt: bool = False) -> bool | None:
++    margin = _model_margin(query, context, excerpt=excerpt)
++    return None if margin is None else margin > 0
++
++
++def evidence_status(query: str, results: list[Row], *, excerpt: bool = False) -> str:
++    if not results:
++        return "empty"
++    context = excerpt_context(query, results) if excerpt else evidence_context(results)
++    if context is None:
++        return "inconclusive"
++    supported = supports_answer(query, context, excerpt=excerpt)
++    if supported is None:
++        return "inconclusive"
++    return "supported" if supported else "abstained"
++
++
++def assess(
++    query: str, results: list[Row], *, stats: Row | None = None, fast: bool = False
++) -> tuple[str, float | None]:
++    """Uncalibrated two-way score over the strongest answer span and no-answer logits."""
++    if not results:
++        return "empty", None
++    context = excerpt_context(query, results, fast=fast)
++    if not context:
++        return "inconclusive", None
++    if stats is not None:
++        stats["inference_count"] += 1
++    margin = _model_margin(query, context, excerpt=True)
++    if margin is None or not math.isfinite(margin):
++        return "inconclusive", None
++    ratio = math.exp(-abs(margin))
++    confidence = (1 if margin > 0 else ratio) / (1 + ratio)
++    return ("supported" if margin > 0 else "weak"), confidence
++
++
++def propose(query: str, results: list[Row], candidates: list[Row], limit: int) -> list[Row] | None:
++    """Keep the leading hit. Offer one candidate covering missing question terms."""
++
++    def terms(text: str) -> set[str]:
++        return set(re.findall(r"\w{3,}", text.casefold()))
++
++    wanted = terms(query)
++    missing = wanted - terms(excerpt_context(query, results))
++
++    def rank(row: Row) -> tuple[int, int]:
++        found = terms(excerpt_context(query, [row]))
++        return len(missing & found), len(wanted & found)
++
++    if not candidates or not results or limit < 2:
++        return None
++    best = max(candidates, key=rank)
++    return [results[0], best, *results[1 : limit - 1]]
++
++
++def _trigger(
++    query: str, results: list[Row], limit: int, retry: Callable[[], list[Row]] | None
++) -> tuple[str, list[Row] | None]:
++    """Gate QA with lexical coverage and rank ambiguity, never a support verdict."""
++    if retry is None:
++        return "retry_disabled", None
++
++    def terms(text: str) -> set[str]:
++        return set(re.findall(r"\w{3,}", text.casefold())) - _STOPWORDS
++
++    wanted = terms(query)
++    if not wanted:
++        return "no_terms", None
++    if wanted <= terms(excerpt_context(query, results[:1])):
++        return "covered", None
++
++    proposed = propose(query, results, retry(), limit)
++    if proposed is None:
++        return "no_candidate", None
++    overlap = wanted & terms(excerpt_context(query, proposed[1:2]))
++    if overlap - terms(excerpt_context(query, results)):
++        return "new_term", proposed
++    if overlap and len(results) >= 2:
++        gap = abs(results[0]["final_score"] - results[1]["final_score"])
++        if gap <= 0.05 + 1e-12:
++            return "close_scores", proposed
++    return "low_gain", None
++
++
++def _verify(
++    query: str, results: list[Row], info: Row, *, original: list[Row] | None = None
++) -> tuple[str, float | None]:
++    """Run the independent checker only for eligible lists or a single new candidate."""
++    if original is None:
++        from automem.search.evidence_verifier import verify
++
++        info["verification_count"] += 1
++        score = verify(query, results)
++    else:
++        from automem.search.evidence_verifier import verify_candidate
++
++        info["verification_count"] += 1
++        score = verify_candidate(query, results[1], original)
++    if score is None:
++        return "inconclusive", None
++    if not math.isfinite(score) or not 0 <= score <= 1:
++        raise ValueError("Invalid verifier score")
++    info["verification_confidence"] = float(score)
++    info["verified"] = score > 0.5
++    return ("supported" if info["verified"] else "weak"), float(score)
++
++
++def advise(
++    mode: str,
++    query: str,
++    results: list[Row],
++    limit: int,
++    retry: Callable[[], list[Row]] | None,
++) -> tuple[list[Row], Row]:
++    """Only adopt a second pass if the proposed list clears the answerability test."""
++    info: Row = {"mode": mode, "attempted": False, "adopted": False}
++    fast = mode in {"fast", "verified"}
++    reuse = mode in REUSE_MODES
++    gated = mode in _TRIGGER_MODES
++    proposed = None
++    if reuse or mode == "independent":
++        info.update(
++            inference_count=0, verification_count=0, verified=False, verification_confidence=None
++        )
++    try:
++        if not query or not checkable(query):
++            if gated:
++                info["trigger_reason"] = "unsupported_query"
++            status, confidence = "skipped", None
++        elif not results:
++            if gated:
++                info["trigger_reason"] = "empty"
++            status, confidence = "empty", None
++        elif gated:
++            info["trigger_reason"], proposed = _trigger(query, results, limit, retry)
++            status, confidence = (
++                assess(query, results, stats=info) if proposed else ("skipped", None)
++            )
++        elif mode == "independent":
++            status, confidence = _verify(query, results, info)
++        else:
++            status, confidence = assess(query, results, stats=info if reuse else None, fast=fast)
++    except Exception:
++        status, confidence = "inconclusive", None
++        if gated:
++            info.setdefault("trigger_reason", "unavailable")
++        info["unavailable"] = True
++    info.update(
++        initial_status=status, initial_confidence=confidence, status=status, confidence=confidence
++    )
++    if (mode == "adaptive" or reuse) and status == "weak" and retry is not None:
++        info["attempted"] = True
++        try:
++            if not gated:
++                proposed = propose(query, results, retry(), limit)
++            if proposed:
++                status, confidence = assess(
++                    query, proposed, stats=info if reuse else None, fast=fast
++                )
++                if status == "supported" and mode == "verified":
++                    status, _ = _verify(query, proposed, info)
++                elif status == "supported" and mode in _CANDIDATE_MODES:
++                    status, _ = _verify(query, proposed, info, original=results)
++                if status == "supported":
++                    results = proposed
++                    info.update(adopted=True, status=status, confidence=confidence)
++        except Exception:
++            # The first pass has already succeeded. An optional backend or
++            # model failure must not discard that response.
++            info["unavailable"] = True
++    info["recommendation"] = {
++        "supported": "use_results",
++        "weak": "verify" if info["attempted"] else "broaden_search",
++    }.get(info["status"], "unknown")
++    return results, info
+diff --git a/tests/test_evaluation_clock.py b/tests/test_evaluation_clock.py
+new file mode 100644
+index 0000000..a96a888
+--- /dev/null
++++ b/tests/test_evaluation_clock.py
+@@ -0,0 +1,46 @@
++"""Contract checks for the opt-in clock on disposable consolidation snapshots."""
++
++from unittest.mock import Mock
++
++import pytest
++from flask import Flask
++
++from automem.api.consolidation import create_consolidation_blueprint_full
++
++
++@pytest.fixture
++def endpoint():
++    engine = Mock()
++    engine.consolidate.return_value = {"success": True}
++    app = Flask(__name__)
++    app.register_blueprint(
++        create_consolidation_blueprint_full(
++            Mock(), Mock(), Mock(return_value=engine), Mock(), Mock(), Mock(), Mock(), 1, 1, Mock()
++        )
++    )
++    return app.test_client(), engine
++
++
++def test_disabled_and_invalid_clocks_never_write(endpoint, monkeypatch):
++    client, engine = endpoint
++    body = {"mode": "decay", "dry_run": False, "reference_time": "2023-01-01T00:00:00Z"}
++    monkeypatch.delenv("AUTOMEM_EVAL_CLOCK", raising=False)
++    assert client.post("/consolidate", json=body).status_code == 400
++    monkeypatch.setenv("AUTOMEM_EVAL_CLOCK", "1")
++    assert client.post("/consolidate", json=dict(body, mode="full")).status_code == 400
++    assert client.post("/consolidate", json=dict(body, reference_time="bad")).status_code == 400
++    engine.set_evaluation_clock.side_effect = ValueError("future history")
++    assert client.post("/consolidate", json=body).status_code == 400
++    engine.consolidate.assert_not_called()
++
++
++def test_reference_time_is_opt_in_and_dry_run_default_is_preserved(endpoint, monkeypatch):
++    client, engine = endpoint
++    assert client.post("/consolidate", json={}).status_code == 200
++    engine.set_evaluation_clock.assert_not_called()
++    monkeypatch.setenv("AUTOMEM_EVAL_CLOCK", "1")
++    body = {"mode": "cluster", "reference_time": "2023-01-01T00:00:00Z"}
++    assert client.post("/consolidate", json=body).status_code == 200
++    instant = engine.set_evaluation_clock.call_args.args[0]
++    assert instant.isoformat() == "2023-01-01T00:00:00+00:00"
++    engine.consolidate.assert_called_with(mode="cluster", dry_run=True)
+diff --git a/tests/test_evidence_verifier.py b/tests/test_evidence_verifier.py
+new file mode 100644
+index 0000000..8f96f13
+--- /dev/null
++++ b/tests/test_evidence_verifier.py
+@@ -0,0 +1,129 @@
++"""Independent verifier tests. Set AUTOMEM_VERIFIER_MODEL_DIR for the pinned model smoke test."""
++
++import os
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import pytest
++
++from automem.search import evidence_verifier as verifier
++
++
++def memory(text):
++    return {"memory": {"content": text}}
++
++
++def test_only_top_level_results_supply_evidence():
++    first = memory("red")
++    first["memory"]["original_content"] = "hidden"
++    first["relations"] = [memory("hidden")]
++    rows = [first, {"memory": {"summary": "blue"}}, memory("red"), memory("green"), memory("white")]
++    assert verifier._passages("hidden", rows) == ["red", "blue", "green"]
++    assert verifier._passages("hidden", [{}] * 10 + [memory("hidden")]) == []
++    assert verifier._passages("hidden", [memory(" " * 16000 + "hidden")]) == []
++
++
++def test_selects_rare_terms_and_nearby_context():
++    common = [memory(f"common term {i}") for i in range(5)]
++    rare = memory("irrelevant. " * 100 + "Before. Target found. After.")
++    passages = verifier._passages("common target", common + [rare])
++    assert passages[0] == "Before. Target found. After."
++    assert len(passages) == 3
++
++
++def test_model_is_lazy_and_requires_verified_files(monkeypatch, tmp_path):
++    monkeypatch.delenv("AUTOMEM_VERIFIER_MODEL_DIR", raising=False)
++    assert verifier.verify("Who?", []) is None
++    assert verifier.verify("Who?", [{}]) is None
++    assert verifier.verify(" ", [memory("abc")]) is None
++    assert verifier.verify("x" * 321, [memory("abc")]) is None
++    with pytest.raises(RuntimeError, match="not configured"):
++        verifier.verify("Who?", [memory("abc")])
++    monkeypatch.setenv("AUTOMEM_VERIFIER_MODEL_DIR", str(tmp_path))
++    (tmp_path / "tokenizer.json").write_text("{}")
++    with pytest.raises(ValueError, match="revision"):
++        verifier.verify("Who?", [memory("abc")])
++
++
++def test_only_complete_ordered_spans_inside_single_passage(monkeypatch):
++    tokenizer, model = Mock(), Mock()
++    tokenizer.encode.return_value.ids = [101, 102]
++    encoding = SimpleNamespace(
++        ids=[101, 123, 102, 142, 143, 102, 0],
++        type_ids=[0, 0, 0, 1, 1, 1, 0],
++        attention_mask=[1, 1, 1, 1, 1, 1, 0],
++        sequence_ids=[None, 0, None, 1, 1, None, None],
++    )
++    tokenizer.encode_batch.return_value = [encoding, encoding]
++    monkeypatch.setenv("AUTOMEM_VERIFIER_MODEL_DIR", "unused")
++    monkeypatch.setattr(verifier, "_load", lambda _: (tokenizer, model))
++    starts = [[2, 50, 0, 0, 3, 50, 50], [2, 50, 0, 0, 0, 50, 50]]
++    ends = [[2, 50, 0, 3, 0, 50, 50], [2, 50, 0, 0, 3, 50, 50]]
++    model.run.return_value = (starts, ends)
++    rows = [memory("one"), memory("two")]
++    assert verifier.verify("Who?", rows) < 0.5
++    starts[1][3] = 1
++    assert verifier.verify("Who?", rows) == 0.5
++    starts[1][3] = 3
++    assert verifier.verify("Who?", rows) > 0.5
++    starts[1][3] = float("nan")
++    assert verifier.verify("Who?", rows) is None
++    assert model.run.call_args.args[1]["token_type_ids"].shape == (2, 7)
++
++
++@pytest.mark.skipif(not os.getenv("AUTOMEM_VERIFIER_MODEL_DIR"), reason="optional BERT weights")
++def test_pinned_model_handles_supported_and_unsupported_questions():
++    rows = [memory("Lake Hall opens for rehearsals at 7pm."), memory("Pia commutes by ferry.")]
++    assert verifier.verify("When does Lake Hall open for rehearsals?", rows) > 0.5
++    assert verifier.verify("Who owns Lake Hall?", rows) < 0.5
++    assert verifier.verify("?" * 140, rows) is None
++
++
++def test_verify_candidate_scores_only_the_new_passage(monkeypatch):
++    tokenizer, model = Mock(), Mock()
++    tokenizer.encode.return_value.ids = [101, 102]
++    tokenizer.encode_batch.return_value = [
++        SimpleNamespace(
++            ids=[101, 123, 102, 142, 143, 144, 102],
++            type_ids=[0, 0, 0, 1, 1, 1, 1],
++            attention_mask=[1] * 7,
++            sequence_ids=[None, 0, None, 1, 1, 1, None],
++            offsets=[(0, 0), (0, 3), (0, 0), (0, 3), (4, 7), (8, 12), (0, 0)],
++        )
++    ]
++    monkeypatch.setenv("AUTOMEM_VERIFIER_MODEL_DIR", "unused")
++    monkeypatch.setattr(verifier, "_load", lambda _: (tokenizer, model))
++    model.run.return_value = ([[2, 50, 0, 3, 0, 0, 50]], [[2, 50, 0, 0, 3, 0, 50]])
++    candidate = memory("Ann Lee owns")
++    original = [memory("Joann Leed"), memory("Ann"), memory("Lee")]
++    original[0]["memory"]["original_content"] = "Ann Lee"
++    original[0]["relations"] = [memory("Ann Lee")]
++    score = verifier.verify_candidate("Who?", candidate, original)
++    assert type(score) is float and score > 0.5
++    tokenizer.encode_batch.assert_called_once_with([("Who?", "Ann Lee owns")])
++    assert model.run.call_count == 1
++
++    # A candidate-specific answer repeated in a later result cannot trigger
++    # adoption, even if a lower scoring span would have been novel.
++    old = memory("other")
++    old["memory"]["summary"] = "Previously: ＡＮＮ-LEE."
++    assert verifier.verify_candidate("Who?", candidate, [memory("other")] * 10 + [old]) == 0.0
++    assert verifier.verify_candidate("Who is Ann Lee?", candidate, original) == 0.0
++
++
++def test_candidate_novelty_is_bounded_and_duplicate_ids_skip_inference(monkeypatch):
++    monkeypatch.delenv("AUTOMEM_VERIFIER_MODEL_DIR", raising=False)
++    assert verifier.verify_candidate("Who?", {"id": "a"}, [{"memory": {"id": "a"}}]) == 0.0
++    assert verifier.verify_candidate("Who?", memory("candidate"), [{}] * 101) is None
++    assert verifier.verify_candidate("Who?", {}, [memory("other")]) is None
++    assert verifier._novel("Ann", "Who?", [memory("x" * 1_000_001)]) is None
++    assert not verifier._novel("...", "Who?", [memory("other")])
++
++
++@pytest.mark.skipif(not os.getenv("AUTOMEM_VERIFIER_MODEL_DIR"), reason="optional BERT weights")
++def test_pinned_model_candidate_requires_novel_answer():
++    query = "When does Lake Hall open for rehearsals?"
++    candidate = memory("Lake Hall opens for rehearsals at 7pm.")
++    original = [memory("Lake Hall belongs to the city.")]
++    assert verifier.verify_candidate(query, candidate, original) > 0.5
++    assert verifier.verify_candidate(query, candidate, original + [memory("Opens at 7PM.")]) == 0.0
+diff --git a/tests/test_recall_policy.py b/tests/test_recall_policy.py
+new file mode 100644
+index 0000000..e886a2e
+--- /dev/null
++++ b/tests/test_recall_policy.py
+@@ -0,0 +1,126 @@
++"""Small deterministic tests without an installed model or inference runtime."""
++
++import pytest
++
++from automem.search import recall_policy as policy
++
++
++def test_evidence_context_uses_only_returned_text():
++    rows = [
++        {
++            "memory": {"content": "meeting at noon", "original_content": "hidden"},
++            "relations": [{"memory": {"content": "hidden"}}],
++        },
++        {"memory": {"summary": "tomorrow"}},
++    ]
++    assert policy.evidence_context(rows) == "meeting at noon\ntomorrow"
++
++
++@pytest.mark.parametrize(
++    "rows",
++    [
++        [{"memory": {"content": "text"}}] * 6,
++        [{"memory": {"content": "x" * 16001}}],
++        [{"memory": {"content": " "}}],
++        [{"memory": {}}],
++    ],
++)
++def test_partial_context_cannot_veto(rows):
++    assert policy.evidence_status("When?", rows) == "inconclusive"
++
++
++def test_token_overflow_cannot_veto(monkeypatch):
++    from unittest.mock import Mock
++
++    tokenizer, model = Mock(), Mock()
++    tokenizer.encode.return_value.overflowing = [object()]
++    monkeypatch.setenv("AUTOMEM_EVIDENCE_MODEL_DIR", "unused")
++    monkeypatch.setattr(policy, "_load_model", lambda _: (tokenizer, model))
++    assert policy.evidence_status("When?", [{"memory": {"content": "text"}}]) == "inconclusive"
++    model.run.assert_not_called()
++
++
++def test_span_requires_context_tokens_correct_order_and_beating_null():
++    # The query has the highest logits, but cannot supply an answer.
++    ids = [None, 0, None, 1, 1, None]
++    start = [2, 100, 0, 1, 3, 0]
++    assert not policy.span_supported(start, [2, 100, 0, 3, 1, 0], ids)
++    assert policy.span_supported(start, [2, 100, 0, 3, 2, 0], ids)
++    assert not policy.span_supported(start, start, [None, 0, None])
++
++
++def test_span_is_bounded():
++    ids = [None] + [1] * 33
++    start = [2, 3] + [0] * 32
++    assert not policy.span_supported(start, [2] + [0] * 32 + [3], ids)
++    assert policy.span_supported(start, [2] + [0] * 31 + [3, 0], ids)
++
++
++def test_verifies_model_files_before_loading(tmp_path):
++    (tmp_path / "tokenizer.json").write_text("{}")
++    with pytest.raises(ValueError, match="revision"):
++        policy._load_model(str(tmp_path))
++
++
++def test_long_question_skips_token_budget_overflow():
++    assert not policy.checkable("Who owns " + "界" * 110)
++
++
++def test_excerpt_uses_relevant_window_only_from_top_level_content():
++    rows = [
++        {
++            "memory": {"content": "other " * 80 + "meeting at noon", "original_content": "hidden"},
++            "relations": [{"memory": {"content": "hidden"}}],
++        },
++        {"memory": {"summary": "tomorrow"}},
++        {"memory": {}},
++        {"memory": {"content": " " * 16000 + "hidden"}},
++        {"memory": {"content": "fifth"}},
++        {"memory": {"content": "hidden"}},
++    ]
++    text = policy.excerpt_context("When is the meeting?", rows)
++    assert "meeting at noon" in text
++    assert "hidden" not in text
++    assert text.endswith("tomorrow\nfifth")
++
++
++@pytest.mark.parametrize(
++    "margin,status,confidence",
++    [
++        (-1000, "weak", 0),
++        (0, "weak", 0.5),
++        (1000, "supported", 1),
++        (float("nan"), "inconclusive", None),
++        (None, "inconclusive", None),
++    ],
++)
++def test_stable_uncalibrated_confidence(monkeypatch, margin, status, confidence):
++    monkeypatch.setattr(policy, "_model_margin", lambda *a, **kw: margin)
++    assert policy.assess("Who?", [{"memory": {"content": "first"}}]) == (status, confidence)
++
++
++def test_fast_excerpt_reduces_input_and_excludes_late_results():
++    rows = [
++        {"memory": {"content": " ".join([word] * 100)}}
++        for word in ("first", "second", "third", "later", "last")
++    ]
++    short = policy.excerpt_context("Where?", rows, fast=True)
++    full = policy.excerpt_context("Where?", rows)
++    assert len(short.split()) == 3 * 32 and "later" not in short
++    assert len(full.split()) == 5 * 52 and "last" in full
++
++
++def test_reuse_scores_full_windows_without_changing_primary_assessment(monkeypatch):
++    contexts = []
++
++    def score(query, context, *, excerpt):
++        contexts.append(context)
++        return 1.0
++
++    monkeypatch.setattr(policy, "_model_margin", score)
++    rows = [{"memory": {"content": "word " * 60}} for _ in range(5)]
++    for mode in ("adaptive", "reuse", "fast"):
++        returned, check = policy.advise(mode, "Where?", rows, 5, None)
++        assert returned == rows and check["status"] == "supported"
++    assert contexts[0] == contexts[1]
++    assert [len(text.split()) for text in contexts] == [260, 260, 96]

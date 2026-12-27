@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "bulk",
+    "n": 2500,
+    "duration_s": 2.3221639380062697,
+    "memories_per_second": 1076.5820444814995,
+    "matched_scores": 2500
+  },
+  {
+    "mode": "stock",
+    "n": 2500,
+    "duration_s": 22.186012672005745,
+    "memories_per_second": 112.6836100276141,
+    "matched_scores": 2500
+  },
+  {
+    "mode": "bulk",
+    "n": 2500,
+    "duration_s": 2.6775513920001686,
+    "memories_per_second": 933.6888948123849,
+    "matched_scores": 2500
+  },
+  {
+    "mode": "bulk",
+    "n": 2500,
+    "duration_s": 3.117147673998261,
+    "memories_per_second": 802.015259287775,
+    "matched_scores": 2500
+  }
+]
