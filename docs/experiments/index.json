@@ -1851,10 +1851,595 @@
       "kind": "artifact",
       "path": "data/results/graph-value-probe-20261111/README.md",
       "title": "Synthetic graph expansion diagnostic \u2014 2026-11-11"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261113-gated-flag-sweep.md",
+      "title": "Gated ranking-flag default sweep"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261113-pr289-voyage-input-types.md",
+      "title": "PR #289 Voyage `input_type` roles eval"
+    },
+    {
+      "created_at": "2026-11-13T16:47:49.735102+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k/manifest.json",
+      "run_id": "pr289-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": "2026-11-13T16:47:49.735102+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-off/manifest.json",
+      "run_id": "pr289-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-off/report.md",
+      "title": "BEAM retrieval-proxy report - pr289-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T16:53:28.253449+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-off/results.json",
+      "run_id": "pr289-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T16:47:49.735102+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-off-repeat/manifest.json",
+      "run_id": "pr289-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-off-repeat/report.md",
+      "title": "BEAM retrieval-proxy report - pr289-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T17:10:18.215382+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-off-repeat/results.json",
+      "run_id": "pr289-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T16:47:49.735102+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-query/manifest.json",
+      "run_id": "pr289-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-query/report.md",
+      "title": "BEAM retrieval-proxy report - pr289-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T16:59:25.490386+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/pr289-beam100k-query/results.json",
+      "run_id": "pr289-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-all_on/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-all_on/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:53:25.864871+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-all_on/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-all_on-kw/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-all_on-kw/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T20:02:43.162778+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-all_on-kw/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T18:50:17.216286+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline-kw/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline-kw/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T18:54:29.143805+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline-kw/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline_repeat/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline_repeat/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T20:10:48.966280+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline_repeat/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline_repeat-kw/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline_repeat-kw/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T20:18:13.307300+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-baseline_repeat-kw/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-beam100k/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate015/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate015/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:00:07.653853+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate015/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate015-kw/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate015-kw/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:04:31.461142+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate015-kw/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate040/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate040/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:09:58.957763+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate040/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate040-kw/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate040-kw/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:19:28.485805+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-gate040-kw/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-recency_auto/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-recency_auto/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:24:46.845087+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-recency_auto/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-recency_auto-kw/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-recency_auto-kw/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:30:22.430916+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-recency_auto-kw/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-voyage_query/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-voyage_query/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:38:41.724993+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-voyage_query/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": "2026-11-13T18:45:06.140431+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-voyage_query-kw/manifest.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-manifest.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-voyage_query-kw/report.md",
+      "title": "BEAM retrieval-proxy report - sweep-beam100k"
+    },
+    {
+      "created_at": "2026-11-13T19:44:37.222165+00:00",
+      "kind": "beam-retrieval",
+      "path": "data/results/beam-retrieval/sweep-voyage_query-kw/results.json",
+      "run_id": "sweep-beam100k",
+      "schema": "automem-evals.beam-retrieval-results.v1"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/graph_expansion_v1-all_on.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:08:26"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/graph_expansion_v1-baseline.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:46:39"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/graph_expansion_v1-baseline_repeat.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:14:24"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/graph_expansion_v1-gate015.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:51:04"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/graph_expansion_v1-gate040.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:55:21"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/graph_expansion_v1-recency_auto.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:59:43"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/graph_expansion_v1-voyage_query.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:04:02"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v1-all_on.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:07:56"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v1-baseline.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:46:05"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v1-baseline_repeat.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:13:51"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v1-gate015.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:50:31"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v1-gate040.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:54:52"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v1-recency_auto.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:59:10"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v1-voyage_query.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:03:30"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v2-all_on.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:10:50"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v2-baseline.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:48:52"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v2-baseline_repeat.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:16:53"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v2-gate015.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:53:16"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v2-gate040.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T19:57:38"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v2-recency_auto.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:01:54"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/flag-sweep-20261113/session_start_v2-voyage_query.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T20:06:15"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/current-state-pr-off.md",
+      "title": "Current-state recall eval - pr289-pr-off"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/current-state-pr-query.md",
+      "title": "Current-state recall eval - pr289-pr-query"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/graph_expansion_v1-pr-off-repeat.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T18:08:49"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/graph_expansion_v1-pr-off.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T17:52:35"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/graph_expansion_v1-pr-query.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T17:54:58"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/session_start_v1-pr-off-repeat.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T18:08:17"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/session_start_v1-pr-off.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T17:52:04"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/session_start_v1-pr-query.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T17:54:26"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/session_start_v2-base.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T17:57:51"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/session_start_v2-pr-off-repeat.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T18:02:04"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/session_start_v2-pr-off.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T17:59:58"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/session_start_v2-pr-query-repeat.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T18:06:46"
+    },
+    {
+      "created_at": null,
+      "kind": "artifact",
+      "path": "data/results/pr289/session_start_v2-pr-query.md",
+      "title": "Ruleset comparison \u2014 2026-11-13T18:04:39"
+    },
+    {
+      "kind": "current-state",
+      "path": "data/sweep_runs/20261113T164608Z-current-state-pr289-pr-off/summary.json",
+      "row_count": 6
+    },
+    {
+      "kind": "current-state",
+      "path": "data/sweep_runs/20261113T170849Z-current-state-pr289-pr-off/summary.json",
+      "row_count": 6
+    },
+    {
+      "kind": "current-state",
+      "path": "data/sweep_runs/20261113T170907Z-current-state-pr289-pr-query/summary.json",
+      "row_count": 6
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-11-13T00:24:21+00:00",
+  "generated_at": "2026-12-27T16:32:23+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -2892,6 +3477,8 @@
   ],
   "snapshot_context": {
     "refresh_scope": [
+      "EXP-GATED-FLAG-SWEEP",
+      "EXP-PR289-VOYAGE-INPUT-TYPES",
       "EXP-PRECISION-CONTEXT-20261026",
       "EXP-ORIGINAL-TEXT-20261111",
       "EXP-GRAPH-VALUE-20261111"
@@ -2902,16 +3489,83 @@
       "worktrees",
       "prs"
     ],
-    "retained_snapshot_generated_at": "2026-11-10T14:37:09+00:00"
+    "retained_snapshot_generated_at": "2026-11-13T00:24:21+00:00"
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 4,
+    "completed": 5,
     "in-progress": 3,
     "parked": 4,
-    "superseded": 1
+    "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 65,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261113-gated-flag-sweep.md",
+        "data/results/beam-retrieval/sweep-all_on/manifest.json",
+        "data/results/beam-retrieval/sweep-all_on/report.md",
+        "data/results/beam-retrieval/sweep-all_on/results.json",
+        "data/results/beam-retrieval/sweep-all_on-kw/manifest.json"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261113-gated-flag-sweep.md",
+        "data/results/flag-sweep-20261113/*",
+        "data/results/beam-retrieval/sweep-*"
+      ],
+      "branch": null,
+      "decision": "Recommend flipping VOYAGE_INPUT_TYPES default to query (Voyage users). RECALL_RELEVANCE_GATE=0.40 is a low-risk candidate second flip (separately changelogged), not proven by this run; 0.15 is not worth shipping. Do not flip RECALL_RECENCY_BIAS until the temporal-intent trigger stops firing on descriptive 'current' and leaves two-event comparisons alone. Flip one flag at a time.",
+      "hypothesis": "Some ranking improvements shipped behind off-by-default flags since June are safe and positive enough to become defaults, so users who never read the tech docs get them.",
+      "id": "EXP-GATED-FLAG-SWEEP",
+      "notes": "automem develop 2a52c48 plus the PR #289 commit. Same-data A/B: seed once, recreate only the API container per arm, verify env and the Voyage log line in-container. BEAM 100K ingested with time_anchor timestamps and frozen (JIT off); LoCoMo judge-off with OPENAI_API_KEY blank, split over two stacks with their own baselines and repeats. Judge-off LoCoMo is a depth 50-75 set metric, blind to top-10 rank moves.",
+      "pr": null,
+      "related": [
+        "EXP-PR289-VOYAGE-INPUT-TYPES",
+        "EXP-BEAM-RETRIEVAL",
+        "EXP-RULESET-ISO",
+        "EXP-ORPHAN-FAMA-MEMORA-RELCHAIN"
+      ],
+      "result": "VOYAGE_INPUT_TYPES=query is the only flag with a CI clearing zero: BEAM keyword-bag queries source MRR@10 +0.020 (CI +0.009, +0.032; 47 better / 13 worse); natural-language BEAM +0.005 (CI spans 0); LoCoMo judge-off flat (15/13, equal to the drift floor); synthetic corpora slightly negative. RECALL_RECENCY_BIAS=auto fires on 16-18/400 BEAM questions and hurts there (MRR -0.009, 0/6), plus 0/2 on LoCoMo; its intent trigger fires on descriptive 'current'/'currently'. RECALL_RELEVANCE_GATE=0.15 is inert everywhere; 0.40 is small and consistently positive but not significant on any single suite (BEAM +0.001 MRR 5/1, LoCoMo +0.45 pt but 4/1 after removing duplicate and drift-prone questions; pooled 9/2, sign p=0.065). all_on is worse than voyage_query alone on natural-language BEAM.",
+      "started": "2026-11-13",
+      "status": "completed",
+      "title": "Default sweep of off-by-default ranking flags (relevance gate, recency bias, Voyage query input_type)",
+      "updated": "2026-11-13",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 23,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261113-pr289-voyage-input-types.md",
+        "data/results/beam-retrieval/pr289-beam100k-off/manifest.json",
+        "data/results/beam-retrieval/pr289-beam100k-off/report.md",
+        "data/results/beam-retrieval/pr289-beam100k-off/results.json",
+        "data/results/beam-retrieval/pr289-beam100k-off-repeat/manifest.json"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261113-pr289-voyage-input-types.md",
+        "data/results/pr289/*",
+        "data/results/beam-retrieval/pr289-beam100k-*"
+      ],
+      "branch": null,
+      "decision": "Superseded by EXP-GATED-FLAG-SWEEP, whose keyword-bag BEAM slice gave the first CI clearing zero (+0.020 MRR@10) and reversed the keyword-query worry raised here.",
+      "hypothesis": "Embedding recall queries with Voyage input_type=query against untyped stored vectors improves /recall ranking without a re-embed.",
+      "id": "EXP-PR289-VOYAGE-INPUT-TYPES",
+      "notes": "Seed corpora had aged out of phase-2 time_query windows; timestamps were rebased to today for this run (fixed properly in #104). BEAM stack was frozen with JIT enrichment off (~1.4% enriched), so absolute BEAM numbers are not comparable to 2026-06-13. Results posted on automem PR #289.",
+      "pr": null,
+      "related": [
+        "EXP-GATED-FLAG-SWEEP",
+        "EXP-BEAM-RETRIEVAL",
+        "EXP-RULESET-ISO"
+      ],
+      "result": "Default off is identical to merge base. query reorders rankings deterministically (floor near zero), but score deltas are within sampling uncertainty: BEAM 100K proxy leans slightly positive (hit@5 +1.7 pt, CIs span 0); synthetic session-start corpora lean slightly negative, mostly from one keyword-string scenario.",
+      "started": "2026-11-13",
+      "status": "superseded",
+      "title": "PR #289 Voyage input_type roles (VOYAGE_INPUT_TYPES off vs query)",
+      "updated": "2026-11-13",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [
@@ -3248,12 +3902,13 @@
       }
     },
     {
-      "artifact_count": 4,
+      "artifact_count": 57,
       "artifact_samples": [
         "data/results/beam-retrieval/20260613-100k-full-retrieval-proxy/manifest.json",
         "data/results/beam-retrieval/20260613-100k-full-retrieval-proxy/report.md",
         "data/results/beam-retrieval/20260613-100k-full-retrieval-proxy/results.json",
-        "docs/session_20260613_beam_retrieval_proxy_100k.md"
+        "docs/session_20260613_beam_retrieval_proxy_100k.md",
+        "data/results/beam-retrieval/pr289-beam100k/manifest.json"
       ],
       "artifacts": [
         "docs/session_20260613_beam_retrieval_proxy_100k.md",
@@ -3419,7 +4074,7 @@
       "worktree_status": null
     },
     {
-      "artifact_count": 18,
+      "artifact_count": 21,
       "artifact_samples": [
         "data/results/20260522T181749Z-current-state-base-922d23b.md",
         "data/results/20260522T181937Z-current-state-pr170-current-only-false.md",

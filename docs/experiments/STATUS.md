@@ -2,13 +2,14 @@
 
 Historical AMB snapshot: LoCoMo, PersonaMem, BEAM-100K values retained from the index generated 2026-06-22T20:26:29+00:00 because the raw archives are unavailable. These are historical values, not fresh AMB results. Source: origin/main@35fa73d, docs/experiments/index.json; full source commit/hash recorded per retained row in index.json.
 
-Generated: `2026-11-13T00:24:21+00:00`
+Generated: `2026-12-27T16:32:23+00:00`
 
 Refresh with `python3 data/results/postmerge-20261022/refresh_dashboard.py`.
 Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ## Thread Overview
 
+- `EXP-PR289-VOYAGE-INPUT-TYPES` **PR #289 Voyage input_type roles (VOYAGE_INPUT_TYPES off vs query)** - `superseded`; Embedding recall queries with Voyage input_type=query against untyped stored vectors improves /recall ranking without a re-embed. Decision: Superseded by EXP-GATED-FLAG-SWEEP, whose keyword-bag BEAM slice gave the first CI clearing zero (+0.020 MRR@10) and reversed the keyword-query worry raised here. Artifacts: 23. Updated: `2026-11-13`.
 - `EXP-BEAM-SHIM` **BEAM mem0-shim harness** - `superseded`; The upstream BEAM runner can be pointed at AutoMem through a mem0-compatible shim. Decision: Superseded by EXP-BEAM-RETRIEVAL and EXP-BEAM-JUDGED; keep artifacts for historical comparison. Artifacts: 17. Updated: `2026-04-24`.
 - `EXP-AMB` **Agent Memory Benchmark adapter and submission** - `parked`; AutoMem can be evaluated against external AMB datasets by adapting benchmark memory and recall calls into the server's native API. Decision: Defer refresh and scaling work until the post-merge baseline is reconciled and the next retrieval change has a matched result. Artifacts: 1. Updated: `2026-10-22`.
 - `EXP-BEAM-JUDGED` **Native judged BEAM harness** - `parked`; AutoMem should be measured with BEAM's judged answer task, not only proxy retrieval metrics, to make leaderboard-comparable claims. Decision: Defer refresh and scaling work until the post-merge baseline is reconciled and the next retrieval change has a matched result. Artifacts: 29. Updated: `2026-10-22`.
@@ -17,16 +18,17 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 - `EXP-GRAPH-VALUE-20261111` **Controlled graph expansion and scope diagnostic** - `in-progress`; Graph expansion can improve linked-fact retrieval within a fixed context budget without returning foreign, stale, or excessive evidence. Decision: Complete isolated no-judge mini/full benchmarks and record comparisons; independently review scope and limit PRs. Do not infer agent success or general graph value from the combined synthetic replay. Artifacts: 1. Updated: `2026-11-13`.
 - `EXP-EVOMEMBENCH` **EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan** - `in-progress`; A tag-isolated AutoMem recall/store backend can be wired into the EvoMemBench CrossEp-Know driver without editing the unlicensed upstream tree; supersession (t_invalid, INVALIDATED_BY) can only be credited on the separate InEp-Know FactConsolidation suite. Decision: Track in issue #90 at medium-low priority: runners/evomembench/ adapter plus a 17-episode CrossEp-Know wiring smoke on a local AutoMem endpoint after an owner-approved cap and a spend-guard path. No vendoring of upstream code or data. InEp-Know FactConsolidation adapter is a separate follow-up. Artifacts: 1. Updated: `2026-11-10`.
 - `EXP-MEME` **MEME multi-entity and evolving memory: Cascade/Absence/Deletion adapter plan** - `in-progress`; Typed AutoMem edges plus t_invalid supersession may deliver the change event or a propagated value in a single retrieval, closing Cascade/Absence/Deletion without Opus-class write-time cost. Decision: Track adapter work in the MEME issue (pending filing); no paid run until the spend guard supports the paper's models or a non-comparable column is chosen, and the owner approves a cap. Publish per-task accuracy with answerer/judge/cost disclosure only after actual AutoMem runs. Artifacts: 1. Updated: `2026-11-04`.
+- `EXP-GATED-FLAG-SWEEP` **Default sweep of off-by-default ranking flags (relevance gate, recency bias, Voyage query input_type)** - `completed`; Some ranking improvements shipped behind off-by-default flags since June are safe and positive enough to become defaults, so users who never read the tech docs get them. Decision: Recommend flipping VOYAGE_INPUT_TYPES default to query (Voyage users). RECALL_RELEVANCE_GATE=0.40 is a low-risk candidate second flip (separately changelogged), not proven by this run; 0.15 is not worth shipping. Do not flip RECALL_RECENCY_BIAS until the temporal-intent trigger stops firing on descriptive 'current' and leaves two-event comparisons alone. Flip one flag at a time. Artifacts: 65. Updated: `2026-11-13`.
 - `EXP-ORIGINAL-TEXT-20261111` **Original-text index versus chunk retrieval diagnostic** - `completed`; A separate native original-text index can recover facts lost during summarization without crossing scope or lifecycle boundaries; chunk vectors may improve evidence coverage. Decision: Use explicit legacy trust only in disposable tests; do not infer agent success or production latency. Investigate calibrated abstention and a matched server chunk arm. Artifacts: 1. Updated: `2026-11-11`.
 - `EXP-PRECISION-CONTEXT-20261026` **Paired support-label context pruning diagnostic** - `completed`; Removing off-label retrieved context may improve preference answer correctness while preserving all retrieved labeled support. Decision: Keep retrieval unchanged; validate the scorer with privacy-reviewed synthetic regressions and a fresh holdout before the next matched preference-to-answer experiment. Artifacts: 7. Updated: `2026-11-11`.
 - `EXP-INLINE-OBSOLETE-20261026` **Suppress obsolete payloads in inline recall relations** - `completed`; Current-state recall must apply lifecycle suppression to inline relation payloads as well as top-level results, while retaining edge provenance and explicit history access. Decision: Focused fix and evidence merged in automem#273 / evals#78. Precision diagnostic reconciled in EXP-PRECISION-CONTEXT-20261026; calibrate scoring before a retrieval change. Keep #270 and broader #31 work parked. Artifacts: 4. Updated: `2026-10-26`.
 - `EXP-POSTMERGE-20261022` **Combined post-merge baseline and lifecycle follow-up** - `completed`; Merged embedding, lifecycle, enrichment and tag fixes improve write correctness without introducing retrieval regressions; answer-quality impact requires fresh ingestion. Decision: Baseline complete; inline fix/evidence merged. Precision diagnostic retrospectively reviewed; next calibrate preference scoring. Keep graph comparison, #270, AMB/BEAM refresh, new adapters and architecture parked. Artifacts: 5. Updated: `2026-10-26`.
 - `EXP-MATRIX` **Parallel matrix harness for AutoMem config sweeps** - `adopted`; A matrix runner with isolated stacks can compare many endpoints, rulesets, and scenarios without cross-run contamination. Decision: Adopted as infrastructure; no active worktree remains. Artifacts: 12. Updated: `2026-06-17`.
-- `EXP-BEAM-RETRIEVAL` **BEAM retrieval proxy harness** - `adopted`; A deterministic retrieval-only BEAM proxy can provide a cheap signal before running expensive judged BEAM. Decision: Use as a cheap preflight, not as the final benchmark claim. Artifacts: 4. Updated: `2026-06-13`.
+- `EXP-BEAM-RETRIEVAL` **BEAM retrieval proxy harness** - `adopted`; A deterministic retrieval-only BEAM proxy can provide a cheap signal before running expensive judged BEAM. Decision: Use as a cheap preflight, not as the final benchmark claim. Artifacts: 57. Updated: `2026-06-13`.
 - `EXP-METADATA` **Server-side metadata signal diagnosis** - `adopted`; Better metadata treatment can improve /recall behavior on real-data probes without changing vectors. Decision: Adopt metadata A/B and vector identity checks as part of server-side recall diagnostics. Artifacts: 37. Updated: `2026-06-11`.
 - `EXP-NEG-CONTROL` **Negative-control recall probes** - `adopted`; Negative controls can expose broad overfetch and unsafe recall wins that positive-only scenarios miss. Decision: Adopt as guardrail coverage for recall regression testing. Artifacts: 1. Updated: `2026-06-11`.
 - `EXP-ENTITY-REPAIR` **Entity tag repair on real data** - `adopted`; Canonicalizing entity tags and rejecting unsafe metadata updates can improve recall without broad overfetch. Decision: Adopt staged repair evaluation before metadata migrations. Artifacts: 21. Updated: `2026-06-10`.
-- `EXP-CURRENT-STATE` **Current-state and temporal recall probes** - `adopted`; Recall should prefer current facts over stale superseded facts when both exist. Decision: Use as a targeted regression harness for temporal validity. Artifacts: 18. Updated: `2026-05-22`.
+- `EXP-CURRENT-STATE` **Current-state and temporal recall probes** - `adopted`; Recall should prefer current facts over stale superseded facts when both exist. Decision: Use as a targeted regression harness for temporal validity. Artifacts: 21. Updated: `2026-05-22`.
 - `EXP-WRIT` **WRIT adapter diagnostics** - `adopted`; WRIT-style history-aware adapter diagnostics can complement /recall scenario scoring. Decision: Keep as a supplemental benchmark harness, separate from official AutoMem benchmark claims. Artifacts: 42. Updated: `2026-05-22`.
 - `EXP-HOOK-REPLAY` **Layer-1 hook replay harness** - `adopted`; Canned hook fixtures can detect capture-quality regressions before they reach production memory. Decision: Adopt as layer-1 regression coverage for ingestion hooks. Artifacts: 1. Updated: `2026-05-03`.
 - `EXP-PROD-CLEANUP` **Production corpus stage-1 cleanup** - `adopted`; Noisy memory clusters can be identified and staged for deletion without damaging preserved recall scenarios. Decision: Adopt staged cleanup workflow for raw corpus pruning. Artifacts: 56. Updated: `2026-05-01`.
@@ -36,6 +38,8 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ```mermaid
 flowchart LR
+  EXP_GATED_FLAG_SWEEP["EXP-GATED-FLAG-SWEEP: Default sweep of off-by-default ranking flags (relevance gate, recency bias, Voyage query input_type)"]
+  EXP_PR289_VOYAGE_INPUT_TYPES["EXP-PR289-VOYAGE-INPUT-TYPES: PR #289 Voyage input_type roles (VOYAGE_INPUT_TYPES off vs query)"]
   EXP_GRAPH_VALUE_20261111["EXP-GRAPH-VALUE-20261111: Controlled graph expansion and scope diagnostic"]
   EXP_ORIGINAL_TEXT_20261111["EXP-ORIGINAL-TEXT-20261111: Original-text index versus chunk retrieval diagnostic"]
   EXP_EVOMEMBENCH["EXP-EVOMEMBENCH: EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan"]
@@ -58,6 +62,13 @@ flowchart LR
   EXP_WRIT["EXP-WRIT: WRIT adapter diagnostics"]
   EXP_MATURATION["EXP-MATURATION: Memory maturation evaluation concept"]
   EXP_ORPHAN_FAMA_MEMORA_RELCHAIN["EXP-ORPHAN-FAMA-MEMORA-RELCHAIN: Undocumented FAMA, Memora, and relation-chain result clusters"]
+  EXP_GATED_FLAG_SWEEP --> EXP_PR289_VOYAGE_INPUT_TYPES
+  EXP_GATED_FLAG_SWEEP --> EXP_BEAM_RETRIEVAL
+  EXP_GATED_FLAG_SWEEP --> EXP_RULESET_ISO
+  EXP_GATED_FLAG_SWEEP --> EXP_ORPHAN_FAMA_MEMORA_RELCHAIN
+  EXP_PR289_VOYAGE_INPUT_TYPES --> EXP_GATED_FLAG_SWEEP
+  EXP_PR289_VOYAGE_INPUT_TYPES --> EXP_BEAM_RETRIEVAL
+  EXP_PR289_VOYAGE_INPUT_TYPES --> EXP_RULESET_ISO
   EXP_GRAPH_VALUE_20261111 --> EXP_ORIGINAL_TEXT_20261111
   EXP_GRAPH_VALUE_20261111 --> EXP_NEG_CONTROL
   EXP_GRAPH_VALUE_20261111 --> EXP_CURRENT_STATE

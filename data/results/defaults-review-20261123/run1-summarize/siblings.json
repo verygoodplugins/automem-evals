@@ -1,0 +1,1909 @@
+{
+ "seed": 20261124,
+ "v1_fixture_sha256": "eb966ae096b025fb7f229204d33cce3db62beaad78d7a0e4aa437d86352504b5",
+ "fixture_sha256": "bc7b721963008342917673db08b57e41e1e7c146e93af219508947ba83938975",
+ "documents": [
+  {
+   "id": "sib-000",
+   "kind": "sibling",
+   "project": "Copper Heron",
+   "domain": "testing",
+   "content": "Copper Heron browser test scheduling notes from the Tuesday sync. The full suite currently takes 62 minutes. There are about 65 end-to-end scenarios in total. Unit test coverage is reported but not enforced as a gate. The team will record videos of failing runs to speed up debugging. Test data is reset before every run using fixture snapshots. Flaky tests are quarantined and tracked on a shared board. A smoke suite runs on every pull request; the full suite runs nightly. The flaky test board lists 23 open items. Action items were assigned to Tomasz Wilk and Hana Sato; follow-up next week. Test data is reset before every run using fixture snapshots."
+  },
+  {
+   "id": "sib-001",
+   "kind": "sibling",
+   "project": "Copper Heron",
+   "domain": "latency",
+   "content": "Copper Heron search performance budget notes from the Wednesday sync. Autocomplete requests are handled by a separate lightweight service. The cache hit rate is currently around 70 percent. Load tests run every night against a copy of production data. Peak traffic reached 12 requests per second last week. Caching popular queries reduced load noticeably during peak hours. The index holds roughly 35 million documents. Action items were assigned to Lucas Brennan and Yara Haddad; follow-up next week. Autocomplete requests are handled by a separate lightweight service. The team will add tracing to the slowest endpoints first."
+  },
+  {
+   "id": "sib-002",
+   "kind": "sibling",
+   "project": "Copper Heron",
+   "domain": "pager",
+   "content": "Copper Heron on-call ownership notes from the Wednesday sync. Last quarter the rotation handled 22 incidents in total. Acknowledgement target for critical alerts is 8 minutes. Holiday coverage will be planned at least a month in advance. Weekday primary coverage rotates every 41 days. Incident reviews remain blameless and are shared with the whole department. The handover checklist was rewritten so the outgoing engineer lists open alerts. Action items were assigned to Greta Holm and Ravi Menon; follow-up next week. Escalation goes to the engineering manager if the first responder does not acknowledge."
+  },
+  {
+   "id": "sib-003",
+   "kind": "sibling",
+   "project": "Copper Heron",
+   "domain": "replica",
+   "content": "Copper Heron database replication alerting notes from the Wednesday sync. Slow-query logging threshold was set to 27 milliseconds. The connection pool was capped at 85 connections per worker. The primary database was resized last month and connection counts have been stable since. The group agreed that schema migrations need a written rollback plan before approval. Some reporting dashboards will move to the warehouse to reduce load on the primary. Backups are verified weekly by restoring into a scratch environment. Nightly backups now take about 53 minutes to complete. Action items were assigned to Greta Holm and Kwame Asante; follow-up next week."
+  },
+  {
+   "id": "sib-004",
+   "kind": "sibling",
+   "project": "Silent Lantern",
+   "domain": "retention",
+   "content": "Silent Lantern log retention policy notes from the Monday sync. There are 7 services still writing unstructured logs. Structured logging is now required for all new services. Daily log volume is about 15 gigabytes. Storage costs for logs grew faster than expected this year. Metrics are kept at full resolution for 65 days. The team will review which debug logs are still useful. Requests for log exports must go through the data protection officer. Personal data must be masked before logs leave the application servers. Action items were assigned to Chloe Dubois and Sun-hee Park; follow-up next week."
+  },
+  {
+   "id": "sib-005",
+   "kind": "sibling",
+   "project": "Silent Lantern",
+   "domain": "color",
+   "content": "Silent Lantern visual design decision notes from the Monday sync. The marketing site and the product app should feel related but not identical. Icons will be redrawn at a consistent stroke width. Body text size was raised to 84 pixels on mobile. Usability testing showed people missed the secondary navigation links. Corner radius on cards was set to 77 pixels. The grid uses 44 columns on wide screens. The design system will get a dark mode variant later in the year. Accessibility contrast checks are now part of every design review. Action items were assigned to Ines Okafor and Amara Nwosu; follow-up next week."
+  },
+  {
+   "id": "sib-006",
+   "kind": "sibling",
+   "project": "Silent Lantern",
+   "domain": "offsite",
+   "content": "Silent Lantern team offsite planning notes from the Monday sync. The budget allows roughly 39 euros per person. Remote colleagues will get a stipend to cover travel costs. A short retrospective will close the final day. The event is planned for 89 days in total. About 63 people have confirmed attendance so far. The agenda will include a planning session for the next two quarters. People asked for at least one afternoon without scheduled sessions. Action items were assigned to Chloe Dubois and Yara Haddad; follow-up next week. The agenda will include a planning session for the next two quarters."
+  },
+  {
+   "id": "sib-007",
+   "kind": "sibling",
+   "project": "Silent Lantern",
+   "domain": "latency",
+   "content": "Silent Lantern search performance budget notes from the Wednesday sync. Caching popular queries reduced load noticeably during peak hours. The index holds roughly 46 million documents. The search index was rebuilt after the schema change last sprint. Load tests run every night against a copy of production data. Peak traffic reached 90 requests per second last week. The cache hit rate is currently around 66 percent. Action items were assigned to Amara Nwosu and Lucas Brennan; follow-up next week. Caching popular queries reduced load noticeably during peak hours. Autocomplete requests are handled by a separate lightweight service."
+  },
+  {
+   "id": "sib-008",
+   "kind": "sibling",
+   "project": "Amber Falcon",
+   "domain": "testing",
+   "content": "Amber Falcon browser test scheduling notes from the Thursday sync. The flaky test board lists 48 open items. Test data is reset before every run using fixture snapshots. The team will record videos of failing runs to speed up debugging. Unit test coverage is reported but not enforced as a gate. There are about 83 end-to-end scenarios in total. Flaky tests are quarantined and tracked on a shared board. The full suite currently takes 8 minutes. A smoke suite runs on every pull request; the full suite runs nightly. Action items were assigned to Amara Nwosu and Ines Okafor; follow-up next week. Unit test coverage is reported but not enforced as a gate."
+  },
+  {
+   "id": "sib-009",
+   "kind": "sibling",
+   "project": "Amber Falcon",
+   "domain": "replica",
+   "content": "Amber Falcon database replication alerting notes from the Friday sync. Slow-query logging threshold was set to 44 milliseconds. Some reporting dashboards will move to the warehouse to reduce load on the primary. Nightly backups now take about 22 minutes to complete. The connection pool was capped at 76 connections per worker. Backups are verified weekly by restoring into a scratch environment. The group agreed that schema migrations need a written rollback plan before approval. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. The primary database was resized last month and connection counts have been stable since. Action items were assigned to Tomasz Wilk and Felix Moreau; follow-up next week."
+  },
+  {
+   "id": "sib-010",
+   "kind": "sibling",
+   "project": "Amber Falcon",
+   "domain": "color",
+   "content": "Amber Falcon visual design decision notes from the Friday sync. Usability testing showed people missed the secondary navigation links. Corner radius on cards was set to 70 pixels. Accessibility contrast checks are now part of every design review. Icons will be redrawn at a consistent stroke width. Body text size was raised to 32 pixels on mobile. The marketing site and the product app should feel related but not identical. The grid uses 25 columns on wide screens. The design system will get a dark mode variant later in the year. Action items were assigned to Sun-hee Park and Omar Castillo; follow-up next week."
+  },
+  {
+   "id": "sib-011",
+   "kind": "sibling",
+   "project": "Amber Falcon",
+   "domain": "latency",
+   "content": "Amber Falcon search performance budget notes from the Wednesday sync. The team will add tracing to the slowest endpoints first. Peak traffic reached 78 requests per second last week. Autocomplete requests are handled by a separate lightweight service. The search index was rebuilt after the schema change last sprint. Caching popular queries reduced load noticeably during peak hours. The cache hit rate is currently around 7 percent. Load tests run every night against a copy of production data. The index holds roughly 62 million documents. Action items were assigned to Tomasz Wilk and Felix Moreau; follow-up next week."
+  },
+  {
+   "id": "sib-012",
+   "kind": "sibling",
+   "project": "Granite Orchard",
+   "domain": "color",
+   "content": "Granite Orchard visual design decision notes from the Monday sync. The design system will get a dark mode variant later in the year. Icons will be redrawn at a consistent stroke width. Corner radius on cards was set to 65 pixels. The marketing site and the product app should feel related but not identical. The grid uses 62 columns on wide screens. Usability testing showed people missed the secondary navigation links. Accessibility contrast checks are now part of every design review. Body text size was raised to 8 pixels on mobile. Action items were assigned to Omar Castillo and Priya Raman; follow-up next week."
+  },
+  {
+   "id": "sib-013",
+   "kind": "sibling",
+   "project": "Granite Orchard",
+   "domain": "pager",
+   "content": "Granite Orchard on-call ownership notes from the Thursday sync. Weekday primary coverage rotates every 50 days. Last quarter the rotation handled 37 incidents in total. The handover checklist was rewritten so the outgoing engineer lists open alerts. The team wants fewer noisy alerts and will review alert volume every sprint. Holiday coverage will be planned at least a month in advance. Acknowledgement target for critical alerts is 37 minutes. Escalation goes to the engineering manager if the first responder does not acknowledge. Action items were assigned to Yara Haddad and Dmitri Volkov; follow-up next week."
+  },
+  {
+   "id": "sib-014",
+   "kind": "sibling",
+   "project": "Granite Orchard",
+   "domain": "testing",
+   "content": "Granite Orchard browser test scheduling notes from the Thursday sync. Unit test coverage is reported but not enforced as a gate. Flaky tests are quarantined and tracked on a shared board. A smoke suite runs on every pull request; the full suite runs nightly. There are about 36 end-to-end scenarios in total. Test data is reset before every run using fixture snapshots. The flaky test board lists 93 open items. The full suite currently takes 59 minutes. The team will record videos of failing runs to speed up debugging. Action items were assigned to Felix Moreau and Ravi Menon; follow-up next week."
+  },
+  {
+   "id": "sib-015",
+   "kind": "sibling",
+   "project": "Granite Orchard",
+   "domain": "replica",
+   "content": "Granite Orchard database replication alerting notes from the Tuesday sync. Nightly backups now take about 15 minutes to complete. Slow-query logging threshold was set to 79 milliseconds. Backups are verified weekly by restoring into a scratch environment. The primary database was resized last month and connection counts have been stable since. The group agreed that schema migrations need a written rollback plan before approval. The connection pool was capped at 56 connections per worker. Action items were assigned to Greta Holm and Sun-hee Park; follow-up next week. The primary database was resized last month and connection counts have been stable since."
+  },
+  {
+   "id": "sib-016",
+   "kind": "sibling",
+   "project": "Velvet Beacon",
+   "domain": "replica",
+   "content": "Velvet Beacon database replication alerting notes from the Thursday sync. The connection pool was capped at 30 connections per worker. The primary database was resized last month and connection counts have been stable since. Slow-query logging threshold was set to 44 milliseconds. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. Some reporting dashboards will move to the warehouse to reduce load on the primary. Backups are verified weekly by restoring into a scratch environment. Nightly backups now take about 37 minutes to complete. Action items were assigned to Omar Castillo and Kwame Asante; follow-up next week."
+  },
+  {
+   "id": "sib-017",
+   "kind": "sibling",
+   "project": "Velvet Beacon",
+   "domain": "rotation",
+   "content": "Velvet Beacon credential rotation notes from the Wednesday sync. Secrets were moved out of environment files and into the managed vault. Audit logs are forwarded to the central security account. Access reviews happen at the end of each quarter with the team leads. There are currently 63 service accounts in use. Session tokens expire after 89 hours of inactivity. The vault audit log is retained for 7 months. The group agreed to remove shared admin accounts entirely. New engineers get read-only access until their first review. Action items were assigned to Yara Haddad and Yara Haddad; follow-up next week."
+  },
+  {
+   "id": "sib-018",
+   "kind": "sibling",
+   "project": "Velvet Beacon",
+   "domain": "testing",
+   "content": "Velvet Beacon browser test scheduling notes from the Friday sync. The team will record videos of failing runs to speed up debugging. A smoke suite runs on every pull request; the full suite runs nightly. The full suite currently takes 37 minutes. Flaky tests are quarantined and tracked on a shared board. There are about 92 end-to-end scenarios in total. Test data is reset before every run using fixture snapshots. The flaky test board lists 80 open items. Action items were assigned to Sun-hee Park and Felix Moreau; follow-up next week. The team will record videos of failing runs to speed up debugging."
+  },
+  {
+   "id": "sib-019",
+   "kind": "sibling",
+   "project": "Velvet Beacon",
+   "domain": "vendor",
+   "content": "Velvet Beacon supplier contract notes from the Wednesday sync. The current tier includes 3 thousand requests per month. Support tickets are answered within 40 hours on average. The quote for the next tier was 23 percent higher. The account manager offered a discount for a multi-year commitment. Usage has grown steadily and the current tier is close to its limit. Finance asked for a comparison of at least two alternatives before any renewal. Action items were assigned to Lucas Brennan and Omar Castillo; follow-up next week. Finance asked for a comparison of at least two alternatives before any renewal."
+  },
+  {
+   "id": "sib-020",
+   "kind": "sibling",
+   "project": "Hollow Harbor",
+   "domain": "color",
+   "content": "Hollow Harbor visual design decision notes from the Wednesday sync. Icons will be redrawn at a consistent stroke width. The grid uses 34 columns on wide screens. Usability testing showed people missed the secondary navigation links. Accessibility contrast checks are now part of every design review. Body text size was raised to 46 pixels on mobile. Corner radius on cards was set to 11 pixels. The design system will get a dark mode variant later in the year. The marketing site and the product app should feel related but not identical. Action items were assigned to Dmitri Volkov and Dmitri Volkov; follow-up next week."
+  },
+  {
+   "id": "sib-021",
+   "kind": "sibling",
+   "project": "Hollow Harbor",
+   "domain": "rollback",
+   "content": "Hollow Harbor release rollback policy notes from the Monday sync. Build artifacts are now kept for 68 days instead of the previous default. There was a long debate about whether staging should mirror production traffic or a sample of it. The group walked through the last two deploys and agreed the canary stage was too short. The team also discussed freezing deploys during the quarterly finance close. The pipeline timeout was increased to 79 minutes after the image grew. Canary traffic was raised to 55 percent for the first ten minutes. Several people wanted the pipeline dashboard to show the previous build next to the current one. Release notes will be drafted by whoever merges the final pull request of the week. Action items were assigned to Kwame Asante and Mateo Lindqvist; follow-up next week."
+  },
+  {
+   "id": "sib-022",
+   "kind": "sibling",
+   "project": "Hollow Harbor",
+   "domain": "vendor",
+   "content": "Hollow Harbor supplier contract notes from the Monday sync. The quote for the next tier was 65 percent higher. Legal reviewed the data processing addendum and requested minor wording changes. The account manager offered a discount for a multi-year commitment. The current tier includes 56 thousand requests per month. Support response times were acceptable but not great during the last outage. Usage has grown steadily and the current tier is close to its limit. Support tickets are answered within 16 hours on average. Action items were assigned to Lucas Brennan and Tomasz Wilk; follow-up next week."
+  },
+  {
+   "id": "sib-023",
+   "kind": "sibling",
+   "project": "Hollow Harbor",
+   "domain": "replica",
+   "content": "Hollow Harbor database replication alerting notes from the Monday sync. Some reporting dashboards will move to the warehouse to reduce load on the primary. The group agreed that schema migrations need a written rollback plan before approval. Slow-query logging threshold was set to 30 milliseconds. The connection pool was capped at 45 connections per worker. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. Nightly backups now take about 6 minutes to complete. Action items were assigned to Yara Haddad and Ines Okafor; follow-up next week. Some reporting dashboards will move to the warehouse to reduce load on the primary."
+  },
+  {
+   "id": "sib-024",
+   "kind": "sibling",
+   "project": "Crimson Quarry",
+   "domain": "pager",
+   "content": "Crimson Quarry on-call ownership notes from the Friday sync. The team wants fewer noisy alerts and will review alert volume every sprint. Weekday primary coverage rotates every 24 days. Last quarter the rotation handled 94 incidents in total. Incident reviews remain blameless and are shared with the whole department. Escalation goes to the engineering manager if the first responder does not acknowledge. Acknowledgement target for critical alerts is 43 minutes. Holiday coverage will be planned at least a month in advance. Action items were assigned to Omar Castillo and Tomasz Wilk; follow-up next week."
+  },
+  {
+   "id": "sib-025",
+   "kind": "sibling",
+   "project": "Crimson Quarry",
+   "domain": "color",
+   "content": "Crimson Quarry visual design decision notes from the Tuesday sync. The grid uses 47 columns on wide screens. Corner radius on cards was set to 54 pixels. Accessibility contrast checks are now part of every design review. Usability testing showed people missed the secondary navigation links. The marketing site and the product app should feel related but not identical. Body text size was raised to 43 pixels on mobile. Action items were assigned to Ravi Menon and Chloe Dubois; follow-up next week. Accessibility contrast checks are now part of every design review. The design system will get a dark mode variant later in the year."
+  },
+  {
+   "id": "sib-026",
+   "kind": "sibling",
+   "project": "Crimson Quarry",
+   "domain": "replica",
+   "content": "Crimson Quarry database replication alerting notes from the Wednesday sync. Nightly backups now take about 62 minutes to complete. The group agreed that schema migrations need a written rollback plan before approval. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. The connection pool was capped at 81 connections per worker. Backups are verified weekly by restoring into a scratch environment. Some reporting dashboards will move to the warehouse to reduce load on the primary. Slow-query logging threshold was set to 68 milliseconds. Action items were assigned to Omar Castillo and Hana Sato; follow-up next week."
+  },
+  {
+   "id": "sib-027",
+   "kind": "sibling",
+   "project": "Crimson Quarry",
+   "domain": "offsite",
+   "content": "Crimson Quarry team offsite planning notes from the Wednesday sync. The event is planned for 6 days in total. The budget allows roughly 31 euros per person. Remote colleagues will get a stipend to cover travel costs. The agenda will include a planning session for the next two quarters. About 11 people have confirmed attendance so far. The team prefers train travel where the journey is under six hours. Action items were assigned to Lucas Brennan and Greta Holm; follow-up next week. A short retrospective will close the final day. The agenda will include a planning session for the next two quarters."
+  },
+  {
+   "id": "sib-028",
+   "kind": "sibling",
+   "project": "Frost Meadow",
+   "domain": "replica",
+   "content": "Frost Meadow database replication alerting notes from the Friday sync. The group agreed that schema migrations need a written rollback plan before approval. Slow-query logging threshold was set to 63 milliseconds. The primary database was resized last month and connection counts have been stable since. The connection pool was capped at 47 connections per worker. Nightly backups now take about 34 minutes to complete. Backups are verified weekly by restoring into a scratch environment. Some reporting dashboards will move to the warehouse to reduce load on the primary. Action items were assigned to Yara Haddad and Chloe Dubois; follow-up next week."
+  },
+  {
+   "id": "sib-029",
+   "kind": "sibling",
+   "project": "Frost Meadow",
+   "domain": "testing",
+   "content": "Frost Meadow browser test scheduling notes from the Monday sync. The full suite currently takes 8 minutes. There are about 55 end-to-end scenarios in total. The flaky test board lists 20 open items. Unit test coverage is reported but not enforced as a gate. Flaky tests are quarantined and tracked on a shared board. The team will record videos of failing runs to speed up debugging. A smoke suite runs on every pull request; the full suite runs nightly. Test data is reset before every run using fixture snapshots. Action items were assigned to Hana Sato and Yara Haddad; follow-up next week. A smoke suite runs on every pull request; the full suite runs nightly."
+  },
+  {
+   "id": "sib-030",
+   "kind": "sibling",
+   "project": "Frost Meadow",
+   "domain": "rollback",
+   "content": "Frost Meadow release rollback policy notes from the Friday sync. The group walked through the last two deploys and agreed the canary stage was too short. Release notes will be drafted by whoever merges the final pull request of the week. Canary traffic was raised to 56 percent for the first ten minutes. The pipeline timeout was increased to 88 minutes after the image grew. Build artifacts are now kept for 80 days instead of the previous default. There was a long debate about whether staging should mirror production traffic or a sample of it. The team also discussed freezing deploys during the quarterly finance close. Action items were assigned to Priya Raman and Sun-hee Park; follow-up next week."
+  },
+  {
+   "id": "sib-031",
+   "kind": "sibling",
+   "project": "Frost Meadow",
+   "domain": "offsite",
+   "content": "Frost Meadow team offsite planning notes from the Friday sync. The agenda will include a planning session for the next two quarters. The event is planned for 85 days in total. About 75 people have confirmed attendance so far. The budget allows roughly 19 euros per person. The team prefers train travel where the journey is under six hours. People asked for at least one afternoon without scheduled sessions. A short retrospective will close the final day. Action items were assigned to Hana Sato and Greta Holm; follow-up next week. The agenda will include a planning session for the next two quarters."
+  },
+  {
+   "id": "sib-032",
+   "kind": "sibling",
+   "project": "Lunar Anchor",
+   "domain": "rollback",
+   "content": "Lunar Anchor release rollback policy notes from the Tuesday sync. The pipeline timeout was increased to 64 minutes after the image grew. Build artifacts are now kept for 23 days instead of the previous default. Several people wanted the pipeline dashboard to show the previous build next to the current one. There was a long debate about whether staging should mirror production traffic or a sample of it. The group walked through the last two deploys and agreed the canary stage was too short. Canary traffic was raised to 66 percent for the first ten minutes. Action items were assigned to Omar Castillo and Ravi Menon; follow-up next week."
+  },
+  {
+   "id": "sib-033",
+   "kind": "sibling",
+   "project": "Lunar Anchor",
+   "domain": "color",
+   "content": "Lunar Anchor visual design decision notes from the Thursday sync. Accessibility contrast checks are now part of every design review. Icons will be redrawn at a consistent stroke width. The grid uses 49 columns on wide screens. Body text size was raised to 74 pixels on mobile. Corner radius on cards was set to 12 pixels. Usability testing showed people missed the secondary navigation links. Action items were assigned to Sun-hee Park and Sun-hee Park; follow-up next week. Icons will be redrawn at a consistent stroke width. Accessibility contrast checks are now part of every design review. Usability testing showed people missed the secondary navigation links."
+  },
+  {
+   "id": "sib-034",
+   "kind": "sibling",
+   "project": "Lunar Anchor",
+   "domain": "testing",
+   "content": "Lunar Anchor browser test scheduling notes from the Thursday sync. Unit test coverage is reported but not enforced as a gate. The flaky test board lists 52 open items. The team will record videos of failing runs to speed up debugging. There are about 79 end-to-end scenarios in total. Test data is reset before every run using fixture snapshots. The full suite currently takes 5 minutes. A smoke suite runs on every pull request; the full suite runs nightly. Action items were assigned to Felix Moreau and Mateo Lindqvist; follow-up next week. Flaky tests are quarantined and tracked on a shared board."
+  },
+  {
+   "id": "sib-035",
+   "kind": "sibling",
+   "project": "Lunar Anchor",
+   "domain": "replica",
+   "content": "Lunar Anchor database replication alerting notes from the Monday sync. Slow-query logging threshold was set to 22 milliseconds. Nightly backups now take about 3 minutes to complete. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. The connection pool was capped at 70 connections per worker. The primary database was resized last month and connection counts have been stable since. Some reporting dashboards will move to the warehouse to reduce load on the primary. Action items were assigned to Yara Haddad and Greta Holm; follow-up next week. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries."
+  },
+  {
+   "id": "sib-036",
+   "kind": "sibling",
+   "project": "Rapid Summit",
+   "domain": "latency",
+   "content": "Rapid Summit search performance budget notes from the Thursday sync. The search index was rebuilt after the schema change last sprint. Caching popular queries reduced load noticeably during peak hours. The index holds roughly 54 million documents. The cache hit rate is currently around 80 percent. The team will add tracing to the slowest endpoints first. Autocomplete requests are handled by a separate lightweight service. Peak traffic reached 30 requests per second last week. Action items were assigned to Kwame Asante and Felix Moreau; follow-up next week. The search index was rebuilt after the schema change last sprint."
+  },
+  {
+   "id": "sib-037",
+   "kind": "sibling",
+   "project": "Rapid Summit",
+   "domain": "color",
+   "content": "Rapid Summit visual design decision notes from the Friday sync. The marketing site and the product app should feel related but not identical. Corner radius on cards was set to 89 pixels. Usability testing showed people missed the secondary navigation links. Icons will be redrawn at a consistent stroke width. The design system will get a dark mode variant later in the year. The grid uses 22 columns on wide screens. Body text size was raised to 11 pixels on mobile. Accessibility contrast checks are now part of every design review. Action items were assigned to Felix Moreau and Ines Okafor; follow-up next week."
+  },
+  {
+   "id": "sib-038",
+   "kind": "sibling",
+   "project": "Rapid Summit",
+   "domain": "offsite",
+   "content": "Rapid Summit team offsite planning notes from the Tuesday sync. The event is planned for 95 days in total. The agenda will include a planning session for the next two quarters. A short retrospective will close the final day. About 89 people have confirmed attendance so far. The budget allows roughly 48 euros per person. Remote colleagues will get a stipend to cover travel costs. The team prefers train travel where the journey is under six hours. Action items were assigned to Yara Haddad and Chloe Dubois; follow-up next week. Remote colleagues will get a stipend to cover travel costs. The team prefers train travel where the journey is under six hours."
+  },
+  {
+   "id": "sib-039",
+   "kind": "sibling",
+   "project": "Rapid Summit",
+   "domain": "replica",
+   "content": "Rapid Summit database replication alerting notes from the Thursday sync. Some reporting dashboards will move to the warehouse to reduce load on the primary. Nightly backups now take about 77 minutes to complete. Slow-query logging threshold was set to 66 milliseconds. The primary database was resized last month and connection counts have been stable since. The connection pool was capped at 25 connections per worker. The group agreed that schema migrations need a written rollback plan before approval. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. Action items were assigned to Omar Castillo and Ines Okafor; follow-up next week."
+  },
+  {
+   "id": "sib-040",
+   "kind": "sibling",
+   "project": "Golden Kestrel",
+   "domain": "vendor",
+   "content": "Golden Kestrel supplier contract notes from the Friday sync. Support tickets are answered within 73 hours on average. Finance asked for a comparison of at least two alternatives before any renewal. The current tier includes 52 thousand requests per month. Usage has grown steadily and the current tier is close to its limit. The account manager offered a discount for a multi-year commitment. Legal reviewed the data processing addendum and requested minor wording changes. Support response times were acceptable but not great during the last outage. The quote for the next tier was 73 percent higher. Action items were assigned to Greta Holm and Kwame Asante; follow-up next week."
+  },
+  {
+   "id": "sib-041",
+   "kind": "sibling",
+   "project": "Golden Kestrel",
+   "domain": "color",
+   "content": "Golden Kestrel visual design decision notes from the Friday sync. Icons will be redrawn at a consistent stroke width. Body text size was raised to 27 pixels on mobile. The grid uses 90 columns on wide screens. Usability testing showed people missed the secondary navigation links. The marketing site and the product app should feel related but not identical. The design system will get a dark mode variant later in the year. Accessibility contrast checks are now part of every design review. Corner radius on cards was set to 36 pixels. Action items were assigned to Omar Castillo and Kwame Asante; follow-up next week."
+  },
+  {
+   "id": "sib-042",
+   "kind": "sibling",
+   "project": "Golden Kestrel",
+   "domain": "offsite",
+   "content": "Golden Kestrel team offsite planning notes from the Tuesday sync. Remote colleagues will get a stipend to cover travel costs. The event is planned for 29 days in total. The agenda will include a planning session for the next two quarters. People asked for at least one afternoon without scheduled sessions. About 15 people have confirmed attendance so far. The budget allows roughly 7 euros per person. A short retrospective will close the final day. The team prefers train travel where the journey is under six hours. Action items were assigned to Hana Sato and Tomasz Wilk; follow-up next week. Remote colleagues will get a stipend to cover travel costs."
+  },
+  {
+   "id": "sib-043",
+   "kind": "sibling",
+   "project": "Golden Kestrel",
+   "domain": "rollback",
+   "content": "Golden Kestrel release rollback policy notes from the Thursday sync. There was a long debate about whether staging should mirror production traffic or a sample of it. The pipeline timeout was increased to 58 minutes after the image grew. The group walked through the last two deploys and agreed the canary stage was too short. The team also discussed freezing deploys during the quarterly finance close. Several people wanted the pipeline dashboard to show the previous build next to the current one. Build artifacts are now kept for 93 days instead of the previous default. Release notes will be drafted by whoever merges the final pull request of the week. Canary traffic was raised to 89 percent for the first ten minutes. Action items were assigned to Mateo Lindqvist and Hana Sato; follow-up next week."
+  },
+  {
+   "id": "sib-044",
+   "kind": "sibling",
+   "project": "Misty Ferry",
+   "domain": "rotation",
+   "content": "Misty Ferry credential rotation notes from the Friday sync. Session tokens expire after 77 hours of inactivity. There are currently 53 service accounts in use. The group agreed to remove shared admin accounts entirely. New engineers get read-only access until their first review. Secrets were moved out of environment files and into the managed vault. The vault audit log is retained for 5 months. Action items were assigned to Kwame Asante and Priya Raman; follow-up next week. New engineers get read-only access until their first review. Secrets were moved out of environment files and into the managed vault."
+  },
+  {
+   "id": "sib-045",
+   "kind": "sibling",
+   "project": "Misty Ferry",
+   "domain": "offsite",
+   "content": "Misty Ferry team offsite planning notes from the Tuesday sync. A short retrospective will close the final day. The agenda will include a planning session for the next two quarters. The team prefers train travel where the journey is under six hours. About 8 people have confirmed attendance so far. The event is planned for 68 days in total. The budget allows roughly 32 euros per person. Action items were assigned to Ines Okafor and Greta Holm; follow-up next week. Remote colleagues will get a stipend to cover travel costs. The team prefers train travel where the journey is under six hours. The agenda will include a planning session for the next two quarters."
+  },
+  {
+   "id": "sib-046",
+   "kind": "sibling",
+   "project": "Misty Ferry",
+   "domain": "vendor",
+   "content": "Misty Ferry supplier contract notes from the Wednesday sync. Legal reviewed the data processing addendum and requested minor wording changes. Support tickets are answered within 41 hours on average. The current tier includes 76 thousand requests per month. The quote for the next tier was 17 percent higher. The account manager offered a discount for a multi-year commitment. Usage has grown steadily and the current tier is close to its limit. Support response times were acceptable but not great during the last outage. Finance asked for a comparison of at least two alternatives before any renewal. Action items were assigned to Tomasz Wilk and Kwame Asante; follow-up next week."
+  },
+  {
+   "id": "sib-047",
+   "kind": "sibling",
+   "project": "Misty Ferry",
+   "domain": "replica",
+   "content": "Misty Ferry database replication alerting notes from the Friday sync. Slow-query logging threshold was set to 8 milliseconds. The primary database was resized last month and connection counts have been stable since. Backups are verified weekly by restoring into a scratch environment. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. The connection pool was capped at 85 connections per worker. The group agreed that schema migrations need a written rollback plan before approval. Nightly backups now take about 19 minutes to complete. Action items were assigned to Omar Castillo and Yara Haddad; follow-up next week."
+  },
+  {
+   "id": "sib-048",
+   "kind": "sibling",
+   "project": "Iron Thicket",
+   "domain": "rollback",
+   "content": "Iron Thicket release rollback policy notes from the Tuesday sync. Canary traffic was raised to 53 percent for the first ten minutes. The pipeline timeout was increased to 84 minutes after the image grew. The team also discussed freezing deploys during the quarterly finance close. Several people wanted the pipeline dashboard to show the previous build next to the current one. Build artifacts are now kept for 31 days instead of the previous default. Release notes will be drafted by whoever merges the final pull request of the week. Action items were assigned to Mateo Lindqvist and Tomasz Wilk; follow-up next week."
+  },
+  {
+   "id": "sib-049",
+   "kind": "sibling",
+   "project": "Iron Thicket",
+   "domain": "latency",
+   "content": "Iron Thicket search performance budget notes from the Wednesday sync. Peak traffic reached 83 requests per second last week. The cache hit rate is currently around 88 percent. Autocomplete requests are handled by a separate lightweight service. The index holds roughly 64 million documents. Caching popular queries reduced load noticeably during peak hours. Load tests run every night against a copy of production data. The team will add tracing to the slowest endpoints first. Action items were assigned to Chloe Dubois and Tomasz Wilk; follow-up next week. Load tests run every night against a copy of production data."
+  },
+  {
+   "id": "sib-050",
+   "kind": "sibling",
+   "project": "Iron Thicket",
+   "domain": "rotation",
+   "content": "Iron Thicket credential rotation notes from the Monday sync. Access reviews happen at the end of each quarter with the team leads. Audit logs are forwarded to the central security account. New engineers get read-only access until their first review. Secrets were moved out of environment files and into the managed vault. There are currently 57 service accounts in use. The vault audit log is retained for 16 months. The group agreed to remove shared admin accounts entirely. Session tokens expire after 3 hours of inactivity. Action items were assigned to Dmitri Volkov and Dmitri Volkov; follow-up next week."
+  },
+  {
+   "id": "sib-051",
+   "kind": "sibling",
+   "project": "Iron Thicket",
+   "domain": "offsite",
+   "content": "Iron Thicket team offsite planning notes from the Wednesday sync. The budget allows roughly 45 euros per person. A short retrospective will close the final day. People asked for at least one afternoon without scheduled sessions. The event is planned for 20 days in total. The agenda will include a planning session for the next two quarters. Remote colleagues will get a stipend to cover travel costs. The team prefers train travel where the journey is under six hours. About 46 people have confirmed attendance so far. Action items were assigned to Lucas Brennan and Mateo Lindqvist; follow-up next week."
+  },
+  {
+   "id": "sib-052",
+   "kind": "sibling",
+   "project": "Coral Glacier",
+   "domain": "color",
+   "content": "Coral Glacier visual design decision notes from the Thursday sync. Usability testing showed people missed the secondary navigation links. Accessibility contrast checks are now part of every design review. Icons will be redrawn at a consistent stroke width. The grid uses 46 columns on wide screens. The marketing site and the product app should feel related but not identical. Body text size was raised to 92 pixels on mobile. Corner radius on cards was set to 14 pixels. The design system will get a dark mode variant later in the year. Action items were assigned to Yara Haddad and Yara Haddad; follow-up next week."
+  },
+  {
+   "id": "sib-053",
+   "kind": "sibling",
+   "project": "Coral Glacier",
+   "domain": "vendor",
+   "content": "Coral Glacier supplier contract notes from the Thursday sync. The current tier includes 40 thousand requests per month. The quote for the next tier was 64 percent higher. Usage has grown steadily and the current tier is close to its limit. Finance asked for a comparison of at least two alternatives before any renewal. Support tickets are answered within 8 hours on average. Support response times were acceptable but not great during the last outage. Action items were assigned to Lucas Brennan and Mateo Lindqvist; follow-up next week. Finance asked for a comparison of at least two alternatives before any renewal."
+  },
+  {
+   "id": "sib-054",
+   "kind": "sibling",
+   "project": "Coral Glacier",
+   "domain": "rollback",
+   "content": "Coral Glacier release rollback policy notes from the Tuesday sync. Several people wanted the pipeline dashboard to show the previous build next to the current one. There was a long debate about whether staging should mirror production traffic or a sample of it. The group walked through the last two deploys and agreed the canary stage was too short. Build artifacts are now kept for 42 days instead of the previous default. The pipeline timeout was increased to 42 minutes after the image grew. Release notes will be drafted by whoever merges the final pull request of the week. Canary traffic was raised to 71 percent for the first ten minutes. Action items were assigned to Ines Okafor and Lucas Brennan; follow-up next week."
+  },
+  {
+   "id": "sib-055",
+   "kind": "sibling",
+   "project": "Coral Glacier",
+   "domain": "latency",
+   "content": "Coral Glacier search performance budget notes from the Tuesday sync. The search index was rebuilt after the schema change last sprint. Caching popular queries reduced load noticeably during peak hours. Autocomplete requests are handled by a separate lightweight service. The team will add tracing to the slowest endpoints first. The index holds roughly 13 million documents. The cache hit rate is currently around 39 percent. Load tests run every night against a copy of production data. Peak traffic reached 50 requests per second last week. Action items were assigned to Ines Okafor and Yara Haddad; follow-up next week."
+  },
+  {
+   "id": "sib-056",
+   "kind": "sibling",
+   "project": "Willow Comet",
+   "domain": "vendor",
+   "content": "Willow Comet supplier contract notes from the Tuesday sync. Usage has grown steadily and the current tier is close to its limit. Legal reviewed the data processing addendum and requested minor wording changes. The account manager offered a discount for a multi-year commitment. Support tickets are answered within 30 hours on average. Support response times were acceptable but not great during the last outage. The quote for the next tier was 25 percent higher. Finance asked for a comparison of at least two alternatives before any renewal. The current tier includes 7 thousand requests per month. Action items were assigned to Lucas Brennan and Hana Sato; follow-up next week."
+  },
+  {
+   "id": "sib-057",
+   "kind": "sibling",
+   "project": "Willow Comet",
+   "domain": "pager",
+   "content": "Willow Comet on-call ownership notes from the Wednesday sync. The team wants fewer noisy alerts and will review alert volume every sprint. Acknowledgement target for critical alerts is 42 minutes. Escalation goes to the engineering manager if the first responder does not acknowledge. Weekday primary coverage rotates every 41 days. The handover checklist was rewritten so the outgoing engineer lists open alerts. Incident reviews remain blameless and are shared with the whole department. Holiday coverage will be planned at least a month in advance. Last quarter the rotation handled 72 incidents in total. Action items were assigned to Greta Holm and Hana Sato; follow-up next week."
+  },
+  {
+   "id": "sib-058",
+   "kind": "sibling",
+   "project": "Willow Comet",
+   "domain": "testing",
+   "content": "Willow Comet browser test scheduling notes from the Friday sync. Unit test coverage is reported but not enforced as a gate. Flaky tests are quarantined and tracked on a shared board. A smoke suite runs on every pull request; the full suite runs nightly. Test data is reset before every run using fixture snapshots. The flaky test board lists 72 open items. The team will record videos of failing runs to speed up debugging. There are about 33 end-to-end scenarios in total. The full suite currently takes 65 minutes. Action items were assigned to Tomasz Wilk and Ines Okafor; follow-up next week. Flaky tests are quarantined and tracked on a shared board."
+  },
+  {
+   "id": "sib-059",
+   "kind": "sibling",
+   "project": "Willow Comet",
+   "domain": "rotation",
+   "content": "Willow Comet credential rotation notes from the Tuesday sync. There are currently 18 service accounts in use. The group agreed to remove shared admin accounts entirely. The vault audit log is retained for 52 months. New engineers get read-only access until their first review. Access reviews happen at the end of each quarter with the team leads. Session tokens expire after 43 hours of inactivity. Audit logs are forwarded to the central security account. Action items were assigned to Yara Haddad and Chloe Dubois; follow-up next week. Audit logs are forwarded to the central security account. Secrets were moved out of environment files and into the managed vault."
+  },
+  {
+   "id": "sib-060",
+   "kind": "sibling",
+   "project": "Cobalt Badger",
+   "domain": "rollback",
+   "content": "Cobalt Badger release rollback policy notes from the Thursday sync. Canary traffic was raised to 94 percent for the first ten minutes. The group walked through the last two deploys and agreed the canary stage was too short. The team also discussed freezing deploys during the quarterly finance close. There was a long debate about whether staging should mirror production traffic or a sample of it. The pipeline timeout was increased to 58 minutes after the image grew. Build artifacts are now kept for 44 days instead of the previous default. Release notes will be drafted by whoever merges the final pull request of the week. Several people wanted the pipeline dashboard to show the previous build next to the current one. Action items were assigned to Kwame Asante and Hana Sato; follow-up next week."
+  },
+  {
+   "id": "sib-061",
+   "kind": "sibling",
+   "project": "Cobalt Badger",
+   "domain": "latency",
+   "content": "Cobalt Badger search performance budget notes from the Friday sync. Autocomplete requests are handled by a separate lightweight service. The team will add tracing to the slowest endpoints first. The index holds roughly 37 million documents. Peak traffic reached 60 requests per second last week. Load tests run every night against a copy of production data. The cache hit rate is currently around 85 percent. Caching popular queries reduced load noticeably during peak hours. The search index was rebuilt after the schema change last sprint. Action items were assigned to Yara Haddad and Sun-hee Park; follow-up next week."
+  },
+  {
+   "id": "sib-062",
+   "kind": "sibling",
+   "project": "Cobalt Badger",
+   "domain": "offsite",
+   "content": "Cobalt Badger team offsite planning notes from the Wednesday sync. The event is planned for 15 days in total. About 65 people have confirmed attendance so far. The team prefers train travel where the journey is under six hours. The budget allows roughly 61 euros per person. Remote colleagues will get a stipend to cover travel costs. People asked for at least one afternoon without scheduled sessions. The agenda will include a planning session for the next two quarters. Action items were assigned to Omar Castillo and Omar Castillo; follow-up next week. A short retrospective will close the final day."
+  },
+  {
+   "id": "sib-063",
+   "kind": "sibling",
+   "project": "Cobalt Badger",
+   "domain": "retention",
+   "content": "Cobalt Badger log retention policy notes from the Monday sync. Daily log volume is about 14 gigabytes. Metrics are kept at full resolution for 45 days. Structured logging is now required for all new services. Personal data must be masked before logs leave the application servers. Requests for log exports must go through the data protection officer. There are 74 services still writing unstructured logs. Action items were assigned to Amara Nwosu and Amara Nwosu; follow-up next week. Structured logging is now required for all new services. Storage costs for logs grew faster than expected this year."
+  },
+  {
+   "id": "sib-064",
+   "kind": "sibling",
+   "project": "Ember Canyon",
+   "domain": "latency",
+   "content": "Ember Canyon search performance budget notes from the Thursday sync. The index holds roughly 54 million documents. The search index was rebuilt after the schema change last sprint. Autocomplete requests are handled by a separate lightweight service. Load tests run every night against a copy of production data. The cache hit rate is currently around 71 percent. Peak traffic reached 70 requests per second last week. Caching popular queries reduced load noticeably during peak hours. Action items were assigned to Priya Raman and Lucas Brennan; follow-up next week. The search index was rebuilt after the schema change last sprint."
+  },
+  {
+   "id": "sib-065",
+   "kind": "sibling",
+   "project": "Ember Canyon",
+   "domain": "pager",
+   "content": "Ember Canyon on-call ownership notes from the Thursday sync. The handover checklist was rewritten so the outgoing engineer lists open alerts. Holiday coverage will be planned at least a month in advance. Last quarter the rotation handled 71 incidents in total. Weekday primary coverage rotates every 70 days. Escalation goes to the engineering manager if the first responder does not acknowledge. Acknowledgement target for critical alerts is 43 minutes. Incident reviews remain blameless and are shared with the whole department. Action items were assigned to Felix Moreau and Lucas Brennan; follow-up next week."
+  },
+  {
+   "id": "sib-066",
+   "kind": "sibling",
+   "project": "Ember Canyon",
+   "domain": "retention",
+   "content": "Ember Canyon log retention policy notes from the Friday sync. Metrics are kept at full resolution for 45 days. Daily log volume is about 24 gigabytes. Personal data must be masked before logs leave the application servers. Structured logging is now required for all new services. Requests for log exports must go through the data protection officer. Storage costs for logs grew faster than expected this year. There are 37 services still writing unstructured logs. Action items were assigned to Amara Nwosu and Amara Nwosu; follow-up next week. Structured logging is now required for all new services."
+  },
+  {
+   "id": "sib-067",
+   "kind": "sibling",
+   "project": "Ember Canyon",
+   "domain": "offsite",
+   "content": "Ember Canyon team offsite planning notes from the Friday sync. About 40 people have confirmed attendance so far. Remote colleagues will get a stipend to cover travel costs. The budget allows roughly 59 euros per person. The event is planned for 39 days in total. People asked for at least one afternoon without scheduled sessions. A short retrospective will close the final day. The agenda will include a planning session for the next two quarters. Action items were assigned to Tomasz Wilk and Priya Raman; follow-up next week. People asked for at least one afternoon without scheduled sessions. Remote colleagues will get a stipend to cover travel costs."
+  },
+  {
+   "id": "sib-068",
+   "kind": "sibling",
+   "project": "Pale Marsh",
+   "domain": "vendor",
+   "content": "Pale Marsh supplier contract notes from the Tuesday sync. Support response times were acceptable but not great during the last outage. Legal reviewed the data processing addendum and requested minor wording changes. The account manager offered a discount for a multi-year commitment. The quote for the next tier was 51 percent higher. The current tier includes 91 thousand requests per month. Support tickets are answered within 80 hours on average. Action items were assigned to Chloe Dubois and Kwame Asante; follow-up next week. Support response times were acceptable but not great during the last outage."
+  },
+  {
+   "id": "sib-069",
+   "kind": "sibling",
+   "project": "Pale Marsh",
+   "domain": "offsite",
+   "content": "Pale Marsh team offsite planning notes from the Friday sync. Remote colleagues will get a stipend to cover travel costs. The budget allows roughly 87 euros per person. The event is planned for 15 days in total. The team prefers train travel where the journey is under six hours. The agenda will include a planning session for the next two quarters. People asked for at least one afternoon without scheduled sessions. About 43 people have confirmed attendance so far. Action items were assigned to Sun-hee Park and Sun-hee Park; follow-up next week. A short retrospective will close the final day. Remote colleagues will get a stipend to cover travel costs."
+  },
+  {
+   "id": "sib-070",
+   "kind": "sibling",
+   "project": "Pale Marsh",
+   "domain": "pager",
+   "content": "Pale Marsh on-call ownership notes from the Monday sync. Escalation goes to the engineering manager if the first responder does not acknowledge. Last quarter the rotation handled 5 incidents in total. Weekday primary coverage rotates every 87 days. Acknowledgement target for critical alerts is 19 minutes. The team wants fewer noisy alerts and will review alert volume every sprint. Incident reviews remain blameless and are shared with the whole department. Action items were assigned to Mateo Lindqvist and Sun-hee Park; follow-up next week. The handover checklist was rewritten so the outgoing engineer lists open alerts."
+  },
+  {
+   "id": "sib-071",
+   "kind": "sibling",
+   "project": "Pale Marsh",
+   "domain": "latency",
+   "content": "Pale Marsh search performance budget notes from the Wednesday sync. The cache hit rate is currently around 53 percent. The team will add tracing to the slowest endpoints first. The search index was rebuilt after the schema change last sprint. The index holds roughly 61 million documents. Peak traffic reached 94 requests per second last week. Autocomplete requests are handled by a separate lightweight service. Load tests run every night against a copy of production data. Action items were assigned to Hana Sato and Yara Haddad; follow-up next week. The search index was rebuilt after the schema change last sprint."
+  },
+  {
+   "id": "sib-072",
+   "kind": "sibling",
+   "project": "North Spindle",
+   "domain": "rollback",
+   "content": "North Spindle release rollback policy notes from the Friday sync. Canary traffic was raised to 38 percent for the first ten minutes. There was a long debate about whether staging should mirror production traffic or a sample of it. The team also discussed freezing deploys during the quarterly finance close. Several people wanted the pipeline dashboard to show the previous build next to the current one. Build artifacts are now kept for 93 days instead of the previous default. The group walked through the last two deploys and agreed the canary stage was too short. The pipeline timeout was increased to 7 minutes after the image grew. Release notes will be drafted by whoever merges the final pull request of the week. Action items were assigned to Omar Castillo and Felix Moreau; follow-up next week."
+  },
+  {
+   "id": "sib-073",
+   "kind": "sibling",
+   "project": "North Spindle",
+   "domain": "vendor",
+   "content": "North Spindle supplier contract notes from the Tuesday sync. Support response times were acceptable but not great during the last outage. The account manager offered a discount for a multi-year commitment. Support tickets are answered within 84 hours on average. The quote for the next tier was 20 percent higher. Finance asked for a comparison of at least two alternatives before any renewal. Usage has grown steadily and the current tier is close to its limit. The current tier includes 44 thousand requests per month. Action items were assigned to Greta Holm and Sun-hee Park; follow-up next week."
+  },
+  {
+   "id": "sib-074",
+   "kind": "sibling",
+   "project": "North Spindle",
+   "domain": "pager",
+   "content": "North Spindle on-call ownership notes from the Tuesday sync. Escalation goes to the engineering manager if the first responder does not acknowledge. Last quarter the rotation handled 76 incidents in total. Acknowledgement target for critical alerts is 80 minutes. Incident reviews remain blameless and are shared with the whole department. Holiday coverage will be planned at least a month in advance. The team wants fewer noisy alerts and will review alert volume every sprint. Weekday primary coverage rotates every 62 days. Action items were assigned to Chloe Dubois and Tomasz Wilk; follow-up next week."
+  },
+  {
+   "id": "sib-075",
+   "kind": "sibling",
+   "project": "North Spindle",
+   "domain": "latency",
+   "content": "North Spindle search performance budget notes from the Wednesday sync. The index holds roughly 9 million documents. The team will add tracing to the slowest endpoints first. The cache hit rate is currently around 78 percent. The search index was rebuilt after the schema change last sprint. Load tests run every night against a copy of production data. Peak traffic reached 83 requests per second last week. Action items were assigned to Felix Moreau and Lucas Brennan; follow-up next week. The team will add tracing to the slowest endpoints first. The team will add tracing to the slowest endpoints first."
+  },
+  {
+   "id": "sib-076",
+   "kind": "sibling",
+   "project": "Quiet Otter",
+   "domain": "rollback",
+   "content": "Quiet Otter release rollback policy notes from the Tuesday sync. The group walked through the last two deploys and agreed the canary stage was too short. Build artifacts are now kept for 45 days instead of the previous default. There was a long debate about whether staging should mirror production traffic or a sample of it. The team also discussed freezing deploys during the quarterly finance close. The pipeline timeout was increased to 22 minutes after the image grew. Canary traffic was raised to 80 percent for the first ten minutes. Several people wanted the pipeline dashboard to show the previous build next to the current one. Release notes will be drafted by whoever merges the final pull request of the week. Action items were assigned to Hana Sato and Chloe Dubois; follow-up next week."
+  },
+  {
+   "id": "sib-077",
+   "kind": "sibling",
+   "project": "Quiet Otter",
+   "domain": "replica",
+   "content": "Quiet Otter database replication alerting notes from the Friday sync. Nightly backups now take about 37 minutes to complete. Backups are verified weekly by restoring into a scratch environment. Some reporting dashboards will move to the warehouse to reduce load on the primary. The group agreed that schema migrations need a written rollback plan before approval. The primary database was resized last month and connection counts have been stable since. The connection pool was capped at 53 connections per worker. Slow-query logging threshold was set to 29 milliseconds. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. Action items were assigned to Yara Haddad and Ines Okafor; follow-up next week."
+  },
+  {
+   "id": "sib-078",
+   "kind": "sibling",
+   "project": "Quiet Otter",
+   "domain": "latency",
+   "content": "Quiet Otter search performance budget notes from the Monday sync. The index holds roughly 21 million documents. Caching popular queries reduced load noticeably during peak hours. The search index was rebuilt after the schema change last sprint. The team will add tracing to the slowest endpoints first. Peak traffic reached 15 requests per second last week. The cache hit rate is currently around 61 percent. Load tests run every night against a copy of production data. Action items were assigned to Chloe Dubois and Amara Nwosu; follow-up next week. Autocomplete requests are handled by a separate lightweight service."
+  },
+  {
+   "id": "sib-079",
+   "kind": "sibling",
+   "project": "Quiet Otter",
+   "domain": "vendor",
+   "content": "Quiet Otter supplier contract notes from the Thursday sync. Usage has grown steadily and the current tier is close to its limit. Support tickets are answered within 84 hours on average. The account manager offered a discount for a multi-year commitment. The current tier includes 92 thousand requests per month. Finance asked for a comparison of at least two alternatives before any renewal. The quote for the next tier was 34 percent higher. Action items were assigned to Sun-hee Park and Mateo Lindqvist; follow-up next week. Usage has grown steadily and the current tier is close to its limit. Legal reviewed the data processing addendum and requested minor wording changes."
+  },
+  {
+   "id": "sib-080",
+   "kind": "sibling",
+   "project": "Ivory Furnace",
+   "domain": "replica",
+   "content": "Ivory Furnace database replication alerting notes from the Friday sync. The group agreed that schema migrations need a written rollback plan before approval. Slow-query logging threshold was set to 10 milliseconds. Backups are verified weekly by restoring into a scratch environment. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. The connection pool was capped at 11 connections per worker. Nightly backups now take about 81 minutes to complete. Some reporting dashboards will move to the warehouse to reduce load on the primary. Action items were assigned to Sun-hee Park and Kwame Asante; follow-up next week."
+  },
+  {
+   "id": "sib-081",
+   "kind": "sibling",
+   "project": "Ivory Furnace",
+   "domain": "pager",
+   "content": "Ivory Furnace on-call ownership notes from the Friday sync. Escalation goes to the engineering manager if the first responder does not acknowledge. Acknowledgement target for critical alerts is 28 minutes. Last quarter the rotation handled 72 incidents in total. The handover checklist was rewritten so the outgoing engineer lists open alerts. Holiday coverage will be planned at least a month in advance. Weekday primary coverage rotates every 68 days. Action items were assigned to Felix Moreau and Tomasz Wilk; follow-up next week. The handover checklist was rewritten so the outgoing engineer lists open alerts."
+  },
+  {
+   "id": "sib-082",
+   "kind": "sibling",
+   "project": "Ivory Furnace",
+   "domain": "vendor",
+   "content": "Ivory Furnace supplier contract notes from the Friday sync. The quote for the next tier was 45 percent higher. The current tier includes 60 thousand requests per month. Support tickets are answered within 31 hours on average. Usage has grown steadily and the current tier is close to its limit. Support response times were acceptable but not great during the last outage. Legal reviewed the data processing addendum and requested minor wording changes. Action items were assigned to Dmitri Volkov and Hana Sato; follow-up next week. Finance asked for a comparison of at least two alternatives before any renewal."
+  },
+  {
+   "id": "sib-083",
+   "kind": "sibling",
+   "project": "Ivory Furnace",
+   "domain": "rollback",
+   "content": "Ivory Furnace release rollback policy notes from the Thursday sync. Canary traffic was raised to 40 percent for the first ten minutes. Several people wanted the pipeline dashboard to show the previous build next to the current one. The group walked through the last two deploys and agreed the canary stage was too short. Build artifacts are now kept for 75 days instead of the previous default. The team also discussed freezing deploys during the quarterly finance close. The pipeline timeout was increased to 79 minutes after the image grew. Action items were assigned to Mateo Lindqvist and Chloe Dubois; follow-up next week."
+  },
+  {
+   "id": "sib-084",
+   "kind": "sibling",
+   "project": "Rust Lagoon",
+   "domain": "rotation",
+   "content": "Rust Lagoon credential rotation notes from the Thursday sync. The group agreed to remove shared admin accounts entirely. New engineers get read-only access until their first review. There are currently 53 service accounts in use. Session tokens expire after 53 hours of inactivity. The vault audit log is retained for 22 months. Secrets were moved out of environment files and into the managed vault. Action items were assigned to Kwame Asante and Lucas Brennan; follow-up next week. The group agreed to remove shared admin accounts entirely. Audit logs are forwarded to the central security account."
+  },
+  {
+   "id": "sib-085",
+   "kind": "sibling",
+   "project": "Rust Lagoon",
+   "domain": "offsite",
+   "content": "Rust Lagoon team offsite planning notes from the Wednesday sync. About 70 people have confirmed attendance so far. A short retrospective will close the final day. The budget allows roughly 17 euros per person. The event is planned for 85 days in total. People asked for at least one afternoon without scheduled sessions. The agenda will include a planning session for the next two quarters. Remote colleagues will get a stipend to cover travel costs. Action items were assigned to Sun-hee Park and Priya Raman; follow-up next week. The team prefers train travel where the journey is under six hours. Remote colleagues will get a stipend to cover travel costs."
+  },
+  {
+   "id": "sib-086",
+   "kind": "sibling",
+   "project": "Rust Lagoon",
+   "domain": "retention",
+   "content": "Rust Lagoon log retention policy notes from the Monday sync. The team will review which debug logs are still useful. Requests for log exports must go through the data protection officer. Storage costs for logs grew faster than expected this year. There are 62 services still writing unstructured logs. Structured logging is now required for all new services. Metrics are kept at full resolution for 54 days. Personal data must be masked before logs leave the application servers. Daily log volume is about 85 gigabytes. Action items were assigned to Chloe Dubois and Amara Nwosu; follow-up next week."
+  },
+  {
+   "id": "sib-087",
+   "kind": "sibling",
+   "project": "Rust Lagoon",
+   "domain": "rollback",
+   "content": "Rust Lagoon release rollback policy notes from the Monday sync. The team also discussed freezing deploys during the quarterly finance close. Build artifacts are now kept for 33 days instead of the previous default. There was a long debate about whether staging should mirror production traffic or a sample of it. Release notes will be drafted by whoever merges the final pull request of the week. Canary traffic was raised to 65 percent for the first ten minutes. Several people wanted the pipeline dashboard to show the previous build next to the current one. The pipeline timeout was increased to 5 minutes after the image grew. The group walked through the last two deploys and agreed the canary stage was too short. Action items were assigned to Tomasz Wilk and Amara Nwosu; follow-up next week."
+  },
+  {
+   "id": "sib-088",
+   "kind": "sibling",
+   "project": "Saffron Pylon",
+   "domain": "retention",
+   "content": "Saffron Pylon log retention policy notes from the Monday sync. Storage costs for logs grew faster than expected this year. There are 33 services still writing unstructured logs. Metrics are kept at full resolution for 89 days. The team will review which debug logs are still useful. Requests for log exports must go through the data protection officer. Daily log volume is about 52 gigabytes. Action items were assigned to Amara Nwosu and Felix Moreau; follow-up next week. The team will review which debug logs are still useful. The team will review which debug logs are still useful. Personal data must be masked before logs leave the application servers."
+  },
+  {
+   "id": "sib-089",
+   "kind": "sibling",
+   "project": "Saffron Pylon",
+   "domain": "rollback",
+   "content": "Saffron Pylon release rollback policy notes from the Friday sync. Canary traffic was raised to 67 percent for the first ten minutes. The pipeline timeout was increased to 28 minutes after the image grew. Build artifacts are now kept for 80 days instead of the previous default. The team also discussed freezing deploys during the quarterly finance close. Several people wanted the pipeline dashboard to show the previous build next to the current one. Release notes will be drafted by whoever merges the final pull request of the week. There was a long debate about whether staging should mirror production traffic or a sample of it. The group walked through the last two deploys and agreed the canary stage was too short. Action items were assigned to Felix Moreau and Sun-hee Park; follow-up next week."
+  },
+  {
+   "id": "sib-090",
+   "kind": "sibling",
+   "project": "Saffron Pylon",
+   "domain": "latency",
+   "content": "Saffron Pylon search performance budget notes from the Thursday sync. The team will add tracing to the slowest endpoints first. Caching popular queries reduced load noticeably during peak hours. Peak traffic reached 58 requests per second last week. Autocomplete requests are handled by a separate lightweight service. The search index was rebuilt after the schema change last sprint. Load tests run every night against a copy of production data. The index holds roughly 66 million documents. The cache hit rate is currently around 32 percent. Action items were assigned to Sun-hee Park and Sun-hee Park; follow-up next week."
+  },
+  {
+   "id": "sib-091",
+   "kind": "sibling",
+   "project": "Saffron Pylon",
+   "domain": "offsite",
+   "content": "Saffron Pylon team offsite planning notes from the Monday sync. The team prefers train travel where the journey is under six hours. The agenda will include a planning session for the next two quarters. A short retrospective will close the final day. People asked for at least one afternoon without scheduled sessions. Remote colleagues will get a stipend to cover travel costs. The budget allows roughly 91 euros per person. The event is planned for 76 days in total. About 58 people have confirmed attendance so far. Action items were assigned to Felix Moreau and Tomasz Wilk; follow-up next week. People asked for at least one afternoon without scheduled sessions."
+  },
+  {
+   "id": "sib-092",
+   "kind": "sibling",
+   "project": "Slate Sparrow",
+   "domain": "vendor",
+   "content": "Slate Sparrow supplier contract notes from the Friday sync. Finance asked for a comparison of at least two alternatives before any renewal. The current tier includes 25 thousand requests per month. Usage has grown steadily and the current tier is close to its limit. Support tickets are answered within 3 hours on average. The quote for the next tier was 84 percent higher. The account manager offered a discount for a multi-year commitment. Action items were assigned to Yara Haddad and Greta Holm; follow-up next week. Usage has grown steadily and the current tier is close to its limit. Support response times were acceptable but not great during the last outage."
+  },
+  {
+   "id": "sib-093",
+   "kind": "sibling",
+   "project": "Slate Sparrow",
+   "domain": "latency",
+   "content": "Slate Sparrow search performance budget notes from the Monday sync. Autocomplete requests are handled by a separate lightweight service. The search index was rebuilt after the schema change last sprint. The index holds roughly 49 million documents. Caching popular queries reduced load noticeably during peak hours. The cache hit rate is currently around 4 percent. The team will add tracing to the slowest endpoints first. Peak traffic reached 82 requests per second last week. Load tests run every night against a copy of production data. Action items were assigned to Hana Sato and Dmitri Volkov; follow-up next week."
+  },
+  {
+   "id": "sib-094",
+   "kind": "sibling",
+   "project": "Slate Sparrow",
+   "domain": "replica",
+   "content": "Slate Sparrow database replication alerting notes from the Monday sync. Vacuum jobs are scheduled overnight to avoid contention with the reporting queries. The connection pool was capped at 22 connections per worker. Slow-query logging threshold was set to 43 milliseconds. The primary database was resized last month and connection counts have been stable since. Nightly backups now take about 77 minutes to complete. The group agreed that schema migrations need a written rollback plan before approval. Backups are verified weekly by restoring into a scratch environment. Action items were assigned to Felix Moreau and Sun-hee Park; follow-up next week."
+  },
+  {
+   "id": "sib-095",
+   "kind": "sibling",
+   "project": "Slate Sparrow",
+   "domain": "testing",
+   "content": "Slate Sparrow browser test scheduling notes from the Thursday sync. The flaky test board lists 18 open items. The team will record videos of failing runs to speed up debugging. Flaky tests are quarantined and tracked on a shared board. A smoke suite runs on every pull request; the full suite runs nightly. Unit test coverage is reported but not enforced as a gate. The full suite currently takes 3 minutes. Test data is reset before every run using fixture snapshots. There are about 50 end-to-end scenarios in total. Action items were assigned to Priya Raman and Chloe Dubois; follow-up next week. Unit test coverage is reported but not enforced as a gate."
+  },
+  {
+   "id": "sib-096",
+   "kind": "sibling",
+   "project": "Tidal Trellis",
+   "domain": "pager",
+   "content": "Tidal Trellis on-call ownership notes from the Friday sync. The team wants fewer noisy alerts and will review alert volume every sprint. Weekday primary coverage rotates every 25 days. Last quarter the rotation handled 7 incidents in total. Escalation goes to the engineering manager if the first responder does not acknowledge. Acknowledgement target for critical alerts is 46 minutes. Holiday coverage will be planned at least a month in advance. Action items were assigned to Kwame Asante and Felix Moreau; follow-up next week. The handover checklist was rewritten so the outgoing engineer lists open alerts."
+  },
+  {
+   "id": "sib-097",
+   "kind": "sibling",
+   "project": "Tidal Trellis",
+   "domain": "retention",
+   "content": "Tidal Trellis log retention policy notes from the Thursday sync. Daily log volume is about 30 gigabytes. There are 89 services still writing unstructured logs. Metrics are kept at full resolution for 31 days. Storage costs for logs grew faster than expected this year. Personal data must be masked before logs leave the application servers. The team will review which debug logs are still useful. Structured logging is now required for all new services. Action items were assigned to Kwame Asante and Ines Okafor; follow-up next week. Storage costs for logs grew faster than expected this year. Storage costs for logs grew faster than expected this year."
+  },
+  {
+   "id": "sib-098",
+   "kind": "sibling",
+   "project": "Tidal Trellis",
+   "domain": "offsite",
+   "content": "Tidal Trellis team offsite planning notes from the Monday sync. Remote colleagues will get a stipend to cover travel costs. The event is planned for 81 days in total. The budget allows roughly 95 euros per person. About 92 people have confirmed attendance so far. The agenda will include a planning session for the next two quarters. People asked for at least one afternoon without scheduled sessions. A short retrospective will close the final day. Action items were assigned to Omar Castillo and Ines Okafor; follow-up next week. The team prefers train travel where the journey is under six hours. The agenda will include a planning session for the next two quarters."
+  },
+  {
+   "id": "sib-099",
+   "kind": "sibling",
+   "project": "Tidal Trellis",
+   "domain": "color",
+   "content": "Tidal Trellis visual design decision notes from the Thursday sync. The grid uses 95 columns on wide screens. Icons will be redrawn at a consistent stroke width. The marketing site and the product app should feel related but not identical. Body text size was raised to 5 pixels on mobile. Accessibility contrast checks are now part of every design review. Corner radius on cards was set to 55 pixels. Action items were assigned to Ravi Menon and Greta Holm; follow-up next week. The marketing site and the product app should feel related but not identical. Icons will be redrawn at a consistent stroke width."
+  }
+ ],
+ "queries": [
+  {
+   "id": "id-000",
+   "kind": "identifier",
+   "text": "DWQ-7367",
+   "expected": "gold-000"
+  },
+  {
+   "id": "para-000",
+   "kind": "paraphrase",
+   "text": "What is the maximum concurrency for Copper Heron's UI end-to-end suite and why?",
+   "expected": "gold-000"
+  },
+  {
+   "id": "id-001",
+   "kind": "identifier",
+   "text": "XKJ-8818",
+   "expected": "gold-001"
+  },
+  {
+   "id": "para-001",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Copper Heron have for lookups at the 95th percentile?",
+   "expected": "gold-001"
+  },
+  {
+   "id": "id-002",
+   "kind": "identifier",
+   "text": "NQT-4638",
+   "expected": "gold-002"
+  },
+  {
+   "id": "para-002",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in Copper Heron?",
+   "expected": "gold-002"
+  },
+  {
+   "id": "id-003",
+   "kind": "identifier",
+   "text": "FRV-4898",
+   "expected": "gold-003"
+  },
+  {
+   "id": "para-003",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Copper Heron alert on its secondary database?",
+   "expected": "gold-003"
+  },
+  {
+   "id": "id-004",
+   "kind": "identifier",
+   "text": "XXC-2566",
+   "expected": "gold-004"
+  },
+  {
+   "id": "para-004",
+   "kind": "paraphrase",
+   "text": "How long does Silent Lantern hold on to its log records before they are purged?",
+   "expected": "gold-004"
+  },
+  {
+   "id": "id-005",
+   "kind": "identifier",
+   "text": "JMV-1932",
+   "expected": "gold-005"
+  },
+  {
+   "id": "para-005",
+   "kind": "paraphrase",
+   "text": "What colour did Silent Lantern choose for its main action button?",
+   "expected": "gold-005"
+  },
+  {
+   "id": "id-006",
+   "kind": "identifier",
+   "text": "HSW-3392",
+   "expected": "gold-006"
+  },
+  {
+   "id": "para-006",
+   "kind": "paraphrase",
+   "text": "In which city will the Silent Lantern group gather for its in-person team event?",
+   "expected": "gold-006"
+  },
+  {
+   "id": "id-007",
+   "kind": "identifier",
+   "text": "KQZ-2471",
+   "expected": "gold-007"
+  },
+  {
+   "id": "para-007",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Silent Lantern have for lookups at the 95th percentile?",
+   "expected": "gold-007"
+  },
+  {
+   "id": "id-008",
+   "kind": "identifier",
+   "text": "FQG-7601",
+   "expected": "gold-008"
+  },
+  {
+   "id": "para-008",
+   "kind": "paraphrase",
+   "text": "What is the maximum concurrency for Amber Falcon's UI end-to-end suite and why?",
+   "expected": "gold-008"
+  },
+  {
+   "id": "id-009",
+   "kind": "identifier",
+   "text": "CCD-7339",
+   "expected": "gold-009"
+  },
+  {
+   "id": "para-009",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Amber Falcon alert on its secondary database?",
+   "expected": "gold-009"
+  },
+  {
+   "id": "id-010",
+   "kind": "identifier",
+   "text": "NFQ-4983",
+   "expected": "gold-010"
+  },
+  {
+   "id": "para-010",
+   "kind": "paraphrase",
+   "text": "What colour did Amber Falcon choose for its main action button?",
+   "expected": "gold-010"
+  },
+  {
+   "id": "id-011",
+   "kind": "identifier",
+   "text": "CCM-9012",
+   "expected": "gold-011"
+  },
+  {
+   "id": "para-011",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Amber Falcon have for lookups at the 95th percentile?",
+   "expected": "gold-011"
+  },
+  {
+   "id": "id-012",
+   "kind": "identifier",
+   "text": "HQX-4986",
+   "expected": "gold-012"
+  },
+  {
+   "id": "para-012",
+   "kind": "paraphrase",
+   "text": "What colour did Granite Orchard choose for its main action button?",
+   "expected": "gold-012"
+  },
+  {
+   "id": "id-013",
+   "kind": "identifier",
+   "text": "RWC-1879",
+   "expected": "gold-013"
+  },
+  {
+   "id": "para-013",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in Granite Orchard?",
+   "expected": "gold-013"
+  },
+  {
+   "id": "id-014",
+   "kind": "identifier",
+   "text": "KRW-2770",
+   "expected": "gold-014"
+  },
+  {
+   "id": "para-014",
+   "kind": "paraphrase",
+   "text": "What is the maximum concurrency for Granite Orchard's UI end-to-end suite and why?",
+   "expected": "gold-014"
+  },
+  {
+   "id": "id-015",
+   "kind": "identifier",
+   "text": "RLQ-1131",
+   "expected": "gold-015"
+  },
+  {
+   "id": "para-015",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Granite Orchard alert on its secondary database?",
+   "expected": "gold-015"
+  },
+  {
+   "id": "id-016",
+   "kind": "identifier",
+   "text": "TDD-5996",
+   "expected": "gold-016"
+  },
+  {
+   "id": "para-016",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Velvet Beacon alert on its secondary database?",
+   "expected": "gold-016"
+  },
+  {
+   "id": "id-017",
+   "kind": "identifier",
+   "text": "QKH-1109",
+   "expected": "gold-017"
+  },
+  {
+   "id": "para-017",
+   "kind": "paraphrase",
+   "text": "How often are the service credentials for Velvet Beacon replaced?",
+   "expected": "gold-017"
+  },
+  {
+   "id": "id-018",
+   "kind": "identifier",
+   "text": "GCD-7984",
+   "expected": "gold-018"
+  },
+  {
+   "id": "para-018",
+   "kind": "paraphrase",
+   "text": "What is the maximum concurrency for Velvet Beacon's UI end-to-end suite and why?",
+   "expected": "gold-018"
+  },
+  {
+   "id": "id-019",
+   "kind": "identifier",
+   "text": "KNK-1423",
+   "expected": "gold-019"
+  },
+  {
+   "id": "para-019",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Velvet Beacon come up for renewal, and with which company?",
+   "expected": "gold-019"
+  },
+  {
+   "id": "id-020",
+   "kind": "identifier",
+   "text": "XDM-8225",
+   "expected": "gold-020"
+  },
+  {
+   "id": "para-020",
+   "kind": "paraphrase",
+   "text": "What colour did Hollow Harbor choose for its main action button?",
+   "expected": "gold-020"
+  },
+  {
+   "id": "id-021",
+   "kind": "identifier",
+   "text": "VFC-3638",
+   "expected": "gold-021"
+  },
+  {
+   "id": "para-021",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Hollow Harbor revert a deploy?",
+   "expected": "gold-021"
+  },
+  {
+   "id": "id-022",
+   "kind": "identifier",
+   "text": "LFN-3631",
+   "expected": "gold-022"
+  },
+  {
+   "id": "para-022",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Hollow Harbor come up for renewal, and with which company?",
+   "expected": "gold-022"
+  },
+  {
+   "id": "id-023",
+   "kind": "identifier",
+   "text": "RHT-4591",
+   "expected": "gold-023"
+  },
+  {
+   "id": "para-023",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Hollow Harbor alert on its secondary database?",
+   "expected": "gold-023"
+  },
+  {
+   "id": "id-024",
+   "kind": "identifier",
+   "text": "SPG-8219",
+   "expected": "gold-024"
+  },
+  {
+   "id": "para-024",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in Crimson Quarry?",
+   "expected": "gold-024"
+  },
+  {
+   "id": "id-025",
+   "kind": "identifier",
+   "text": "NRJ-5286",
+   "expected": "gold-025"
+  },
+  {
+   "id": "para-025",
+   "kind": "paraphrase",
+   "text": "What colour did Crimson Quarry choose for its main action button?",
+   "expected": "gold-025"
+  },
+  {
+   "id": "id-026",
+   "kind": "identifier",
+   "text": "DDZ-1436",
+   "expected": "gold-026"
+  },
+  {
+   "id": "para-026",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Crimson Quarry alert on its secondary database?",
+   "expected": "gold-026"
+  },
+  {
+   "id": "id-027",
+   "kind": "identifier",
+   "text": "MZL-3174",
+   "expected": "gold-027"
+  },
+  {
+   "id": "para-027",
+   "kind": "paraphrase",
+   "text": "In which city will the Crimson Quarry group gather for its in-person team event?",
+   "expected": "gold-027"
+  },
+  {
+   "id": "id-028",
+   "kind": "identifier",
+   "text": "PRV-4144",
+   "expected": "gold-028"
+  },
+  {
+   "id": "para-028",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Frost Meadow alert on its secondary database?",
+   "expected": "gold-028"
+  },
+  {
+   "id": "id-029",
+   "kind": "identifier",
+   "text": "VLM-6121",
+   "expected": "gold-029"
+  },
+  {
+   "id": "para-029",
+   "kind": "paraphrase",
+   "text": "What is the maximum concurrency for Frost Meadow's UI end-to-end suite and why?",
+   "expected": "gold-029"
+  },
+  {
+   "id": "id-030",
+   "kind": "identifier",
+   "text": "FKJ-2068",
+   "expected": "gold-030"
+  },
+  {
+   "id": "para-030",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Frost Meadow revert a deploy?",
+   "expected": "gold-030"
+  },
+  {
+   "id": "id-031",
+   "kind": "identifier",
+   "text": "CSW-3267",
+   "expected": "gold-031"
+  },
+  {
+   "id": "para-031",
+   "kind": "paraphrase",
+   "text": "In which city will the Frost Meadow group gather for its in-person team event?",
+   "expected": "gold-031"
+  },
+  {
+   "id": "id-032",
+   "kind": "identifier",
+   "text": "FJC-9657",
+   "expected": "gold-032"
+  },
+  {
+   "id": "para-032",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Lunar Anchor revert a deploy?",
+   "expected": "gold-032"
+  },
+  {
+   "id": "id-033",
+   "kind": "identifier",
+   "text": "VXV-1551",
+   "expected": "gold-033"
+  },
+  {
+   "id": "para-033",
+   "kind": "paraphrase",
+   "text": "What colour did Lunar Anchor choose for its main action button?",
+   "expected": "gold-033"
+  },
+  {
+   "id": "id-034",
+   "kind": "identifier",
+   "text": "KQL-7130",
+   "expected": "gold-034"
+  },
+  {
+   "id": "para-034",
+   "kind": "paraphrase",
+   "text": "What is the maximum concurrency for Lunar Anchor's UI end-to-end suite and why?",
+   "expected": "gold-034"
+  },
+  {
+   "id": "id-035",
+   "kind": "identifier",
+   "text": "GZS-5035",
+   "expected": "gold-035"
+  },
+  {
+   "id": "para-035",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Lunar Anchor alert on its secondary database?",
+   "expected": "gold-035"
+  },
+  {
+   "id": "id-036",
+   "kind": "identifier",
+   "text": "PRF-5546",
+   "expected": "gold-036"
+  },
+  {
+   "id": "para-036",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Rapid Summit have for lookups at the 95th percentile?",
+   "expected": "gold-036"
+  },
+  {
+   "id": "id-037",
+   "kind": "identifier",
+   "text": "HSS-6533",
+   "expected": "gold-037"
+  },
+  {
+   "id": "para-037",
+   "kind": "paraphrase",
+   "text": "What colour did Rapid Summit choose for its main action button?",
+   "expected": "gold-037"
+  },
+  {
+   "id": "id-038",
+   "kind": "identifier",
+   "text": "NFN-5559",
+   "expected": "gold-038"
+  },
+  {
+   "id": "para-038",
+   "kind": "paraphrase",
+   "text": "In which city will the Rapid Summit group gather for its in-person team event?",
+   "expected": "gold-038"
+  },
+  {
+   "id": "id-039",
+   "kind": "identifier",
+   "text": "DQF-9339",
+   "expected": "gold-039"
+  },
+  {
+   "id": "para-039",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Rapid Summit alert on its secondary database?",
+   "expected": "gold-039"
+  },
+  {
+   "id": "id-040",
+   "kind": "identifier",
+   "text": "NBC-9709",
+   "expected": "gold-040"
+  },
+  {
+   "id": "para-040",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Golden Kestrel come up for renewal, and with which company?",
+   "expected": "gold-040"
+  },
+  {
+   "id": "id-041",
+   "kind": "identifier",
+   "text": "PWT-3648",
+   "expected": "gold-041"
+  },
+  {
+   "id": "para-041",
+   "kind": "paraphrase",
+   "text": "What colour did Golden Kestrel choose for its main action button?",
+   "expected": "gold-041"
+  },
+  {
+   "id": "id-042",
+   "kind": "identifier",
+   "text": "GLK-9242",
+   "expected": "gold-042"
+  },
+  {
+   "id": "para-042",
+   "kind": "paraphrase",
+   "text": "In which city will the Golden Kestrel group gather for its in-person team event?",
+   "expected": "gold-042"
+  },
+  {
+   "id": "id-043",
+   "kind": "identifier",
+   "text": "KMZ-9101",
+   "expected": "gold-043"
+  },
+  {
+   "id": "para-043",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Golden Kestrel revert a deploy?",
+   "expected": "gold-043"
+  },
+  {
+   "id": "id-044",
+   "kind": "identifier",
+   "text": "ZQF-7309",
+   "expected": "gold-044"
+  },
+  {
+   "id": "para-044",
+   "kind": "paraphrase",
+   "text": "How often are the service credentials for Misty Ferry replaced?",
+   "expected": "gold-044"
+  },
+  {
+   "id": "id-045",
+   "kind": "identifier",
+   "text": "HSQ-2573",
+   "expected": "gold-045"
+  },
+  {
+   "id": "para-045",
+   "kind": "paraphrase",
+   "text": "In which city will the Misty Ferry group gather for its in-person team event?",
+   "expected": "gold-045"
+  },
+  {
+   "id": "id-046",
+   "kind": "identifier",
+   "text": "XKR-4644",
+   "expected": "gold-046"
+  },
+  {
+   "id": "para-046",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Misty Ferry come up for renewal, and with which company?",
+   "expected": "gold-046"
+  },
+  {
+   "id": "id-047",
+   "kind": "identifier",
+   "text": "WJV-3963",
+   "expected": "gold-047"
+  },
+  {
+   "id": "para-047",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Misty Ferry alert on its secondary database?",
+   "expected": "gold-047"
+  },
+  {
+   "id": "id-048",
+   "kind": "identifier",
+   "text": "NJM-3939",
+   "expected": "gold-048"
+  },
+  {
+   "id": "para-048",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Iron Thicket revert a deploy?",
+   "expected": "gold-048"
+  },
+  {
+   "id": "id-049",
+   "kind": "identifier",
+   "text": "BFJ-7226",
+   "expected": "gold-049"
+  },
+  {
+   "id": "para-049",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Iron Thicket have for lookups at the 95th percentile?",
+   "expected": "gold-049"
+  },
+  {
+   "id": "id-050",
+   "kind": "identifier",
+   "text": "VJW-4060",
+   "expected": "gold-050"
+  },
+  {
+   "id": "para-050",
+   "kind": "paraphrase",
+   "text": "How often are the service credentials for Iron Thicket replaced?",
+   "expected": "gold-050"
+  },
+  {
+   "id": "id-051",
+   "kind": "identifier",
+   "text": "KZB-2525",
+   "expected": "gold-051"
+  },
+  {
+   "id": "para-051",
+   "kind": "paraphrase",
+   "text": "In which city will the Iron Thicket group gather for its in-person team event?",
+   "expected": "gold-051"
+  },
+  {
+   "id": "id-052",
+   "kind": "identifier",
+   "text": "KPC-6987",
+   "expected": "gold-052"
+  },
+  {
+   "id": "para-052",
+   "kind": "paraphrase",
+   "text": "What colour did Coral Glacier choose for its main action button?",
+   "expected": "gold-052"
+  },
+  {
+   "id": "id-053",
+   "kind": "identifier",
+   "text": "PTX-9421",
+   "expected": "gold-053"
+  },
+  {
+   "id": "para-053",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Coral Glacier come up for renewal, and with which company?",
+   "expected": "gold-053"
+  },
+  {
+   "id": "id-054",
+   "kind": "identifier",
+   "text": "RWH-7013",
+   "expected": "gold-054"
+  },
+  {
+   "id": "para-054",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Coral Glacier revert a deploy?",
+   "expected": "gold-054"
+  },
+  {
+   "id": "id-055",
+   "kind": "identifier",
+   "text": "FFJ-2813",
+   "expected": "gold-055"
+  },
+  {
+   "id": "para-055",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Coral Glacier have for lookups at the 95th percentile?",
+   "expected": "gold-055"
+  },
+  {
+   "id": "id-056",
+   "kind": "identifier",
+   "text": "HHV-5786",
+   "expected": "gold-056"
+  },
+  {
+   "id": "para-056",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Willow Comet come up for renewal, and with which company?",
+   "expected": "gold-056"
+  },
+  {
+   "id": "id-057",
+   "kind": "identifier",
+   "text": "HZF-7079",
+   "expected": "gold-057"
+  },
+  {
+   "id": "para-057",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in Willow Comet?",
+   "expected": "gold-057"
+  },
+  {
+   "id": "id-058",
+   "kind": "identifier",
+   "text": "ZWT-3266",
+   "expected": "gold-058"
+  },
+  {
+   "id": "para-058",
+   "kind": "paraphrase",
+   "text": "What is the maximum concurrency for Willow Comet's UI end-to-end suite and why?",
+   "expected": "gold-058"
+  },
+  {
+   "id": "id-059",
+   "kind": "identifier",
+   "text": "XRV-4102",
+   "expected": "gold-059"
+  },
+  {
+   "id": "para-059",
+   "kind": "paraphrase",
+   "text": "How often are the service credentials for Willow Comet replaced?",
+   "expected": "gold-059"
+  },
+  {
+   "id": "id-060",
+   "kind": "identifier",
+   "text": "ZVZ-8532",
+   "expected": "gold-060"
+  },
+  {
+   "id": "para-060",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Cobalt Badger revert a deploy?",
+   "expected": "gold-060"
+  },
+  {
+   "id": "id-061",
+   "kind": "identifier",
+   "text": "KFQ-7542",
+   "expected": "gold-061"
+  },
+  {
+   "id": "para-061",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Cobalt Badger have for lookups at the 95th percentile?",
+   "expected": "gold-061"
+  },
+  {
+   "id": "id-062",
+   "kind": "identifier",
+   "text": "VFP-6910",
+   "expected": "gold-062"
+  },
+  {
+   "id": "para-062",
+   "kind": "paraphrase",
+   "text": "In which city will the Cobalt Badger group gather for its in-person team event?",
+   "expected": "gold-062"
+  },
+  {
+   "id": "id-063",
+   "kind": "identifier",
+   "text": "ZNP-8807",
+   "expected": "gold-063"
+  },
+  {
+   "id": "para-063",
+   "kind": "paraphrase",
+   "text": "How long does Cobalt Badger hold on to its log records before they are purged?",
+   "expected": "gold-063"
+  },
+  {
+   "id": "id-064",
+   "kind": "identifier",
+   "text": "KKR-3504",
+   "expected": "gold-064"
+  },
+  {
+   "id": "para-064",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Ember Canyon have for lookups at the 95th percentile?",
+   "expected": "gold-064"
+  },
+  {
+   "id": "id-065",
+   "kind": "identifier",
+   "text": "STN-9497",
+   "expected": "gold-065"
+  },
+  {
+   "id": "para-065",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in Ember Canyon?",
+   "expected": "gold-065"
+  },
+  {
+   "id": "id-066",
+   "kind": "identifier",
+   "text": "KNF-2213",
+   "expected": "gold-066"
+  },
+  {
+   "id": "para-066",
+   "kind": "paraphrase",
+   "text": "How long does Ember Canyon hold on to its log records before they are purged?",
+   "expected": "gold-066"
+  },
+  {
+   "id": "id-067",
+   "kind": "identifier",
+   "text": "HPL-1539",
+   "expected": "gold-067"
+  },
+  {
+   "id": "para-067",
+   "kind": "paraphrase",
+   "text": "In which city will the Ember Canyon group gather for its in-person team event?",
+   "expected": "gold-067"
+  },
+  {
+   "id": "id-068",
+   "kind": "identifier",
+   "text": "GSX-1320",
+   "expected": "gold-068"
+  },
+  {
+   "id": "para-068",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Pale Marsh come up for renewal, and with which company?",
+   "expected": "gold-068"
+  },
+  {
+   "id": "id-069",
+   "kind": "identifier",
+   "text": "ZSR-7640",
+   "expected": "gold-069"
+  },
+  {
+   "id": "para-069",
+   "kind": "paraphrase",
+   "text": "In which city will the Pale Marsh group gather for its in-person team event?",
+   "expected": "gold-069"
+  },
+  {
+   "id": "id-070",
+   "kind": "identifier",
+   "text": "GKL-5166",
+   "expected": "gold-070"
+  },
+  {
+   "id": "para-070",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in Pale Marsh?",
+   "expected": "gold-070"
+  },
+  {
+   "id": "id-071",
+   "kind": "identifier",
+   "text": "CSG-4828",
+   "expected": "gold-071"
+  },
+  {
+   "id": "para-071",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Pale Marsh have for lookups at the 95th percentile?",
+   "expected": "gold-071"
+  },
+  {
+   "id": "id-072",
+   "kind": "identifier",
+   "text": "KPG-9227",
+   "expected": "gold-072"
+  },
+  {
+   "id": "para-072",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make North Spindle revert a deploy?",
+   "expected": "gold-072"
+  },
+  {
+   "id": "id-073",
+   "kind": "identifier",
+   "text": "JHL-2869",
+   "expected": "gold-073"
+  },
+  {
+   "id": "para-073",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for North Spindle come up for renewal, and with which company?",
+   "expected": "gold-073"
+  },
+  {
+   "id": "id-074",
+   "kind": "identifier",
+   "text": "VMK-5496",
+   "expected": "gold-074"
+  },
+  {
+   "id": "para-074",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in North Spindle?",
+   "expected": "gold-074"
+  },
+  {
+   "id": "id-075",
+   "kind": "identifier",
+   "text": "KHR-1809",
+   "expected": "gold-075"
+  },
+  {
+   "id": "para-075",
+   "kind": "paraphrase",
+   "text": "What response-time goal does North Spindle have for lookups at the 95th percentile?",
+   "expected": "gold-075"
+  },
+  {
+   "id": "id-076",
+   "kind": "identifier",
+   "text": "JSG-2535",
+   "expected": "gold-076"
+  },
+  {
+   "id": "para-076",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Quiet Otter revert a deploy?",
+   "expected": "gold-076"
+  },
+  {
+   "id": "id-077",
+   "kind": "identifier",
+   "text": "MVM-9367",
+   "expected": "gold-077"
+  },
+  {
+   "id": "para-077",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Quiet Otter alert on its secondary database?",
+   "expected": "gold-077"
+  },
+  {
+   "id": "id-078",
+   "kind": "identifier",
+   "text": "VGP-7783",
+   "expected": "gold-078"
+  },
+  {
+   "id": "para-078",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Quiet Otter have for lookups at the 95th percentile?",
+   "expected": "gold-078"
+  },
+  {
+   "id": "id-079",
+   "kind": "identifier",
+   "text": "WGQ-5311",
+   "expected": "gold-079"
+  },
+  {
+   "id": "para-079",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Quiet Otter come up for renewal, and with which company?",
+   "expected": "gold-079"
+  },
+  {
+   "id": "id-080",
+   "kind": "identifier",
+   "text": "SMX-5558",
+   "expected": "gold-080"
+  },
+  {
+   "id": "para-080",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Ivory Furnace alert on its secondary database?",
+   "expected": "gold-080"
+  },
+  {
+   "id": "id-081",
+   "kind": "identifier",
+   "text": "QTF-7188",
+   "expected": "gold-081"
+  },
+  {
+   "id": "para-081",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in Ivory Furnace?",
+   "expected": "gold-081"
+  },
+  {
+   "id": "id-082",
+   "kind": "identifier",
+   "text": "HSH-2305",
+   "expected": "gold-082"
+  },
+  {
+   "id": "para-082",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Ivory Furnace come up for renewal, and with which company?",
+   "expected": "gold-082"
+  },
+  {
+   "id": "id-083",
+   "kind": "identifier",
+   "text": "CKS-9816",
+   "expected": "gold-083"
+  },
+  {
+   "id": "para-083",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Ivory Furnace revert a deploy?",
+   "expected": "gold-083"
+  },
+  {
+   "id": "id-084",
+   "kind": "identifier",
+   "text": "LMN-1169",
+   "expected": "gold-084"
+  },
+  {
+   "id": "para-084",
+   "kind": "paraphrase",
+   "text": "How often are the service credentials for Rust Lagoon replaced?",
+   "expected": "gold-084"
+  },
+  {
+   "id": "id-085",
+   "kind": "identifier",
+   "text": "SNM-2349",
+   "expected": "gold-085"
+  },
+  {
+   "id": "para-085",
+   "kind": "paraphrase",
+   "text": "In which city will the Rust Lagoon group gather for its in-person team event?",
+   "expected": "gold-085"
+  },
+  {
+   "id": "id-086",
+   "kind": "identifier",
+   "text": "JLW-6923",
+   "expected": "gold-086"
+  },
+  {
+   "id": "para-086",
+   "kind": "paraphrase",
+   "text": "How long does Rust Lagoon hold on to its log records before they are purged?",
+   "expected": "gold-086"
+  },
+  {
+   "id": "id-087",
+   "kind": "identifier",
+   "text": "GLP-6254",
+   "expected": "gold-087"
+  },
+  {
+   "id": "para-087",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Rust Lagoon revert a deploy?",
+   "expected": "gold-087"
+  },
+  {
+   "id": "id-088",
+   "kind": "identifier",
+   "text": "QJN-5899",
+   "expected": "gold-088"
+  },
+  {
+   "id": "para-088",
+   "kind": "paraphrase",
+   "text": "How long does Saffron Pylon hold on to its log records before they are purged?",
+   "expected": "gold-088"
+  },
+  {
+   "id": "id-089",
+   "kind": "identifier",
+   "text": "FVL-7668",
+   "expected": "gold-089"
+  },
+  {
+   "id": "para-089",
+   "kind": "paraphrase",
+   "text": "How many failing readiness checks in a row make Saffron Pylon revert a deploy?",
+   "expected": "gold-089"
+  },
+  {
+   "id": "id-090",
+   "kind": "identifier",
+   "text": "BQM-9740",
+   "expected": "gold-090"
+  },
+  {
+   "id": "para-090",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Saffron Pylon have for lookups at the 95th percentile?",
+   "expected": "gold-090"
+  },
+  {
+   "id": "id-091",
+   "kind": "identifier",
+   "text": "GPW-9530",
+   "expected": "gold-091"
+  },
+  {
+   "id": "para-091",
+   "kind": "paraphrase",
+   "text": "In which city will the Saffron Pylon group gather for its in-person team event?",
+   "expected": "gold-091"
+  },
+  {
+   "id": "id-092",
+   "kind": "identifier",
+   "text": "GPF-9870",
+   "expected": "gold-092"
+  },
+  {
+   "id": "para-092",
+   "kind": "paraphrase",
+   "text": "When does the supplier agreement for Slate Sparrow come up for renewal, and with which company?",
+   "expected": "gold-092"
+  },
+  {
+   "id": "id-093",
+   "kind": "identifier",
+   "text": "XTH-4354",
+   "expected": "gold-093"
+  },
+  {
+   "id": "para-093",
+   "kind": "paraphrase",
+   "text": "What response-time goal does Slate Sparrow have for lookups at the 95th percentile?",
+   "expected": "gold-093"
+  },
+  {
+   "id": "id-094",
+   "kind": "identifier",
+   "text": "SCX-6577",
+   "expected": "gold-094"
+  },
+  {
+   "id": "para-094",
+   "kind": "paraphrase",
+   "text": "At what replication delay does Slate Sparrow alert on its secondary database?",
+   "expected": "gold-094"
+  },
+  {
+   "id": "id-095",
+   "kind": "identifier",
+   "text": "LKV-1016",
+   "expected": "gold-095"
+  },
+  {
+   "id": "para-095",
+   "kind": "paraphrase",
+   "text": "What is the maximum concurrency for Slate Sparrow's UI end-to-end suite and why?",
+   "expected": "gold-095"
+  },
+  {
+   "id": "id-096",
+   "kind": "identifier",
+   "text": "WXH-5509",
+   "expected": "gold-096"
+  },
+  {
+   "id": "para-096",
+   "kind": "paraphrase",
+   "text": "Who gets paged on Saturdays and Sundays when something breaks in Tidal Trellis?",
+   "expected": "gold-096"
+  },
+  {
+   "id": "id-097",
+   "kind": "identifier",
+   "text": "RZJ-4139",
+   "expected": "gold-097"
+  },
+  {
+   "id": "para-097",
+   "kind": "paraphrase",
+   "text": "How long does Tidal Trellis hold on to its log records before they are purged?",
+   "expected": "gold-097"
+  },
+  {
+   "id": "id-098",
+   "kind": "identifier",
+   "text": "HXZ-8527",
+   "expected": "gold-098"
+  },
+  {
+   "id": "para-098",
+   "kind": "paraphrase",
+   "text": "In which city will the Tidal Trellis group gather for its in-person team event?",
+   "expected": "gold-098"
+  },
+  {
+   "id": "id-099",
+   "kind": "identifier",
+   "text": "TQP-7257",
+   "expected": "gold-099"
+  },
+  {
+   "id": "para-099",
+   "kind": "paraphrase",
+   "text": "What colour did Tidal Trellis choose for its main action button?",
+   "expected": "gold-099"
+  }
+ ]
+}

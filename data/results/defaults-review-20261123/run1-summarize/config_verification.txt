@@ -1,0 +1,50 @@
+== defrev_summarize
+false voyage 1024 0 0 0 0 false false 
+OPENAI_API_KEY=set
+VOYAGE_API_KEY=set
+VOYAGE_INPUT_TYPES=unset
+CLASSIFICATION_MODEL_env=unset
+.env.example parsed: MEMORY_AUTO_SUMMARIZE= False CLASSIFICATION_MODEL= gpt-4o-mini TARGET= 300 SOFT= 500 HARD= 2000
+api-1  | 2026-11-23 02:49:35,705 | INFO | automem.api | Voyage input_type: query on recall only (stored vectors untyped)
+api-1  | 2026-11-23 02:49:35,712 | INFO | automem.embedding.voyage | Voyage embedding provider initialized (model=voyage-4, dimensions=1024, timeout=30.0s, retries=2)
+api-1  | 2026-11-23 02:49:35,712 | INFO | automem.api | Embedding provider: voyage:voyage-4
+== defrev_summarize_b
+true voyage 1024 0 0 0 0 false false 
+OPENAI_API_KEY=set
+VOYAGE_API_KEY=set
+VOYAGE_INPUT_TYPES=unset
+CLASSIFICATION_MODEL_env=unset
+.env.example parsed: MEMORY_AUTO_SUMMARIZE= True CLASSIFICATION_MODEL= gpt-4o-mini TARGET= 300 SOFT= 500 HARD= 2000
+api-1  | 2026-11-23 02:49:37,172 | INFO | automem.api | Voyage input_type: query on recall only (stored vectors untyped)
+api-1  | 2026-11-23 02:49:37,182 | INFO | automem.embedding.voyage | Voyage embedding provider initialized (model=voyage-4, dimensions=1024, timeout=30.0s, retries=2)
+api-1  | 2026-11-23 02:49:37,182 | INFO | automem.api | Embedding provider: voyage:voyage-4
+== defrev_summarize_a2
+false voyage 1024 0 0 0 0 false false 
+OPENAI_API_KEY=set
+VOYAGE_API_KEY=set
+VOYAGE_INPUT_TYPES=unset
+CLASSIFICATION_MODEL_env=unset
+.env.example parsed: MEMORY_AUTO_SUMMARIZE= False CLASSIFICATION_MODEL= gpt-4o-mini TARGET= 300 SOFT= 500 HARD= 2000
+api-1  | 2026-11-23 02:49:38,556 | INFO | automem.api | Voyage input_type: query on recall only (stored vectors untyped)
+api-1  | 2026-11-23 02:49:38,562 | INFO | automem.embedding.voyage | Voyage embedding provider initialized (model=voyage-4, dimensions=1024, timeout=30.0s, retries=2)
+api-1  | 2026-11-23 02:49:38,565 | INFO | automem.api | Embedding provider: voyage:voyage-4
+== defrev_summarize_b2
+true voyage 1024 0 0 0 0 false false 
+OPENAI_API_KEY=set
+VOYAGE_API_KEY=set
+VOYAGE_INPUT_TYPES=unset
+CLASSIFICATION_MODEL_env=unset
+.env.example parsed: MEMORY_AUTO_SUMMARIZE= True CLASSIFICATION_MODEL= gpt-4o-mini TARGET= 300 SOFT= 500 HARD= 2000
+api-1  | 2026-11-23 02:49:40,291 | INFO | automem.api | Voyage input_type: query on recall only (stored vectors untyped)
+api-1  | 2026-11-23 02:49:40,297 | INFO | automem.embedding.voyage | Voyage embedding provider initialized (model=voyage-4, dimensions=1024, timeout=30.0s, retries=2)
+api-1  | 2026-11-23 02:49:40,297 | INFO | automem.api | Embedding provider: voyage:voyage-4
+== defrev_summarize_local_a
+false local 768 1 0 0 0 0 false false 
+parsed: MEMORY_AUTO_SUMMARIZE= False CLASSIFICATION_MODEL= gpt-4o-mini TARGET= 300
+api-1  | 2026-11-23 02:57:52,435 | INFO | automem.embedding.fastembed | ✓ BAAI/bge-base-en-v1.5 ready (dimension=768)
+api-1  | 2026-11-23 02:57:52,435 | INFO | automem.api | Embedding provider: fastembed:BAAI/bge-base-en-v1.5
+== defrev_summarize_local_b
+true local 768 1 0 0 0 0 false false 
+parsed: MEMORY_AUTO_SUMMARIZE= True CLASSIFICATION_MODEL= gpt-4o-mini TARGET= 300
+api-1  | 2026-11-23 02:57:53,706 | INFO | automem.embedding.fastembed | ✓ BAAI/bge-base-en-v1.5 ready (dimension=768)
+api-1  | 2026-11-23 02:57:53,706 | INFO | automem.api | Embedding provider: fastembed:BAAI/bge-base-en-v1.5

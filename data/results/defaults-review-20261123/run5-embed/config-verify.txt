@@ -1,0 +1,6 @@
+== defrev_bge768
+local|768|||false|0|0|0|0|false
+flask-api-1  | 2026-11-23 02:45:57,640 | INFO | automem.api | Embedding provider: fastembed:BAAI/bge-base-en-v1.5
+== defrev_bge1024
+local|1024|||false|0|0|0|0|false
+flask-api-1  | 2026-11-23 02:52:34,730 | INFO | automem.api | Embedding provider: fastembed:BAAI/bge-large-en-v1.5

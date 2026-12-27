@@ -1,0 +1,115 @@
+{
+ "n_questions": 100,
+ "n_source_scored": 90,
+ "labels": [
+  "bge768_p1",
+  "bge768_p2"
+ ],
+ "bge768_p1": {
+  "pass_rate": 0.78,
+  "mean_proxy": 0.614704,
+  "src_hit50": 0.8666666666666667,
+  "mrr10": 0.44605820105820104,
+  "hit5": 0.6444444444444445,
+  "hit10": 0.7777777777777778,
+  "lat_median_ms": 297.42499999999995,
+  "lat_p90_ms": 345.582
+ },
+ "bge768_p2": {
+  "pass_rate": 0.78,
+  "mean_proxy": 0.614704,
+  "src_hit50": 0.8666666666666667,
+  "mrr10": 0.44605820105820104,
+  "hit5": 0.6444444444444445,
+  "hit10": 0.7777777777777778,
+  "lat_median_ms": 317.38,
+  "lat_p90_ms": 426.1480000000001
+ },
+ "paired": {
+  "mrr10_diff": 0.0,
+  "mrr10_ci95": [
+   0.0,
+   0.0
+  ],
+  "pass_diff": 0.0,
+  "pass_ci95": [
+   0.0,
+   0.0
+  ],
+  "proxy_diff": 0.0,
+  "proxy_ci95": [
+   0.0,
+   0.0
+  ],
+  "hit5_diff": 0.0,
+  "hit5_ci95": [
+   0.0,
+   0.0
+  ],
+  "better_mrr": 0,
+  "worse_mrr": 0,
+  "pass_gained": 0,
+  "pass_lost": 0,
+  "lists_changed_top10_by_chunk_key": 0
+ },
+ "per_conversation_mrr10_diff": {
+  "beam-conv-1": {
+   "n": 18,
+   "diff": 0.0
+  },
+  "beam-conv-2": {
+   "n": 18,
+   "diff": 0.0
+  },
+  "beam-conv-3": {
+   "n": 18,
+   "diff": 0.0
+  },
+  "beam-conv-4": {
+   "n": 18,
+   "diff": 0.0
+  },
+  "beam-conv-5": {
+   "n": 18,
+   "diff": 0.0
+  }
+ },
+ "per_type_mrr10_diff": {
+  "contradiction_resolution": {
+   "n": 10,
+   "diff": 0.0
+  },
+  "event_ordering": {
+   "n": 10,
+   "diff": 0.0
+  },
+  "information_extraction": {
+   "n": 10,
+   "diff": 0.0
+  },
+  "instruction_following": {
+   "n": 10,
+   "diff": 0.0
+  },
+  "knowledge_update": {
+   "n": 10,
+   "diff": 0.0
+  },
+  "multi_session_reasoning": {
+   "n": 10,
+   "diff": 0.0
+  },
+  "preference_following": {
+   "n": 10,
+   "diff": 0.0
+  },
+  "summarization": {
+   "n": 10,
+   "diff": 0.0
+  },
+  "temporal_reasoning": {
+   "n": 10,
+   "diff": 0.0
+  }
+ }
+}

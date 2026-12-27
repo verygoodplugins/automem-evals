@@ -1,5 +1,54 @@
 [
   {
+    "id": "EXP-GATED-FLAG-SWEEP",
+    "title": "Default sweep of off-by-default ranking flags (relevance gate, recency bias, Voyage query input_type)",
+    "status": "completed",
+    "hypothesis": "Some ranking improvements shipped behind off-by-default flags since June are safe and positive enough to become defaults, so users who never read the tech docs get them.",
+    "result": "VOYAGE_INPUT_TYPES=query is the only flag with a CI clearing zero: BEAM keyword-bag queries source MRR@10 +0.020 (CI +0.009, +0.032; 47 better / 13 worse); natural-language BEAM +0.005 (CI spans 0); LoCoMo judge-off flat (15/13, equal to the drift floor); synthetic corpora slightly negative. RECALL_RECENCY_BIAS=auto fires on 16-18/400 BEAM questions and hurts there (MRR -0.009, 0/6), plus 0/2 on LoCoMo; its intent trigger fires on descriptive 'current'/'currently'. RECALL_RELEVANCE_GATE=0.15 is inert everywhere; 0.40 is small and consistently positive but not significant on any single suite (BEAM +0.001 MRR 5/1, LoCoMo +0.45 pt but 4/1 after removing duplicate and drift-prone questions; pooled 9/2, sign p=0.065). all_on is worse than voyage_query alone on natural-language BEAM.",
+    "decision": "Recommend flipping VOYAGE_INPUT_TYPES default to query (Voyage users). RECALL_RELEVANCE_GATE=0.40 is a low-risk candidate second flip (separately changelogged), not proven by this run; 0.15 is not worth shipping. Do not flip RECALL_RECENCY_BIAS until the temporal-intent trigger stops firing on descriptive 'current' and leaves two-event comparisons alone. Flip one flag at a time.",
+    "started": "2026-11-13",
+    "updated": "2026-11-13",
+    "artifacts": [
+      "data/results/SUMMARY-20261113-gated-flag-sweep.md",
+      "data/results/flag-sweep-20261113/*",
+      "data/results/beam-retrieval/sweep-*"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-PR289-VOYAGE-INPUT-TYPES",
+      "EXP-BEAM-RETRIEVAL",
+      "EXP-RULESET-ISO",
+      "EXP-ORPHAN-FAMA-MEMORA-RELCHAIN"
+    ],
+    "notes": "automem develop 2a52c48 plus the PR #289 commit. Same-data A/B: seed once, recreate only the API container per arm, verify env and the Voyage log line in-container. BEAM 100K ingested with time_anchor timestamps and frozen (JIT off); LoCoMo judge-off with OPENAI_API_KEY blank, split over two stacks with their own baselines and repeats. Judge-off LoCoMo is a depth 50-75 set metric, blind to top-10 rank moves."
+  },
+  {
+    "id": "EXP-PR289-VOYAGE-INPUT-TYPES",
+    "title": "PR #289 Voyage input_type roles (VOYAGE_INPUT_TYPES off vs query)",
+    "status": "superseded",
+    "hypothesis": "Embedding recall queries with Voyage input_type=query against untyped stored vectors improves /recall ranking without a re-embed.",
+    "result": "Default off is identical to merge base. query reorders rankings deterministically (floor near zero), but score deltas are within sampling uncertainty: BEAM 100K proxy leans slightly positive (hit@5 +1.7 pt, CIs span 0); synthetic session-start corpora lean slightly negative, mostly from one keyword-string scenario.",
+    "decision": "Superseded by EXP-GATED-FLAG-SWEEP, whose keyword-bag BEAM slice gave the first CI clearing zero (+0.020 MRR@10) and reversed the keyword-query worry raised here.",
+    "started": "2026-11-13",
+    "updated": "2026-11-13",
+    "artifacts": [
+      "data/results/SUMMARY-20261113-pr289-voyage-input-types.md",
+      "data/results/pr289/*",
+      "data/results/beam-retrieval/pr289-beam100k-*"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-GATED-FLAG-SWEEP",
+      "EXP-BEAM-RETRIEVAL",
+      "EXP-RULESET-ISO"
+    ],
+    "notes": "Seed corpora had aged out of phase-2 time_query windows; timestamps were rebased to today for this run (fixed properly in #104). BEAM stack was frozen with JIT enrichment off (~1.4% enriched), so absolute BEAM numbers are not comparable to 2026-06-13. Results posted on automem PR #289."
+  },
+  {
     "id": "EXP-GRAPH-VALUE-20261111",
     "title": "Controlled graph expansion and scope diagnostic",
     "status": "in-progress",

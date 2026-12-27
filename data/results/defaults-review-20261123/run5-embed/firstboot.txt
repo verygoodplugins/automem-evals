@@ -1,0 +1,5 @@
+arm=768 first_boot_seconds=10.8
+218538569	/root/.config/automem/models
+arm=1024 first_boot_seconds=27.0
+1337568681	/root/.config/automem/models
+arm=1024 warm_restart_seconds=10.2

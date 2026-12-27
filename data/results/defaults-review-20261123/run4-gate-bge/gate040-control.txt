@@ -1,0 +1,9 @@
+('conv-43', 44) D27:27 non-gold | gate0 rank 3 ev 0.125 score 0.6887
+   gate040: not returned at limit 75
+   gated results in this response: 0
+('conv-43', 39) D6:4 non-gold | gate0 rank 3 ev 0.25 score 0.7658
+   gate040 rank 4 ev 0.25 relevance_gated True importance 0.312 recency 0.625 score 0.6802
+   gated results in this response: 1
+('conv-47', 108) D15:7 non-gold | gate0 rank 1 ev 0.182 score 0.7086
+   gate040 rank 1 ev 0.182 relevance_gated True importance 0.227 recency 0.454 score 0.6023
+   gated results in this response: 1
