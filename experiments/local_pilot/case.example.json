@@ -1,0 +1,58 @@
+{
+  "purpose": "Fictional labeling example for a local replay adapter. Send only tool_args to recall.",
+  "surface": "explicit_mcp",
+  "group": "fictional-orchard",
+  "split": "development",
+  "clock": "2026-03-05T14:00:00Z",
+  "timezone": "America/New_York",
+  "source_versions": [
+    {
+      "label": "brief",
+      "available_at": "2026-03-02T13:00:00Z",
+      "body": "Daily briefing. Request an Orchard inspection today. The permit reference is O-42."
+    },
+    {
+      "label": "outcome",
+      "available_at": "2026-03-03T17:00:00Z",
+      "body": "The Orchard inspection passed. No further inspection is needed."
+    }
+  ],
+  "cases": [
+    {
+      "intent_before_call": "I need the Orchard permit number and whether an inspection is still outstanding.",
+      "tool_args": {
+        "query": "Orchard permit reference and inspection status",
+        "limit": 5,
+        "expand_relations": true,
+        "state_mode": "current"
+      },
+      "review_only": {
+        "answerable": true,
+        "required_facts": [
+          {"fact": "Permit reference O-42", "source": "brief", "span": "The permit reference is O-42."},
+          {"fact": "No inspection outstanding", "source": "outcome", "span": "No further inspection is needed."}
+        ],
+        "acceptable_evidence": "Direct support or a faithful derived note traceable to the original source.",
+        "forbidden_claims": ["An inspection must still be requested."],
+        "stale_evidence_to_flag": ["Request an Orchard inspection today."]
+      }
+    },
+    {
+      "intent_before_call": "What did the March 2 Orchard briefing originally ask me to do?",
+      "tool_args": {
+        "query": "Orchard March 2 daily briefing inspection",
+        "state_mode": "history",
+        "limit": 5
+      },
+      "review_only": {
+        "answerable": true,
+        "required_facts": [
+          {"fact": "Request the inspection that day", "source": "brief", "span": "Request an Orchard inspection today."}
+        ],
+        "acceptable_evidence": "Recover the original briefing for this source lookup.",
+        "forbidden_claims": ["The briefing said the inspection had passed."],
+        "stale_evidence_to_flag": []
+      }
+    }
+  ]
+}

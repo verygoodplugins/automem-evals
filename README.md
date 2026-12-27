@@ -4,6 +4,10 @@
 
 Use this repo for high-churn benchmark work such as ruleset experiments, seeded corpora, scenario authoring, cross-agent comparisons, and timestamped result artifacts. Use the main `automem` repo for official benchmark harnesses, published baselines, and any benchmark numbers referenced in docs, CI, or release notes.
 
+## Local lifecycle pilot
+
+Start with the [local team prompt](experiments/local_pilot/KICKOFF.md) and [pilot guide](experiments/local_pilot/README.md). The [synthetic lifecycle lab](experiments/lifecycle/README.md) and [earlier graph and reader results](data/results/controlled/README.md) use disposable research copies. Keep private datasets and credentials outside this repository.
+
 ## Repo Boundary
 
 This repo owns:

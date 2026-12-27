@@ -5,6 +5,10 @@ The [run report](../data/results/controlled/README.md) and
 to the shared controlled-evaluation contract. The first run uses local vectors, a pinned
 public-data canary and original synthetic probes. It consumes no paid API budget.
 
+## Local lifecycle follow-up
+
+The [lifecycle controls](../experiments/lifecycle/README.md) isolate decay, expiry, extraction, graph formation and response formatting. Keeping a handwritten fact and expiring its briefing recovered all five current answers, unique details and historical originals in the top five. Expiry alone hid every unique detail on current requests. The [private pilot](../experiments/local_pilot/README.md) tests whether this survives automatic extraction on a representative workload. The controlled trials do not establish production performance.
+
 ## Integration references
 
 - #49 supplies the MemDelta schema, BEAM ablation flags and write accounting. #79

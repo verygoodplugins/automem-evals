@@ -1,5 +1,29 @@
 [
   {
+    "id": "EXP-LIFECYCLE-PILOT-20261227",
+    "title": "Expiry, durable details and recovery of source briefings",
+    "status": "completed",
+    "hypothesis": "Saving durable facts separately can preserve evidence while expired daily records leave current recall.",
+    "result": "Five synthetic projects. Expiry alone recovered 5/5 current outcomes and 0/5 unique details in the top five. With handwritten fact extraction, all five outcomes, details and historical originals were recovered. Three outcomes ranked first.",
+    "decision": "Measure extraction quality and history recovery on private, independent restores before changing defaults.",
+    "started": "2026-12-27",
+    "updated": "2026-12-27",
+    "artifacts": [
+      "docs/session_controlled-retrieval.md",
+      "experiments/lifecycle/README.md",
+      "experiments/lifecycle/results/retention.json",
+      "experiments/lifecycle/results/geometry.json",
+      "experiments/lifecycle/results/payload.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-SELECTIVE-RANK-20261227"
+    ],
+    "notes": "Synthetic mechanism controls with the consolidation clock patch. The private pilot remains unscored."
+  },
+  {
     "id": "EXP-SELECTIVE-RANK-20261227",
     "title": "Selective context enrichment and answer reranking",
     "status": "completed",

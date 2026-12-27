@@ -1,0 +1,11 @@
+# Private runs belong outside the checkout. Avoid committing accidental copies.
+*.db*
+*.sqlite*
+*.json
+!case.example.json
+*.jsonl
+*.csv
+*.gz
+*.zip
+runs/
+private/

@@ -1893,10 +1893,16 @@
       "kind": "artifact",
       "path": "data/results/controlled/rank/README.md",
       "title": "Does adding context or choosing between drafts improve AutoMem answers?"
+    },
+    {
+      "created_at": null,
+      "kind": "session-note",
+      "path": "docs/session_controlled-retrieval.md",
+      "title": "Controlled retrieval and maturation"
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-12-27T09:52:01+00:00",
+  "generated_at": "2026-12-27T15:13:31+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -2943,7 +2949,8 @@
       "EXP-TRIGGER-READER-20261226",
       "EXP-PACKING-ABSTENTION-20261226",
       "EXP-AWARE-READER-20261226",
-      "EXP-SELECTIVE-RANK-20261227"
+      "EXP-SELECTIVE-RANK-20261227",
+      "EXP-LIFECYCLE-PILOT-20261227"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -2955,12 +2962,41 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 11,
+    "completed": 12,
     "in-progress": 3,
     "parked": 4,
     "superseded": 1
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "docs/session_controlled-retrieval.md"
+      ],
+      "artifacts": [
+        "docs/session_controlled-retrieval.md",
+        "experiments/lifecycle/README.md",
+        "experiments/lifecycle/results/retention.json",
+        "experiments/lifecycle/results/geometry.json",
+        "experiments/lifecycle/results/payload.json"
+      ],
+      "branch": null,
+      "decision": "Measure extraction quality and history recovery on private, independent restores before changing defaults.",
+      "hypothesis": "Saving durable facts separately can preserve evidence while expired daily records leave current recall.",
+      "id": "EXP-LIFECYCLE-PILOT-20261227",
+      "notes": "Synthetic mechanism controls with the consolidation clock patch. The private pilot remains unscored.",
+      "pr": null,
+      "related": [
+        "EXP-SELECTIVE-RANK-20261227"
+      ],
+      "result": "Five synthetic projects. Expiry alone recovered 5/5 current outcomes and 0/5 unique details in the top five. With handwritten fact extraction, all five outcomes, details and historical originals were recovered. Three outcomes ranked first.",
+      "started": "2026-12-27",
+      "status": "completed",
+      "title": "Expiry, durable details and recovery of source briefings",
+      "updated": "2026-12-27",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [
