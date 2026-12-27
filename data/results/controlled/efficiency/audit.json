@@ -1,0 +1,78 @@
+{
+  "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "arms": {
+    "default": {},
+    "selective": {
+      "expand_relations": "selective",
+      "expand_similarity": "true"
+    },
+    "adaptive": {
+      "evidence_check": "adaptive"
+    },
+    "combined": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "adaptive"
+    }
+  },
+  "timing_repeats": 0,
+  "results": {
+    "locomo": {
+      "graph": {
+        "edges": 583,
+        "incident": 154,
+        "documents": 154,
+        "corpora": 2,
+        "k": 5
+      },
+      "n": 136,
+      "policies": {
+        "adaptive": {
+          "before": 101,
+          "after": 103,
+          "after_verification": 101,
+          "rejected_unchanged": 7,
+          "adopted": 10,
+          "rejected_gain": 2,
+          "accepted_unchanged": 1
+        },
+        "combined": {
+          "before": 99,
+          "after": 103,
+          "after_verification": 100,
+          "rejected_unchanged": 6,
+          "adopted": 11,
+          "rejected_gain": 3,
+          "accepted_gain": 1,
+          "accepted_unchanged": 1
+        }
+      }
+    },
+    "longmemeval_abs": {
+      "graph": {
+        "edges": 74,
+        "incident": 107,
+        "documents": 1249,
+        "corpora": 29,
+        "k": 10
+      },
+      "n": 29,
+      "policies": {
+        "adaptive": {
+          "before": 0,
+          "after": 0,
+          "after_verification": 0,
+          "accepted_negative_promotion": 1,
+          "adopted": 1
+        },
+        "combined": {
+          "before": 0,
+          "after": 0,
+          "after_verification": 0,
+          "accepted_negative_promotion": 1,
+          "adopted": 1
+        }
+      }
+    }
+  }
+}

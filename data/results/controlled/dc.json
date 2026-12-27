@@ -1,0 +1,41 @@
+{
+  "revision": "52512929c51b722a80d0b452dd6af67c07d3f8c7",
+  "pairs_verified": 8,
+  "paper_comparable": false,
+  "l1": null,
+  "l2": null,
+  "evidence_hit_at_5": {
+    "carousel": {
+      "arms_hit": 1,
+      "both": false
+    },
+    "deskflow": {
+      "arms_hit": 1,
+      "both": false
+    },
+    "gatefold": {
+      "arms_hit": 2,
+      "both": true
+    },
+    "northwind": {
+      "arms_hit": 2,
+      "both": true
+    },
+    "pocketflow": {
+      "arms_hit": 0,
+      "both": false
+    },
+    "railplan": {
+      "arms_hit": 2,
+      "both": true
+    },
+    "retaildesk": {
+      "arms_hit": 0,
+      "both": false
+    },
+    "tabletop": {
+      "arms_hit": 2,
+      "both": true
+    }
+  }
+}

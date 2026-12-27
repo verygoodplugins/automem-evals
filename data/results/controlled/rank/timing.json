@@ -1,0 +1,35 @@
+{
+  "n": 12,
+  "changed": 6,
+  "results": {
+    "selective": {
+      "median_ms": 1837.26,
+      "p95_ms": 2273.095,
+      "delta_vs_prior_ms": 47.92
+    },
+    "selective_rank": {
+      "median_ms": 3577.93,
+      "p95_ms": 4169.061,
+      "delta_vs_prior_ms": 1825.59
+    },
+    "prior": {
+      "median_ms": 1741.35,
+      "p95_ms": 2073.956,
+      "delta_vs_prior_ms": 0.0
+    },
+    "prior_rank": {
+      "median_ms": 3583.27,
+      "p95_ms": 4565.03,
+      "delta_vs_prior_ms": 1748.29
+    },
+    "original": {
+      "median_ms": 1482.85,
+      "p95_ms": 1952.715,
+      "delta_vs_prior_ms": -233.59
+    }
+  },
+  "median_selection_ms": {
+    "selective": 0.1,
+    "prior": 0.06
+  }
+}

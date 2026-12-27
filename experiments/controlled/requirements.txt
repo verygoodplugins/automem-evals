@@ -1,0 +1,12 @@
+# Optional live experiment environment (Python 3.12). Core evaluators remain stdlib.
+flask==3.0.3
+flask-cors==5.0.0
+falkordb==1.0.9
+qdrant-client==1.11.3
+python-dotenv==1.0.1
+python-dateutil>=2.9
+requests>=2.31
+fastembed==0.4.2
+onnxruntime==1.19.2
+huggingface-hub<1
+pyarrow==19.0.1

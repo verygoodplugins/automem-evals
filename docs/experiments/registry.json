@@ -1,5 +1,195 @@
 [
   {
+    "id": "EXP-SELECTIVE-RANK-20261227",
+    "title": "Selective context enrichment and answer reranking",
+    "status": "completed",
+    "hypothesis": "Restoring only relevant dates and speakers can retain useful evidence. Verifier selection between two drafts may improve generated answers without additional refusals.",
+    "result": "On 48 fresh questions, prior packing raised Large F1 from 24.41% to 36.65%. Enrichment and reranking together reached 36.08% for Large and 34.17% for Base. Combined graph and default retrieval returned identical lists. Prior LoCoMo graph replay reproduced 45.35% F1.",
+    "decision": "Keep defaults unchanged. Prior packing remains the reference. Test prompt selection and verifier discrimination on new histories before paying for two drafts.",
+    "started": "2026-12-27",
+    "updated": "2026-12-27",
+    "artifacts": [
+      "data/results/controlled/rank/README.md",
+      "data/results/controlled/rank/base.json",
+      "data/results/controlled/rank/large.json",
+      "data/results/controlled/rank/previous.json",
+      "data/results/controlled/rank/retrieval.json",
+      "data/results/controlled/rank/timing.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-AWARE-READER-20261226"
+    ],
+    "notes": "Fresh LongMemEval-S, 24 intact and 24 filtered histories plus 12 source-withholding probes. Separate 96-question LoCoMo replay with the prior graph and packer. Local FLAN-T5 Large, Base and BERT. No remote judge."
+  },
+  {
+    "id": "EXP-AWARE-READER-20261226",
+    "title": "Speaker and time context with answer-level verification",
+    "status": "completed",
+    "hypothesis": "Preserving dialogue headers may improve answers. Scoring the actual draft against visible passages may identify unsupported answers while limiting false abstentions.",
+    "result": "With default retrieval, Large exact answers went from 19 to 23 with prior packing and 24 with speaker and time context. F1 was 35.5%, 43.0% and 42.0%. Both calibrated cutoffs were zero. A 0.1 cutoff with the new packer lost six Large exact answers.",
+    "decision": "Keep defaults unchanged. Retain the prior packer as an experimental reference. Test compact headers and draft ranking on new histories.",
+    "started": "2026-12-26",
+    "updated": "2026-12-26",
+    "artifacts": [
+      "data/results/controlled/aware/README.md",
+      "data/results/controlled/aware/base.json",
+      "data/results/controlled/aware/context.json",
+      "data/results/controlled/aware/large.json",
+      "data/results/controlled/aware/retrieval.json",
+      "data/results/controlled/aware/timing.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-PACKING-ABSTENTION-20261226"
+    ],
+    "notes": "Four live retrieval methods, six held-out LoCoMo histories and two calibration histories. FLAN-T5 Large and Base, local BERT verification, 512-token input budget, no external judge. Category 5 is a separate adversarial refusal diagnostic."
+  },
+  {
+    "id": "EXP-PACKING-ABSTENTION-20261226",
+    "title": "Evidence-preserving context packing and reader-aware abstention",
+    "status": "completed",
+    "hypothesis": "Choosing query-relevant passages can preserve more answers in 512 tokens. A warning when those passages lack support could reduce unsupported answers.",
+    "result": "Default recall plus packing preserved 59 of 73 literal references versus 48. Base exact answers rose from 22 to 24 of 214 and Small from 9 to 12. Adding the warning left Base correct abstentions at 8 of 29 and raised false abstentions from 3 to 8.",
+    "decision": "Keep defaults. Test packing on new histories with a stronger reader. Avoid automatic vetoes based on weak span support.",
+    "started": "2026-12-26",
+    "updated": "2026-12-26",
+    "artifacts": [
+      "data/results/controlled/packing/README.md",
+      "data/results/controlled/packing/base.json",
+      "data/results/controlled/packing/budget.json",
+      "data/results/controlled/packing/small.json",
+      "data/results/controlled/packing/timing.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-TRIGGER-READER-20261226"
+    ],
+    "notes": "Generated answers with FLAN-T5 Base and Small on 285 questions per model. The replay used ordered text captured in the previous HTTP benchmark. Includes a matched evidence budget audit and separate serial reader timing."
+  },
+  {
+    "id": "EXP-TRIGGER-READER-20261226",
+    "title": "Confidence trigger, candidate evidence and reader outcomes",
+    "status": "completed",
+    "hypothesis": "A cheap lexical trigger can retain useful retries. Checking only the proposed memory could stop unsupported changes and improve generated answers.",
+    "result": "Trigger matched all 243 prior reuse coverage outcomes with 219 versus 369 primary scoring calls. Candidate verification blocked the prior negative promotion and both LoCoMo gains. FLAN-T5 Base abstained on 7/29 negatives with default retrieval versus 25/29 without context.",
+    "decision": "Keep defaults. Test passage selection and explicit reader abstention before more retrieval changes. Use the trigger only in opt-in trials.",
+    "started": "2026-12-26",
+    "updated": "2026-12-26",
+    "artifacts": [
+      "data/results/controlled/reader/README.md",
+      "data/results/controlled/reader/additional.json",
+      "data/results/controlled/reader/base_additional.json",
+      "data/results/controlled/reader/base_locomo.json",
+      "data/results/controlled/reader/base_longmem.json",
+      "data/results/controlled/reader/beam.json",
+      "data/results/controlled/reader/beam10.json",
+      "data/results/controlled/reader/locomo.json",
+      "data/results/controlled/reader/longmem.json",
+      "data/results/controlled/reader/small_additional.json",
+      "data/results/controlled/reader/small_locomo.json",
+      "data/results/controlled/reader/small_longmem.json",
+      "data/results/controlled/reader/timing.json",
+      "data/results/controlled/reader/visibility.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-FAST-VERIFY-20261226",
+      "EXP-SEMANTIC-ADAPTIVE-20261226"
+    ],
+    "notes": "Matched native graph recall, separate timing sample and local generated answers on 285 questions with two pinned FLAN-T5 sizes. Normalized exact match and token F1 without a judge."
+  },
+  {
+    "id": "EXP-FAST-VERIFY-20261226",
+    "title": "Single-search adaptive recall and independent verification",
+    "status": "completed",
+    "hypothesis": "Reusing ranked candidates can avoid a second search. A separate BERT model could prevent unsupported substitutions.",
+    "result": "Full-window reuse matched adaptive on 184 LoCoMo cases, avoiding 108 wider searches. Short windows lost four hits versus adaptive. BERT missed the prior negative promotion and blocked both prior direct gains.",
+    "decision": "Keep defaults. Prefer full-window reuse in adaptive trials. Test evidence attributable to the new memory before gating substitutions.",
+    "started": "2026-12-26",
+    "updated": "2026-12-26",
+    "artifacts": [
+      "data/results/controlled/efficiency/README.md",
+      "data/results/controlled/efficiency/additional.json",
+      "data/results/controlled/efficiency/audit.json",
+      "data/results/controlled/efficiency/beam.json",
+      "data/results/controlled/efficiency/beam10.json",
+      "data/results/controlled/efficiency/locomo.json",
+      "data/results/controlled/efficiency/longmem.json",
+      "data/results/controlled/efficiency/reuse.json",
+      "data/results/controlled/efficiency/reuse_extra.json",
+      "data/results/controlled/efficiency/reuse_lme.json",
+      "data/results/controlled/efficiency/timing.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-SEMANTIC-ADAPTIVE-20261226"
+    ],
+    "notes": "Matched source coverage, native graphs, separate wider-retry audit and warm serial HTTP sample. The models share the SQuAD2 task. No generated answers or paid providers."
+  },
+  {
+    "id": "EXP-SEMANTIC-ADAPTIVE-20261226",
+    "title": "Native semantic graph and adaptive recall",
+    "status": "completed",
+    "hypothesis": "A scoped semantic neighbor and one confidence-triggered retry can recover missing evidence without discarding useful direct matches.",
+    "result": "Combined coverage moved from 101/136 to 103/136 on LoCoMo and from 26/30 to 27/30 on LongMemEval-S. BEAM stayed at 18/20. Advisory flagged 27/29 negatives and 12/30 positives as weak.",
+    "decision": "Keep opt-in. Test independent verification and cheaper triggers before expanding use.",
+    "started": "2026-12-26",
+    "updated": "2026-12-26",
+    "artifacts": [
+      "data/results/controlled/tracks/README.md",
+      "data/results/controlled/tracks/native.json",
+      "data/results/controlled/tracks/beam.json",
+      "data/results/controlled/tracks/beam10.json",
+      "data/results/controlled/tracks/union.json",
+      "data/results/controlled/tracks/mutual.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-SELECTIVE-RECALL-20261226",
+      "EXP-GRAPH-VALUE-20261111",
+      "EXP-NEG-CONTROL"
+    ],
+    "notes": "Native enrichment linker on frozen corpora. The confidence score is uncalibrated. No paid providers or generated answers."
+  },
+  {
+    "id": "EXP-SELECTIVE-RECALL-20261226",
+    "title": "Selective graph expansion and evidence-aware abstention",
+    "status": "completed",
+    "hypothesis": "Selective traversal can improve linked evidence coverage and a local answerability check can reject unsupported questions without losing useful results.",
+    "result": "Selective expansion moved linked procedure lookups from 1/16 to 15/16 and tied default on the two public replay sets. Complete checks rejected 15/18 short negatives but lost three paraphrases. On individual LoCoMo turns, coverage fell from 72/136 to 27/136.",
+    "decision": "Keep both opt-in. Test naturally occurring semantic edges and calibrate abstention on independent conversational examples.",
+    "started": "2026-12-26",
+    "updated": "2026-12-26",
+    "artifacts": [
+      "data/results/controlled/policies.md",
+      "data/results/controlled/policies.json",
+      "data/results/controlled/excerpt.json",
+      "data/results/controlled/turns.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-GRAPH-VALUE-20261111",
+      "EXP-NEG-CONTROL",
+      "EXP-ORIGINAL-TEXT-20261111"
+    ],
+    "notes": "Five paired HTTP arms using BGE-small and a local SQuAD2 model. Exploratory source coverage and empty-list checks only."
+  },
+  {
     "id": "EXP-GRAPH-VALUE-20261111",
     "title": "Controlled graph expansion and scope diagnostic",
     "status": "in-progress",

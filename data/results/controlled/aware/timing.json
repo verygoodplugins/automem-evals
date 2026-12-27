@@ -1,0 +1,110 @@
+{
+  "large": {
+    "generation": {
+      "aware": {
+        "n": 12,
+        "median_ms": 2036.88,
+        "p95_ms": 2226.466,
+        "paired_delta_ms": 220.13
+      },
+      "aware_verified": {
+        "n": 12,
+        "median_ms": 2195.07,
+        "p95_ms": 2359.238,
+        "paired_delta_ms": 369.24
+      },
+      "packing": {
+        "n": 12,
+        "median_ms": 1820.41,
+        "p95_ms": 2568.848,
+        "paired_delta_ms": 19.36
+      },
+      "packing_verified": {
+        "n": 12,
+        "median_ms": 1908.78,
+        "p95_ms": 2829.928,
+        "paired_delta_ms": 130.13
+      },
+      "baseline": {
+        "n": 12,
+        "median_ms": 1815.93,
+        "p95_ms": 2107.375,
+        "paired_delta_ms": 0.0
+      },
+      "baseline_verified": {
+        "n": 12,
+        "median_ms": 1982.0,
+        "p95_ms": 2257.731,
+        "paired_delta_ms": 159.55
+      }
+    },
+    "scored_drafts": {
+      "aware": {
+        "n": 9,
+        "median_check_ms": 180.69
+      },
+      "packing": {
+        "n": 10,
+        "median_check_ms": 139.79
+      },
+      "baseline": {
+        "n": 8,
+        "median_check_ms": 166.26
+      }
+    }
+  },
+  "base": {
+    "generation": {
+      "aware": {
+        "n": 12,
+        "median_ms": 754.85,
+        "p95_ms": 1001.932,
+        "paired_delta_ms": 43.6
+      },
+      "aware_verified": {
+        "n": 12,
+        "median_ms": 945.14,
+        "p95_ms": 1249.533,
+        "paired_delta_ms": 161.05
+      },
+      "packing": {
+        "n": 12,
+        "median_ms": 719.24,
+        "p95_ms": 1150.882,
+        "paired_delta_ms": 60.9
+      },
+      "packing_verified": {
+        "n": 12,
+        "median_ms": 886.32,
+        "p95_ms": 1239.628,
+        "paired_delta_ms": 220.7
+      },
+      "baseline": {
+        "n": 12,
+        "median_ms": 698.77,
+        "p95_ms": 988.036,
+        "paired_delta_ms": 0.0
+      },
+      "baseline_verified": {
+        "n": 12,
+        "median_ms": 890.3,
+        "p95_ms": 1276.16,
+        "paired_delta_ms": 198.06
+      }
+    },
+    "scored_drafts": {
+      "aware": {
+        "n": 10,
+        "median_check_ms": 175.15
+      },
+      "baseline": {
+        "n": 9,
+        "median_check_ms": 211.16
+      },
+      "packing": {
+        "n": 10,
+        "median_check_ms": 138.77
+      }
+    }
+  }
+}

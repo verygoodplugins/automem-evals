@@ -1,0 +1,2061 @@
+{
+  "reader": "large",
+  "revision": "0be7ba1a4e2eb0bc218944cfac36fd405ed94eb6",
+  "removed": 73,
+  "positive": {
+    "n": 48,
+    "decodes": 192,
+    "arms": {
+      "default": {
+        "covered": 46,
+        "visible": {
+          "original": 10,
+          "prior": 18,
+          "selective": 18
+        },
+        "tokens": {
+          "original": 448.2,
+          "prior": 509.3,
+          "selective": 510
+        },
+        "changed": 24,
+        "policies": {
+          "original": {
+            "correct": 8,
+            "f1": 0.244078,
+            "abstain": 14,
+            "empty": 0
+          },
+          "prior": {
+            "correct": 12,
+            "f1": 0.366525,
+            "abstain": 9,
+            "empty": 0
+          },
+          "enriched": {
+            "correct": 12,
+            "f1": 0.360771,
+            "abstain": 11,
+            "empty": 0
+          },
+          "reranked": {
+            "correct": 12,
+            "f1": 0.366525,
+            "abstain": 9,
+            "empty": 0
+          },
+          "both": {
+            "correct": 12,
+            "f1": 0.360771,
+            "abstain": 11,
+            "empty": 0
+          },
+          "alternate": {
+            "correct": 12,
+            "f1": 0.352472,
+            "abstain": 8,
+            "empty": 0
+          },
+          "enriched_alternate": {
+            "correct": 11,
+            "f1": 0.34222,
+            "abstain": 4,
+            "empty": 0
+          }
+        },
+        "candidates": {
+          "prior": {
+            "distinct": 20,
+            "eligible": 13,
+            "switched": 1,
+            "alternate_only_correct": 2,
+            "incumbent_only_correct": 2
+          },
+          "selective": {
+            "distinct": 20,
+            "eligible": 11,
+            "switched": 0,
+            "alternate_only_correct": 1,
+            "incumbent_only_correct": 2
+          }
+        },
+        "paired": {
+          "original to prior": {
+            "wins": 6,
+            "losses": 2,
+            "p": 0.2890625,
+            "delta_f1": 0.122447,
+            "interval": [
+              0.012826,
+              0.232552
+            ]
+          },
+          "prior to enriched": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.005754,
+            "interval": [
+              -0.017361,
+              0.002381
+            ]
+          },
+          "prior to reranked": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "prior to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.005754,
+            "interval": [
+              -0.017361,
+              0.002381
+            ]
+          },
+          "enriched to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "combined": {
+        "covered": 46,
+        "visible": {
+          "original": 10,
+          "prior": 18,
+          "selective": 18
+        },
+        "tokens": {
+          "original": 448.2,
+          "prior": 509.3,
+          "selective": 510
+        },
+        "changed": 24,
+        "policies": {
+          "original": {
+            "correct": 8,
+            "f1": 0.244078,
+            "abstain": 14,
+            "empty": 0
+          },
+          "prior": {
+            "correct": 12,
+            "f1": 0.366525,
+            "abstain": 9,
+            "empty": 0
+          },
+          "enriched": {
+            "correct": 12,
+            "f1": 0.360771,
+            "abstain": 11,
+            "empty": 0
+          },
+          "reranked": {
+            "correct": 12,
+            "f1": 0.366525,
+            "abstain": 9,
+            "empty": 0
+          },
+          "both": {
+            "correct": 12,
+            "f1": 0.360771,
+            "abstain": 11,
+            "empty": 0
+          },
+          "alternate": {
+            "correct": 12,
+            "f1": 0.352472,
+            "abstain": 8,
+            "empty": 0
+          },
+          "enriched_alternate": {
+            "correct": 11,
+            "f1": 0.34222,
+            "abstain": 4,
+            "empty": 0
+          }
+        },
+        "candidates": {
+          "prior": {
+            "distinct": 20,
+            "eligible": 13,
+            "switched": 1,
+            "alternate_only_correct": 2,
+            "incumbent_only_correct": 2
+          },
+          "selective": {
+            "distinct": 20,
+            "eligible": 11,
+            "switched": 0,
+            "alternate_only_correct": 1,
+            "incumbent_only_correct": 2
+          }
+        },
+        "paired": {
+          "original to prior": {
+            "wins": 6,
+            "losses": 2,
+            "p": 0.2890625,
+            "delta_f1": 0.122447,
+            "interval": [
+              0.012826,
+              0.232552
+            ]
+          },
+          "prior to enriched": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.005754,
+            "interval": [
+              -0.017361,
+              0.002381
+            ]
+          },
+          "prior to reranked": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "prior to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.005754,
+            "interval": [
+              -0.017361,
+              0.002381
+            ]
+          },
+          "enriched to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "vs_default_original": {
+      "prior": {
+        "wins": 6,
+        "losses": 2,
+        "p": 0.2890625,
+        "delta_f1": 0.122447,
+        "interval": [
+          0.012826,
+          0.232552
+        ]
+      },
+      "enriched": {
+        "wins": 6,
+        "losses": 2,
+        "p": 0.2890625,
+        "delta_f1": 0.116693,
+        "interval": [
+          0.007945,
+          0.229285
+        ]
+      },
+      "reranked": {
+        "wins": 6,
+        "losses": 2,
+        "p": 0.2890625,
+        "delta_f1": 0.122447,
+        "interval": [
+          0.012826,
+          0.232552
+        ]
+      },
+      "both": {
+        "wins": 6,
+        "losses": 2,
+        "p": 0.2890625,
+        "delta_f1": 0.116693,
+        "interval": [
+          0.007945,
+          0.229285
+        ]
+      }
+    }
+  },
+  "intact": {
+    "n": 24,
+    "decodes": 92,
+    "arms": {
+      "default": {
+        "covered": 23,
+        "visible": {
+          "original": 5,
+          "prior": 11,
+          "selective": 11
+        },
+        "tokens": {
+          "original": 447.9,
+          "prior": 511.5,
+          "selective": 511.6
+        },
+        "changed": 10,
+        "policies": {
+          "original": {
+            "correct": 5,
+            "f1": 0.271976,
+            "abstain": 10,
+            "empty": 0
+          },
+          "prior": {
+            "correct": 7,
+            "f1": 0.441284,
+            "abstain": 4,
+            "empty": 0
+          },
+          "enriched": {
+            "correct": 7,
+            "f1": 0.436721,
+            "abstain": 4,
+            "empty": 0
+          },
+          "reranked": {
+            "correct": 7,
+            "f1": 0.441284,
+            "abstain": 4,
+            "empty": 0
+          },
+          "both": {
+            "correct": 7,
+            "f1": 0.436721,
+            "abstain": 4,
+            "empty": 0
+          },
+          "alternate": {
+            "correct": 7,
+            "f1": 0.418316,
+            "abstain": 3,
+            "empty": 0
+          },
+          "enriched_alternate": {
+            "correct": 6,
+            "f1": 0.397483,
+            "abstain": 3,
+            "empty": 0
+          }
+        },
+        "candidates": {
+          "prior": {
+            "distinct": 6,
+            "eligible": 5,
+            "switched": 0,
+            "alternate_only_correct": 1,
+            "incumbent_only_correct": 1
+          },
+          "selective": {
+            "distinct": 7,
+            "eligible": 4,
+            "switched": 0,
+            "alternate_only_correct": 0,
+            "incumbent_only_correct": 1
+          }
+        },
+        "paired": {
+          "original to prior": {
+            "wins": 4,
+            "losses": 2,
+            "p": 0.6875,
+            "delta_f1": 0.169308,
+            "interval": [
+              -0.01232,
+              0.359732
+            ]
+          },
+          "prior to enriched": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.004563,
+            "interval": [
+              -0.020833,
+              0.007143
+            ]
+          },
+          "prior to reranked": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "prior to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.004563,
+            "interval": [
+              -0.020833,
+              0.007143
+            ]
+          },
+          "enriched to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "combined": {
+        "covered": 23,
+        "visible": {
+          "original": 5,
+          "prior": 11,
+          "selective": 11
+        },
+        "tokens": {
+          "original": 447.9,
+          "prior": 511.5,
+          "selective": 511.6
+        },
+        "changed": 10,
+        "policies": {
+          "original": {
+            "correct": 5,
+            "f1": 0.271976,
+            "abstain": 10,
+            "empty": 0
+          },
+          "prior": {
+            "correct": 7,
+            "f1": 0.441284,
+            "abstain": 4,
+            "empty": 0
+          },
+          "enriched": {
+            "correct": 7,
+            "f1": 0.436721,
+            "abstain": 4,
+            "empty": 0
+          },
+          "reranked": {
+            "correct": 7,
+            "f1": 0.441284,
+            "abstain": 4,
+            "empty": 0
+          },
+          "both": {
+            "correct": 7,
+            "f1": 0.436721,
+            "abstain": 4,
+            "empty": 0
+          },
+          "alternate": {
+            "correct": 7,
+            "f1": 0.418316,
+            "abstain": 3,
+            "empty": 0
+          },
+          "enriched_alternate": {
+            "correct": 6,
+            "f1": 0.397483,
+            "abstain": 3,
+            "empty": 0
+          }
+        },
+        "candidates": {
+          "prior": {
+            "distinct": 6,
+            "eligible": 5,
+            "switched": 0,
+            "alternate_only_correct": 1,
+            "incumbent_only_correct": 1
+          },
+          "selective": {
+            "distinct": 7,
+            "eligible": 4,
+            "switched": 0,
+            "alternate_only_correct": 0,
+            "incumbent_only_correct": 1
+          }
+        },
+        "paired": {
+          "original to prior": {
+            "wins": 4,
+            "losses": 2,
+            "p": 0.6875,
+            "delta_f1": 0.169308,
+            "interval": [
+              -0.01232,
+              0.359732
+            ]
+          },
+          "prior to enriched": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.004563,
+            "interval": [
+              -0.020833,
+              0.007143
+            ]
+          },
+          "prior to reranked": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "prior to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.004563,
+            "interval": [
+              -0.020833,
+              0.007143
+            ]
+          },
+          "enriched to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "vs_default_original": {
+      "prior": {
+        "wins": 4,
+        "losses": 2,
+        "p": 0.6875,
+        "delta_f1": 0.169308,
+        "interval": [
+          -0.01232,
+          0.359732
+        ]
+      },
+      "enriched": {
+        "wins": 4,
+        "losses": 2,
+        "p": 0.6875,
+        "delta_f1": 0.164744,
+        "interval": [
+          -0.016426,
+          0.354639
+        ]
+      },
+      "reranked": {
+        "wins": 4,
+        "losses": 2,
+        "p": 0.6875,
+        "delta_f1": 0.169308,
+        "interval": [
+          -0.01232,
+          0.359732
+        ]
+      },
+      "both": {
+        "wins": 4,
+        "losses": 2,
+        "p": 0.6875,
+        "delta_f1": 0.164744,
+        "interval": [
+          -0.016426,
+          0.354639
+        ]
+      }
+    }
+  },
+  "filtered": {
+    "n": 24,
+    "decodes": 100,
+    "arms": {
+      "default": {
+        "covered": 23,
+        "visible": {
+          "original": 5,
+          "prior": 7,
+          "selective": 7
+        },
+        "tokens": {
+          "original": 448.4,
+          "prior": 507.0,
+          "selective": 508.4
+        },
+        "changed": 14,
+        "policies": {
+          "original": {
+            "correct": 3,
+            "f1": 0.216179,
+            "abstain": 4,
+            "empty": 0
+          },
+          "prior": {
+            "correct": 5,
+            "f1": 0.291766,
+            "abstain": 5,
+            "empty": 0
+          },
+          "enriched": {
+            "correct": 5,
+            "f1": 0.284821,
+            "abstain": 7,
+            "empty": 0
+          },
+          "reranked": {
+            "correct": 5,
+            "f1": 0.291766,
+            "abstain": 5,
+            "empty": 0
+          },
+          "both": {
+            "correct": 5,
+            "f1": 0.284821,
+            "abstain": 7,
+            "empty": 0
+          },
+          "alternate": {
+            "correct": 5,
+            "f1": 0.286628,
+            "abstain": 5,
+            "empty": 0
+          },
+          "enriched_alternate": {
+            "correct": 5,
+            "f1": 0.286958,
+            "abstain": 1,
+            "empty": 0
+          }
+        },
+        "candidates": {
+          "prior": {
+            "distinct": 14,
+            "eligible": 8,
+            "switched": 1,
+            "alternate_only_correct": 1,
+            "incumbent_only_correct": 1
+          },
+          "selective": {
+            "distinct": 13,
+            "eligible": 7,
+            "switched": 0,
+            "alternate_only_correct": 1,
+            "incumbent_only_correct": 1
+          }
+        },
+        "paired": {
+          "original to prior": {
+            "wins": 2,
+            "losses": 0,
+            "p": 0.5,
+            "delta_f1": 0.075587,
+            "interval": [
+              -0.02867,
+              0.19677
+            ]
+          },
+          "prior to enriched": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.006944,
+            "interval": [
+              -0.020833,
+              0.0
+            ]
+          },
+          "prior to reranked": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "prior to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.006944,
+            "interval": [
+              -0.020833,
+              0.0
+            ]
+          },
+          "enriched to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "combined": {
+        "covered": 23,
+        "visible": {
+          "original": 5,
+          "prior": 7,
+          "selective": 7
+        },
+        "tokens": {
+          "original": 448.4,
+          "prior": 507.0,
+          "selective": 508.4
+        },
+        "changed": 14,
+        "policies": {
+          "original": {
+            "correct": 3,
+            "f1": 0.216179,
+            "abstain": 4,
+            "empty": 0
+          },
+          "prior": {
+            "correct": 5,
+            "f1": 0.291766,
+            "abstain": 5,
+            "empty": 0
+          },
+          "enriched": {
+            "correct": 5,
+            "f1": 0.284821,
+            "abstain": 7,
+            "empty": 0
+          },
+          "reranked": {
+            "correct": 5,
+            "f1": 0.291766,
+            "abstain": 5,
+            "empty": 0
+          },
+          "both": {
+            "correct": 5,
+            "f1": 0.284821,
+            "abstain": 7,
+            "empty": 0
+          },
+          "alternate": {
+            "correct": 5,
+            "f1": 0.286628,
+            "abstain": 5,
+            "empty": 0
+          },
+          "enriched_alternate": {
+            "correct": 5,
+            "f1": 0.286958,
+            "abstain": 1,
+            "empty": 0
+          }
+        },
+        "candidates": {
+          "prior": {
+            "distinct": 14,
+            "eligible": 8,
+            "switched": 1,
+            "alternate_only_correct": 1,
+            "incumbent_only_correct": 1
+          },
+          "selective": {
+            "distinct": 13,
+            "eligible": 7,
+            "switched": 0,
+            "alternate_only_correct": 1,
+            "incumbent_only_correct": 1
+          }
+        },
+        "paired": {
+          "original to prior": {
+            "wins": 2,
+            "losses": 0,
+            "p": 0.5,
+            "delta_f1": 0.075587,
+            "interval": [
+              -0.02867,
+              0.19677
+            ]
+          },
+          "prior to enriched": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.006944,
+            "interval": [
+              -0.020833,
+              0.0
+            ]
+          },
+          "prior to reranked": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "prior to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": -0.006944,
+            "interval": [
+              -0.020833,
+              0.0
+            ]
+          },
+          "enriched to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1,
+            "delta_f1": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "vs_default_original": {
+      "prior": {
+        "wins": 2,
+        "losses": 0,
+        "p": 0.5,
+        "delta_f1": 0.075587,
+        "interval": [
+          -0.02867,
+          0.19677
+        ]
+      },
+      "enriched": {
+        "wins": 2,
+        "losses": 0,
+        "p": 0.5,
+        "delta_f1": 0.068643,
+        "interval": [
+          -0.037479,
+          0.189143
+        ]
+      },
+      "reranked": {
+        "wins": 2,
+        "losses": 0,
+        "p": 0.5,
+        "delta_f1": 0.075587,
+        "interval": [
+          -0.02867,
+          0.19677
+        ]
+      },
+      "both": {
+        "wins": 2,
+        "losses": 0,
+        "p": 0.5,
+        "delta_f1": 0.068643,
+        "interval": [
+          -0.037479,
+          0.189143
+        ]
+      }
+    }
+  },
+  "withheld": {
+    "n": 12,
+    "decodes": 44,
+    "arms": {
+      "default": {
+        "covered": 0,
+        "visible": {
+          "original": 0,
+          "prior": 0,
+          "selective": 0
+        },
+        "tokens": {
+          "original": 447.2,
+          "prior": 503.4,
+          "selective": 505.4
+        },
+        "changed": 4,
+        "policies": {
+          "original": {
+            "correct": 10,
+            "f1": null,
+            "abstain": 10,
+            "empty": 0
+          },
+          "prior": {
+            "correct": 7,
+            "f1": null,
+            "abstain": 7,
+            "empty": 0
+          },
+          "enriched": {
+            "correct": 7,
+            "f1": null,
+            "abstain": 7,
+            "empty": 0
+          },
+          "reranked": {
+            "correct": 7,
+            "f1": null,
+            "abstain": 7,
+            "empty": 0
+          },
+          "both": {
+            "correct": 7,
+            "f1": null,
+            "abstain": 7,
+            "empty": 0
+          },
+          "alternate": {
+            "correct": 3,
+            "f1": null,
+            "abstain": 3,
+            "empty": 0
+          },
+          "enriched_alternate": {
+            "correct": 4,
+            "f1": null,
+            "abstain": 4,
+            "empty": 0
+          }
+        },
+        "candidates": {
+          "prior": {
+            "distinct": 8,
+            "eligible": 3,
+            "switched": 0,
+            "alternate_only_correct": 0,
+            "incumbent_only_correct": 4
+          },
+          "selective": {
+            "distinct": 7,
+            "eligible": 2,
+            "switched": 0,
+            "alternate_only_correct": 0,
+            "incumbent_only_correct": 3
+          }
+        },
+        "paired": {
+          "original to prior": {
+            "wins": 0,
+            "losses": 3,
+            "p": 0.25
+          },
+          "prior to enriched": {
+            "wins": 1,
+            "losses": 1,
+            "p": 1
+          },
+          "prior to reranked": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1
+          },
+          "prior to both": {
+            "wins": 1,
+            "losses": 1,
+            "p": 1
+          },
+          "enriched to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1
+          }
+        }
+      },
+      "combined": {
+        "covered": 0,
+        "visible": {
+          "original": 0,
+          "prior": 0,
+          "selective": 0
+        },
+        "tokens": {
+          "original": 447.2,
+          "prior": 503.4,
+          "selective": 505.4
+        },
+        "changed": 4,
+        "policies": {
+          "original": {
+            "correct": 10,
+            "f1": null,
+            "abstain": 10,
+            "empty": 0
+          },
+          "prior": {
+            "correct": 7,
+            "f1": null,
+            "abstain": 7,
+            "empty": 0
+          },
+          "enriched": {
+            "correct": 7,
+            "f1": null,
+            "abstain": 7,
+            "empty": 0
+          },
+          "reranked": {
+            "correct": 7,
+            "f1": null,
+            "abstain": 7,
+            "empty": 0
+          },
+          "both": {
+            "correct": 7,
+            "f1": null,
+            "abstain": 7,
+            "empty": 0
+          },
+          "alternate": {
+            "correct": 3,
+            "f1": null,
+            "abstain": 3,
+            "empty": 0
+          },
+          "enriched_alternate": {
+            "correct": 4,
+            "f1": null,
+            "abstain": 4,
+            "empty": 0
+          }
+        },
+        "candidates": {
+          "prior": {
+            "distinct": 8,
+            "eligible": 3,
+            "switched": 0,
+            "alternate_only_correct": 0,
+            "incumbent_only_correct": 4
+          },
+          "selective": {
+            "distinct": 7,
+            "eligible": 2,
+            "switched": 0,
+            "alternate_only_correct": 0,
+            "incumbent_only_correct": 3
+          }
+        },
+        "paired": {
+          "original to prior": {
+            "wins": 0,
+            "losses": 3,
+            "p": 0.25
+          },
+          "prior to enriched": {
+            "wins": 1,
+            "losses": 1,
+            "p": 1
+          },
+          "prior to reranked": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1
+          },
+          "prior to both": {
+            "wins": 1,
+            "losses": 1,
+            "p": 1
+          },
+          "enriched to both": {
+            "wins": 0,
+            "losses": 0,
+            "p": 1
+          }
+        }
+      }
+    },
+    "vs_default_original": {
+      "prior": {
+        "wins": 0,
+        "losses": 3,
+        "p": 0.25
+      },
+      "enriched": {
+        "wins": 0,
+        "losses": 3,
+        "p": 0.25
+      },
+      "reranked": {
+        "wins": 0,
+        "losses": 3,
+        "p": 0.25
+      },
+      "both": {
+        "wins": 0,
+        "losses": 3,
+        "p": 0.25
+      }
+    }
+  },
+  "types": {
+    "knowledge-update": {
+      "n": 8,
+      "decodes": 32,
+      "arms": {
+        "default": {
+          "covered": 8,
+          "visible": {
+            "original": 4,
+            "prior": 6,
+            "selective": 6
+          },
+          "tokens": {
+            "original": 445.6,
+            "prior": 512,
+            "selective": 512
+          },
+          "changed": 4,
+          "policies": {
+            "original": {
+              "correct": 5,
+              "f1": 0.625,
+              "abstain": 2,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 6,
+              "f1": 0.8125,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 6,
+              "f1": 0.8125,
+              "abstain": 0,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 6,
+              "f1": 0.8125,
+              "abstain": 0,
+              "empty": 0
+            },
+            "both": {
+              "correct": 6,
+              "f1": 0.8125,
+              "abstain": 0,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 6,
+              "f1": 0.75,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 5,
+              "f1": 0.6875,
+              "abstain": 0,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 2,
+              "eligible": 2,
+              "switched": 0,
+              "alternate_only_correct": 1,
+              "incumbent_only_correct": 1
+            },
+            "selective": {
+              "distinct": 1,
+              "eligible": 1,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 1
+            }
+          }
+        },
+        "combined": {
+          "covered": 8,
+          "visible": {
+            "original": 4,
+            "prior": 6,
+            "selective": 6
+          },
+          "tokens": {
+            "original": 445.6,
+            "prior": 512,
+            "selective": 512
+          },
+          "changed": 4,
+          "policies": {
+            "original": {
+              "correct": 5,
+              "f1": 0.625,
+              "abstain": 2,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 6,
+              "f1": 0.8125,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 6,
+              "f1": 0.8125,
+              "abstain": 0,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 6,
+              "f1": 0.8125,
+              "abstain": 0,
+              "empty": 0
+            },
+            "both": {
+              "correct": 6,
+              "f1": 0.8125,
+              "abstain": 0,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 6,
+              "f1": 0.75,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 5,
+              "f1": 0.6875,
+              "abstain": 0,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 2,
+              "eligible": 2,
+              "switched": 0,
+              "alternate_only_correct": 1,
+              "incumbent_only_correct": 1
+            },
+            "selective": {
+              "distinct": 1,
+              "eligible": 1,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 1
+            }
+          }
+        }
+      }
+    },
+    "multi-session": {
+      "n": 8,
+      "decodes": 34,
+      "arms": {
+        "default": {
+          "covered": 7,
+          "visible": {
+            "original": 0,
+            "prior": 2,
+            "selective": 2
+          },
+          "tokens": {
+            "original": 443.1,
+            "prior": 511.4,
+            "selective": 512
+          },
+          "changed": 5,
+          "policies": {
+            "original": {
+              "correct": 1,
+              "f1": 0.125,
+              "abstain": 5,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 4,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 5,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 4,
+              "empty": 0
+            },
+            "both": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 5,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 4,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 2,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 4,
+              "eligible": 2,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            },
+            "selective": {
+              "distinct": 6,
+              "eligible": 2,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            }
+          }
+        },
+        "combined": {
+          "covered": 7,
+          "visible": {
+            "original": 0,
+            "prior": 2,
+            "selective": 2
+          },
+          "tokens": {
+            "original": 443.1,
+            "prior": 511.4,
+            "selective": 512
+          },
+          "changed": 5,
+          "policies": {
+            "original": {
+              "correct": 1,
+              "f1": 0.125,
+              "abstain": 5,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 4,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 5,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 4,
+              "empty": 0
+            },
+            "both": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 5,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 4,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 0,
+              "f1": 0.0,
+              "abstain": 2,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 4,
+              "eligible": 2,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            },
+            "selective": {
+              "distinct": 6,
+              "eligible": 2,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            }
+          }
+        }
+      }
+    },
+    "single-session-assistant": {
+      "n": 8,
+      "decodes": 34,
+      "arms": {
+        "default": {
+          "covered": 8,
+          "visible": {
+            "original": 1,
+            "prior": 4,
+            "selective": 4
+          },
+          "tokens": {
+            "original": 454.6,
+            "prior": 507.9,
+            "selective": 511.5
+          },
+          "changed": 5,
+          "policies": {
+            "original": {
+              "correct": 0,
+              "f1": 0.041667,
+              "abstain": 2,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 3,
+              "f1": 0.56728,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 3,
+              "f1": 0.56728,
+              "abstain": 1,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 3,
+              "f1": 0.56728,
+              "abstain": 0,
+              "empty": 0
+            },
+            "both": {
+              "correct": 3,
+              "f1": 0.56728,
+              "abstain": 1,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 2,
+              "f1": 0.423611,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 2,
+              "f1": 0.424603,
+              "abstain": 0,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 4,
+              "eligible": 4,
+              "switched": 1,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 1
+            },
+            "selective": {
+              "distinct": 3,
+              "eligible": 2,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 1
+            }
+          }
+        },
+        "combined": {
+          "covered": 8,
+          "visible": {
+            "original": 1,
+            "prior": 4,
+            "selective": 4
+          },
+          "tokens": {
+            "original": 454.6,
+            "prior": 507.9,
+            "selective": 511.5
+          },
+          "changed": 5,
+          "policies": {
+            "original": {
+              "correct": 0,
+              "f1": 0.041667,
+              "abstain": 2,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 3,
+              "f1": 0.56728,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 3,
+              "f1": 0.56728,
+              "abstain": 1,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 3,
+              "f1": 0.56728,
+              "abstain": 0,
+              "empty": 0
+            },
+            "both": {
+              "correct": 3,
+              "f1": 0.56728,
+              "abstain": 1,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 2,
+              "f1": 0.423611,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 2,
+              "f1": 0.424603,
+              "abstain": 0,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 4,
+              "eligible": 4,
+              "switched": 1,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 1
+            },
+            "selective": {
+              "distinct": 3,
+              "eligible": 2,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 1
+            }
+          }
+        }
+      }
+    },
+    "single-session-preference": {
+      "n": 8,
+      "decodes": 24,
+      "arms": {
+        "default": {
+          "covered": 8,
+          "visible": {
+            "original": 0,
+            "prior": 0,
+            "selective": 0
+          },
+          "tokens": {
+            "original": 443.8,
+            "prior": 501.2,
+            "selective": 501.2
+          },
+          "changed": 0,
+          "policies": {
+            "original": {
+              "correct": 0,
+              "f1": 0.017144,
+              "abstain": 2,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 0,
+              "f1": 0.020064,
+              "abstain": 1,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 0,
+              "f1": 0.020064,
+              "abstain": 1,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 0,
+              "f1": 0.020064,
+              "abstain": 1,
+              "empty": 0
+            },
+            "both": {
+              "correct": 0,
+              "f1": 0.020064,
+              "abstain": 1,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 0,
+              "f1": 0.058581,
+              "abstain": 1,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 0,
+              "f1": 0.058581,
+              "abstain": 1,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 4,
+              "eligible": 4,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            },
+            "selective": {
+              "distinct": 4,
+              "eligible": 4,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            }
+          }
+        },
+        "combined": {
+          "covered": 8,
+          "visible": {
+            "original": 0,
+            "prior": 0,
+            "selective": 0
+          },
+          "tokens": {
+            "original": 443.8,
+            "prior": 501.2,
+            "selective": 501.2
+          },
+          "changed": 0,
+          "policies": {
+            "original": {
+              "correct": 0,
+              "f1": 0.017144,
+              "abstain": 2,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 0,
+              "f1": 0.020064,
+              "abstain": 1,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 0,
+              "f1": 0.020064,
+              "abstain": 1,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 0,
+              "f1": 0.020064,
+              "abstain": 1,
+              "empty": 0
+            },
+            "both": {
+              "correct": 0,
+              "f1": 0.020064,
+              "abstain": 1,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 0,
+              "f1": 0.058581,
+              "abstain": 1,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 0,
+              "f1": 0.058581,
+              "abstain": 1,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 4,
+              "eligible": 4,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            },
+            "selective": {
+              "distinct": 4,
+              "eligible": 4,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            }
+          }
+        }
+      }
+    },
+    "single-session-user": {
+      "n": 8,
+      "decodes": 28,
+      "arms": {
+        "default": {
+          "covered": 8,
+          "visible": {
+            "original": 3,
+            "prior": 5,
+            "selective": 5
+          },
+          "tokens": {
+            "original": 455.4,
+            "prior": 511.2,
+            "selective": 511.2
+          },
+          "changed": 2,
+          "policies": {
+            "original": {
+              "correct": 1,
+              "f1": 0.478571,
+              "abstain": 1,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 2,
+              "f1": 0.577083,
+              "abstain": 1,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 2,
+              "f1": 0.584226,
+              "abstain": 1,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 2,
+              "f1": 0.577083,
+              "abstain": 1,
+              "empty": 0
+            },
+            "both": {
+              "correct": 2,
+              "f1": 0.584226,
+              "abstain": 1,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 3,
+              "f1": 0.702083,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 3,
+              "f1": 0.702083,
+              "abstain": 0,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 1,
+              "eligible": 0,
+              "switched": 0,
+              "alternate_only_correct": 1,
+              "incumbent_only_correct": 0
+            },
+            "selective": {
+              "distinct": 2,
+              "eligible": 1,
+              "switched": 0,
+              "alternate_only_correct": 1,
+              "incumbent_only_correct": 0
+            }
+          }
+        },
+        "combined": {
+          "covered": 8,
+          "visible": {
+            "original": 3,
+            "prior": 5,
+            "selective": 5
+          },
+          "tokens": {
+            "original": 455.4,
+            "prior": 511.2,
+            "selective": 511.2
+          },
+          "changed": 2,
+          "policies": {
+            "original": {
+              "correct": 1,
+              "f1": 0.478571,
+              "abstain": 1,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 2,
+              "f1": 0.577083,
+              "abstain": 1,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 2,
+              "f1": 0.584226,
+              "abstain": 1,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 2,
+              "f1": 0.577083,
+              "abstain": 1,
+              "empty": 0
+            },
+            "both": {
+              "correct": 2,
+              "f1": 0.584226,
+              "abstain": 1,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 3,
+              "f1": 0.702083,
+              "abstain": 0,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 3,
+              "f1": 0.702083,
+              "abstain": 0,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 1,
+              "eligible": 0,
+              "switched": 0,
+              "alternate_only_correct": 1,
+              "incumbent_only_correct": 0
+            },
+            "selective": {
+              "distinct": 2,
+              "eligible": 1,
+              "switched": 0,
+              "alternate_only_correct": 1,
+              "incumbent_only_correct": 0
+            }
+          }
+        }
+      }
+    },
+    "temporal-reasoning": {
+      "n": 8,
+      "decodes": 40,
+      "arms": {
+        "default": {
+          "covered": 7,
+          "visible": {
+            "original": 2,
+            "prior": 1,
+            "selective": 1
+          },
+          "tokens": {
+            "original": 446.5,
+            "prior": 512,
+            "selective": 512
+          },
+          "changed": 8,
+          "policies": {
+            "original": {
+              "correct": 1,
+              "f1": 0.177083,
+              "abstain": 2,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 1,
+              "f1": 0.222222,
+              "abstain": 3,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 1,
+              "f1": 0.180556,
+              "abstain": 3,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 1,
+              "f1": 0.222222,
+              "abstain": 3,
+              "empty": 0
+            },
+            "both": {
+              "correct": 1,
+              "f1": 0.180556,
+              "abstain": 3,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 1,
+              "f1": 0.180556,
+              "abstain": 3,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 1,
+              "f1": 0.180556,
+              "abstain": 1,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 5,
+              "eligible": 1,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            },
+            "selective": {
+              "distinct": 4,
+              "eligible": 1,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            }
+          }
+        },
+        "combined": {
+          "covered": 7,
+          "visible": {
+            "original": 2,
+            "prior": 1,
+            "selective": 1
+          },
+          "tokens": {
+            "original": 446.5,
+            "prior": 512,
+            "selective": 512
+          },
+          "changed": 8,
+          "policies": {
+            "original": {
+              "correct": 1,
+              "f1": 0.177083,
+              "abstain": 2,
+              "empty": 0
+            },
+            "prior": {
+              "correct": 1,
+              "f1": 0.222222,
+              "abstain": 3,
+              "empty": 0
+            },
+            "enriched": {
+              "correct": 1,
+              "f1": 0.180556,
+              "abstain": 3,
+              "empty": 0
+            },
+            "reranked": {
+              "correct": 1,
+              "f1": 0.222222,
+              "abstain": 3,
+              "empty": 0
+            },
+            "both": {
+              "correct": 1,
+              "f1": 0.180556,
+              "abstain": 3,
+              "empty": 0
+            },
+            "alternate": {
+              "correct": 1,
+              "f1": 0.180556,
+              "abstain": 3,
+              "empty": 0
+            },
+            "enriched_alternate": {
+              "correct": 1,
+              "f1": 0.180556,
+              "abstain": 1,
+              "empty": 0
+            }
+          },
+          "candidates": {
+            "prior": {
+              "distinct": 5,
+              "eligible": 1,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            },
+            "selective": {
+              "distinct": 4,
+              "eligible": 1,
+              "switched": 0,
+              "alternate_only_correct": 0,
+              "incumbent_only_correct": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -7,10 +7,10 @@ DOC_CHARS=850
 SUMMARY_CHARS=220
 
 
-def build(dataset):
-    docs=[];queries=[];excluded=Counter(); selected={s['sample_id']:s for s in dataset if s.get('sample_id') in SAMPLES}
-    if set(selected)!=set(SAMPLES): raise ValueError('expected frozen conversations missing')
-    for scope in SAMPLES:
+def build(dataset, *, doc_chars=DOC_CHARS, samples=SAMPLES):
+    docs=[];queries=[];excluded=Counter(); selected={s['sample_id']:s for s in dataset if s.get('sample_id') in samples}
+    if set(selected)!=set(samples): raise ValueError('expected frozen conversations missing')
+    for scope in samples:
         sample=selected[scope]; conversation=sample['conversation']; turns={}; mapping={}
         sessions=sorted((k for k in conversation if re.fullmatch(r'session_\d+',k)),key=lambda k:int(k.split('_')[1]))
         for name in sessions:
@@ -31,7 +31,7 @@ def build(dataset):
                     raise ValueError('invalid dialogue record')
                 turns[turn['dia_id']]=turn
                 n=len(turn['text'])+len(turn.get('speaker',''))+3
-                if group and chars+n>DOC_CHARS:flush()
+                if group and chars+n>doc_chars:flush()
                 group.append(turn);chars+=n
             flush()
         for i,qa in enumerate(sample['qa']):

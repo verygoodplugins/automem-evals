@@ -1,0 +1,99 @@
+{
+  "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "arms": {
+    "default": {},
+    "selective": {
+      "expand_relations": "selective",
+      "expand_similarity": "true"
+    },
+    "combined": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "adaptive"
+    }
+  },
+  "timing_repeats": 0,
+  "results": {
+    "intact": {
+      "graph": {
+        "edges": 70,
+        "incident": 109,
+        "documents": 1094,
+        "corpora": 24,
+        "k": 10
+      },
+      "n": 24,
+      "arms": {
+        "default": {
+          "hits": 23,
+          "changed": 0,
+          "median_http_ms": 148.07642300183943
+        },
+        "selective": {
+          "hits": 23,
+          "changed": 0,
+          "median_http_ms": 146.21653399990464
+        },
+        "combined": {
+          "hits": 23,
+          "changed": 0,
+          "median_http_ms": 296.09381500085874
+        }
+      }
+    },
+    "filtered": {
+      "graph": {
+        "edges": 52,
+        "incident": 74,
+        "documents": 1104,
+        "corpora": 24,
+        "k": 10
+      },
+      "n": 24,
+      "arms": {
+        "default": {
+          "hits": 23,
+          "changed": 0,
+          "median_http_ms": 147.99804850008513
+        },
+        "selective": {
+          "hits": 23,
+          "changed": 0,
+          "median_http_ms": 149.29867799946805
+        },
+        "combined": {
+          "hits": 23,
+          "changed": 0,
+          "median_http_ms": 319.99289250052243
+        }
+      }
+    },
+    "withheld": {
+      "graph": {
+        "edges": 24,
+        "incident": 41,
+        "documents": 520,
+        "corpora": 12,
+        "k": 10
+      },
+      "n": 12,
+      "arms": {
+        "default": {
+          "hits": 0,
+          "changed": 0,
+          "median_http_ms": 166.5451539993228
+        },
+        "selective": {
+          "hits": 0,
+          "changed": 0,
+          "median_http_ms": 158.3654275000299
+        },
+        "combined": {
+          "hits": 0,
+          "changed": 0,
+          "median_http_ms": 537.5552924997464
+        }
+      }
+    }
+  }
+}

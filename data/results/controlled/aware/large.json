@@ -1,0 +1,3037 @@
+{
+  "reader": "large",
+  "revision": "0be7ba1a4e2eb0bc218944cfac36fd405ed94eb6",
+  "calibration": {
+    "threshold": 0,
+    "curve": [
+      {
+        "threshold": 0,
+        "exact": 9,
+        "f1": 0.421951,
+        "false_abstentions": 4,
+        "correct_abstentions": 7,
+        "unsupported": 9,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 0,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.0001,
+        "exact": 8,
+        "f1": 0.35502,
+        "false_abstentions": 14,
+        "correct_abstentions": 8,
+        "unsupported": 8,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 11,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.001,
+        "exact": 8,
+        "f1": 0.336501,
+        "false_abstentions": 16,
+        "correct_abstentions": 8,
+        "unsupported": 8,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 13,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.01,
+        "exact": 7,
+        "f1": 0.315668,
+        "false_abstentions": 19,
+        "correct_abstentions": 11,
+        "unsupported": 5,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 19,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.05,
+        "exact": 6,
+        "f1": 0.294835,
+        "false_abstentions": 20,
+        "correct_abstentions": 11,
+        "unsupported": 5,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 20,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.1,
+        "exact": 6,
+        "f1": 0.273538,
+        "false_abstentions": 22,
+        "correct_abstentions": 11,
+        "unsupported": 5,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 22,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.2,
+        "exact": 5,
+        "f1": 0.248075,
+        "false_abstentions": 24,
+        "correct_abstentions": 11,
+        "unsupported": 5,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 24,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.4,
+        "exact": 5,
+        "f1": 0.213651,
+        "false_abstentions": 28,
+        "correct_abstentions": 12,
+        "unsupported": 4,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 29,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.6,
+        "exact": 5,
+        "f1": 0.201941,
+        "false_abstentions": 30,
+        "correct_abstentions": 13,
+        "unsupported": 3,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 32,
+        "mean_tokens": 487.02
+      },
+      {
+        "threshold": 0.8,
+        "exact": 3,
+        "f1": 0.129497,
+        "false_abstentions": 36,
+        "correct_abstentions": 13,
+        "unsupported": 3,
+        "empty": 0,
+        "visible": 14,
+        "checked": 53,
+        "rejected": 38,
+        "mean_tokens": 487.02
+      }
+    ]
+  },
+  "development": {
+    "positives": 48,
+    "negatives": 16,
+    "decodes": 280,
+    "sources": {
+      "default": {
+        "covered": 35,
+        "literal": 15,
+        "modes": {
+          "baseline": {
+            "exact": 10,
+            "f1": 0.375536,
+            "false_abstentions": 3,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 12,
+            "checked": 55,
+            "rejected": 0,
+            "mean_tokens": 485.05
+          },
+          "baseline_verified": {
+            "exact": 10,
+            "f1": 0.375536,
+            "false_abstentions": 3,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 12,
+            "checked": 55,
+            "rejected": 0,
+            "mean_tokens": 485.05
+          },
+          "packing": {
+            "exact": 9,
+            "f1": 0.421951,
+            "false_abstentions": 4,
+            "correct_abstentions": 7,
+            "unsupported": 9,
+            "empty": 0,
+            "visible": 14,
+            "checked": 53,
+            "rejected": 0,
+            "mean_tokens": 487.02
+          },
+          "packing_verified": {
+            "exact": 9,
+            "f1": 0.421951,
+            "false_abstentions": 4,
+            "correct_abstentions": 7,
+            "unsupported": 9,
+            "empty": 0,
+            "visible": 14,
+            "checked": 53,
+            "rejected": 0,
+            "mean_tokens": 487.02
+          },
+          "aware": {
+            "exact": 10,
+            "f1": 0.406419,
+            "false_abstentions": 2,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 14,
+            "checked": 57,
+            "rejected": 0,
+            "mean_tokens": 505.52
+          },
+          "aware_verified": {
+            "exact": 10,
+            "f1": 0.406419,
+            "false_abstentions": 2,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 14,
+            "checked": 57,
+            "rejected": 0,
+            "mean_tokens": 505.52
+          },
+          "warning": {
+            "exact": 10,
+            "f1": 0.428576,
+            "false_abstentions": 5,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 14,
+            "checked": 0,
+            "rejected": 0,
+            "mean_tokens": 486.75
+          },
+          "veto": {
+            "exact": 9,
+            "f1": 0.379821,
+            "false_abstentions": 13,
+            "correct_abstentions": 8,
+            "unsupported": 8,
+            "empty": 0,
+            "visible": 14,
+            "checked": 53,
+            "rejected": 17,
+            "mean_tokens": 487.02
+          },
+          "baseline_fixed": {
+            "exact": 6,
+            "f1": 0.22261,
+            "false_abstentions": 27,
+            "correct_abstentions": 12,
+            "unsupported": 4,
+            "empty": 0,
+            "visible": 12,
+            "checked": 55,
+            "rejected": 30,
+            "mean_tokens": 485.05
+          },
+          "packing_fixed": {
+            "exact": 6,
+            "f1": 0.273538,
+            "false_abstentions": 22,
+            "correct_abstentions": 11,
+            "unsupported": 5,
+            "empty": 0,
+            "visible": 14,
+            "checked": 53,
+            "rejected": 22,
+            "mean_tokens": 487.02
+          },
+          "aware_fixed": {
+            "exact": 7,
+            "f1": 0.283784,
+            "false_abstentions": 21,
+            "correct_abstentions": 11,
+            "unsupported": 5,
+            "empty": 0,
+            "visible": 14,
+            "checked": 57,
+            "rejected": 25,
+            "mean_tokens": 505.52
+          }
+        }
+      },
+      "trigger": {
+        "covered": 35,
+        "literal": 14,
+        "modes": {
+          "baseline": {
+            "exact": 9,
+            "f1": 0.369749,
+            "false_abstentions": 3,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 11,
+            "checked": 55,
+            "rejected": 0,
+            "mean_tokens": 485.31
+          },
+          "baseline_verified": {
+            "exact": 9,
+            "f1": 0.369749,
+            "false_abstentions": 3,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 11,
+            "checked": 55,
+            "rejected": 0,
+            "mean_tokens": 485.31
+          },
+          "packing": {
+            "exact": 9,
+            "f1": 0.421383,
+            "false_abstentions": 4,
+            "correct_abstentions": 7,
+            "unsupported": 9,
+            "empty": 0,
+            "visible": 12,
+            "checked": 53,
+            "rejected": 0,
+            "mean_tokens": 486.67
+          },
+          "packing_verified": {
+            "exact": 9,
+            "f1": 0.421383,
+            "false_abstentions": 4,
+            "correct_abstentions": 7,
+            "unsupported": 9,
+            "empty": 0,
+            "visible": 12,
+            "checked": 53,
+            "rejected": 0,
+            "mean_tokens": 486.67
+          },
+          "aware": {
+            "exact": 9,
+            "f1": 0.403815,
+            "false_abstentions": 2,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 13,
+            "checked": 57,
+            "rejected": 0,
+            "mean_tokens": 504.98
+          },
+          "aware_verified": {
+            "exact": 9,
+            "f1": 0.403815,
+            "false_abstentions": 2,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 13,
+            "checked": 57,
+            "rejected": 0,
+            "mean_tokens": 504.98
+          }
+        }
+      },
+      "selective": {
+        "covered": 34,
+        "literal": 14,
+        "modes": {
+          "baseline": {
+            "exact": 9,
+            "f1": 0.35269,
+            "false_abstentions": 4,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 11,
+            "checked": 54,
+            "rejected": 0,
+            "mean_tokens": 484.56
+          },
+          "baseline_verified": {
+            "exact": 9,
+            "f1": 0.35269,
+            "false_abstentions": 4,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 11,
+            "checked": 54,
+            "rejected": 0,
+            "mean_tokens": 484.56
+          },
+          "packing": {
+            "exact": 8,
+            "f1": 0.399204,
+            "false_abstentions": 3,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 13,
+            "checked": 56,
+            "rejected": 0,
+            "mean_tokens": 493.45
+          },
+          "packing_verified": {
+            "exact": 8,
+            "f1": 0.399204,
+            "false_abstentions": 3,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 13,
+            "checked": 56,
+            "rejected": 0,
+            "mean_tokens": 493.45
+          },
+          "aware": {
+            "exact": 9,
+            "f1": 0.388523,
+            "false_abstentions": 2,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 13,
+            "checked": 56,
+            "rejected": 0,
+            "mean_tokens": 506.64
+          },
+          "aware_verified": {
+            "exact": 9,
+            "f1": 0.388523,
+            "false_abstentions": 2,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 13,
+            "checked": 56,
+            "rejected": 0,
+            "mean_tokens": 506.64
+          }
+        }
+      },
+      "combined": {
+        "covered": 35,
+        "literal": 14,
+        "modes": {
+          "baseline": {
+            "exact": 9,
+            "f1": 0.35732,
+            "false_abstentions": 4,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 11,
+            "checked": 54,
+            "rejected": 0,
+            "mean_tokens": 484.62
+          },
+          "baseline_verified": {
+            "exact": 9,
+            "f1": 0.35732,
+            "false_abstentions": 4,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 11,
+            "checked": 54,
+            "rejected": 0,
+            "mean_tokens": 484.62
+          },
+          "packing": {
+            "exact": 9,
+            "f1": 0.409052,
+            "false_abstentions": 3,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 12,
+            "checked": 56,
+            "rejected": 0,
+            "mean_tokens": 492.62
+          },
+          "packing_verified": {
+            "exact": 9,
+            "f1": 0.409052,
+            "false_abstentions": 3,
+            "correct_abstentions": 5,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 12,
+            "checked": 56,
+            "rejected": 0,
+            "mean_tokens": 492.62
+          },
+          "aware": {
+            "exact": 9,
+            "f1": 0.396336,
+            "false_abstentions": 2,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 13,
+            "checked": 56,
+            "rejected": 0,
+            "mean_tokens": 506.42
+          },
+          "aware_verified": {
+            "exact": 9,
+            "f1": 0.396336,
+            "false_abstentions": 2,
+            "correct_abstentions": 6,
+            "unsupported": 10,
+            "empty": 0,
+            "visible": 13,
+            "checked": 56,
+            "rejected": 0,
+            "mean_tokens": 506.42
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "positives": 96,
+    "negatives": 48,
+    "decodes": 613,
+    "sources": {
+      "default": {
+        "covered": 66,
+        "literal": 33,
+        "modes": {
+          "baseline": {
+            "exact": 19,
+            "f1": 0.354915,
+            "false_abstentions": 10,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 23,
+            "checked": 122,
+            "rejected": 0,
+            "mean_tokens": 478.24
+          },
+          "baseline_verified": {
+            "exact": 19,
+            "f1": 0.354915,
+            "false_abstentions": 10,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 23,
+            "checked": 122,
+            "rejected": 0,
+            "mean_tokens": 478.24
+          },
+          "packing": {
+            "exact": 23,
+            "f1": 0.430139,
+            "false_abstentions": 8,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 32,
+            "checked": 126,
+            "rejected": 0,
+            "mean_tokens": 479.26
+          },
+          "packing_verified": {
+            "exact": 23,
+            "f1": 0.430139,
+            "false_abstentions": 8,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 32,
+            "checked": 126,
+            "rejected": 0,
+            "mean_tokens": 479.26
+          },
+          "aware": {
+            "exact": 24,
+            "f1": 0.420269,
+            "false_abstentions": 10,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 30,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 505.9
+          },
+          "aware_verified": {
+            "exact": 24,
+            "f1": 0.420269,
+            "false_abstentions": 10,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 30,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 505.9
+          },
+          "warning": {
+            "exact": 23,
+            "f1": 0.431465,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 32,
+            "checked": 0,
+            "rejected": 0,
+            "mean_tokens": 478.97
+          },
+          "veto": {
+            "exact": 20,
+            "f1": 0.350576,
+            "false_abstentions": 30,
+            "correct_abstentions": 24,
+            "unsupported": 24,
+            "empty": 0,
+            "visible": 32,
+            "checked": 126,
+            "rejected": 42,
+            "mean_tokens": 479.26
+          },
+          "baseline_fixed": {
+            "exact": 14,
+            "f1": 0.226282,
+            "false_abstentions": 59,
+            "correct_abstentions": 37,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 23,
+            "checked": 122,
+            "rejected": 74,
+            "mean_tokens": 478.24
+          },
+          "packing_fixed": {
+            "exact": 17,
+            "f1": 0.26913,
+            "false_abstentions": 56,
+            "correct_abstentions": 36,
+            "unsupported": 12,
+            "empty": 0,
+            "visible": 32,
+            "checked": 126,
+            "rejected": 74,
+            "mean_tokens": 479.26
+          },
+          "aware_fixed": {
+            "exact": 18,
+            "f1": 0.28124,
+            "false_abstentions": 49,
+            "correct_abstentions": 34,
+            "unsupported": 14,
+            "empty": 0,
+            "visible": 30,
+            "checked": 124,
+            "rejected": 63,
+            "mean_tokens": 505.9
+          }
+        },
+        "alignment": {
+          "baseline": {
+            "correct": 19,
+            "incorrect": 103,
+            "auc": 0.8109
+          },
+          "packing": {
+            "correct": 23,
+            "incorrect": 103,
+            "auc": 0.7611
+          },
+          "aware": {
+            "correct": 24,
+            "incorrect": 100,
+            "auc": 0.745
+          }
+        },
+        "paired": {
+          "baseline to packing": {
+            "exact": {
+              "wins": 7,
+              "losses": 3,
+              "p": 0.34375
+            },
+            "abstention": {
+              "wins": 3,
+              "losses": 5,
+              "p": 0.7265625
+            },
+            "f1_delta": 0.075224,
+            "f1_ci95": [
+              0.035038,
+              0.128608
+            ]
+          },
+          "baseline to aware": {
+            "exact": {
+              "wins": 8,
+              "losses": 3,
+              "p": 0.2265625
+            },
+            "abstention": {
+              "wins": 3,
+              "losses": 5,
+              "p": 0.7265625
+            },
+            "f1_delta": 0.065354,
+            "f1_ci95": [
+              -0.014104,
+              0.167042
+            ]
+          },
+          "baseline to baseline_verified": {
+            "exact": {
+              "wins": 0,
+              "losses": 0,
+              "p": 1
+            },
+            "abstention": {
+              "wins": 0,
+              "losses": 0,
+              "p": 1
+            },
+            "f1_delta": 0.0,
+            "f1_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "baseline to aware_verified": {
+            "exact": {
+              "wins": 8,
+              "losses": 3,
+              "p": 0.2265625
+            },
+            "abstention": {
+              "wins": 3,
+              "losses": 5,
+              "p": 0.7265625
+            },
+            "f1_delta": 0.065354,
+            "f1_ci95": [
+              -0.014104,
+              0.167042
+            ]
+          },
+          "packing to aware": {
+            "exact": {
+              "wins": 5,
+              "losses": 4,
+              "p": 1
+            },
+            "abstention": {
+              "wins": 3,
+              "losses": 3,
+              "p": 1
+            },
+            "f1_delta": -0.00987,
+            "f1_ci95": [
+              -0.053882,
+              0.041116
+            ]
+          },
+          "packing to packing_verified": {
+            "exact": {
+              "wins": 0,
+              "losses": 0,
+              "p": 1
+            },
+            "abstention": {
+              "wins": 0,
+              "losses": 0,
+              "p": 1
+            },
+            "f1_delta": 0.0,
+            "f1_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "aware to aware_verified": {
+            "exact": {
+              "wins": 0,
+              "losses": 0,
+              "p": 1
+            },
+            "abstention": {
+              "wins": 0,
+              "losses": 0,
+              "p": 1
+            },
+            "f1_delta": 0.0,
+            "f1_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "packing to warning": {
+            "exact": {
+              "wins": 0,
+              "losses": 0,
+              "p": 1
+            },
+            "abstention": {
+              "wins": 2,
+              "losses": 0,
+              "p": 0.5
+            },
+            "f1_delta": 0.001326,
+            "f1_ci95": [
+              0.0,
+              0.003977
+            ]
+          },
+          "baseline to baseline_fixed": {
+            "exact": {
+              "wins": 0,
+              "losses": 5,
+              "p": 0.0625
+            },
+            "abstention": {
+              "wins": 25,
+              "losses": 0,
+              "p": 5.960464477539063e-08
+            },
+            "f1_delta": -0.128633,
+            "f1_ci95": [
+              -0.207294,
+              -0.06952
+            ]
+          },
+          "packing to packing_fixed": {
+            "exact": {
+              "wins": 0,
+              "losses": 6,
+              "p": 0.03125
+            },
+            "abstention": {
+              "wins": 26,
+              "losses": 0,
+              "p": 2.9802322387695312e-08
+            },
+            "f1_delta": -0.161009,
+            "f1_ci95": [
+              -0.213196,
+              -0.125194
+            ]
+          },
+          "aware to aware_fixed": {
+            "exact": {
+              "wins": 0,
+              "losses": 6,
+              "p": 0.03125
+            },
+            "abstention": {
+              "wins": 24,
+              "losses": 0,
+              "p": 1.1920928955078125e-07
+            },
+            "f1_delta": -0.139029,
+            "f1_ci95": [
+              -0.230086,
+              -0.068543
+            ]
+          }
+        },
+        "visibility_changes": {
+          "recovered": {
+            "n": 1,
+            "wins": 1,
+            "losses": 0,
+            "p": 1
+          },
+          "displaced": {
+            "n": 3,
+            "wins": 0,
+            "losses": 2,
+            "p": 0.5
+          },
+          "retained": {
+            "n": 29,
+            "wins": 2,
+            "losses": 1,
+            "p": 1
+          },
+          "neither": {
+            "n": 63,
+            "wins": 2,
+            "losses": 1,
+            "p": 1
+          }
+        }
+      },
+      "trigger": {
+        "covered": 68,
+        "literal": 33,
+        "modes": {
+          "baseline": {
+            "exact": 20,
+            "f1": 0.358387,
+            "false_abstentions": 9,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 23,
+            "checked": 122,
+            "rejected": 0,
+            "mean_tokens": 478.44
+          },
+          "baseline_verified": {
+            "exact": 20,
+            "f1": 0.358387,
+            "false_abstentions": 9,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 23,
+            "checked": 122,
+            "rejected": 0,
+            "mean_tokens": 478.44
+          },
+          "packing": {
+            "exact": 23,
+            "f1": 0.437431,
+            "false_abstentions": 8,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 32,
+            "checked": 126,
+            "rejected": 0,
+            "mean_tokens": 479.44
+          },
+          "packing_verified": {
+            "exact": 23,
+            "f1": 0.437431,
+            "false_abstentions": 8,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 32,
+            "checked": 126,
+            "rejected": 0,
+            "mean_tokens": 479.44
+          },
+          "aware": {
+            "exact": 24,
+            "f1": 0.421658,
+            "false_abstentions": 9,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 30,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 506.06
+          },
+          "aware_verified": {
+            "exact": 24,
+            "f1": 0.421658,
+            "false_abstentions": 9,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 30,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 506.06
+          }
+        }
+      },
+      "selective": {
+        "covered": 67,
+        "literal": 35,
+        "modes": {
+          "baseline": {
+            "exact": 20,
+            "f1": 0.368341,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 24,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 478.06
+          },
+          "baseline_verified": {
+            "exact": 20,
+            "f1": 0.368341,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 24,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 478.06
+          },
+          "packing": {
+            "exact": 24,
+            "f1": 0.448247,
+            "false_abstentions": 8,
+            "correct_abstentions": 9,
+            "unsupported": 39,
+            "empty": 0,
+            "visible": 33,
+            "checked": 127,
+            "rejected": 0,
+            "mean_tokens": 476.74
+          },
+          "packing_verified": {
+            "exact": 24,
+            "f1": 0.448247,
+            "false_abstentions": 8,
+            "correct_abstentions": 9,
+            "unsupported": 39,
+            "empty": 0,
+            "visible": 33,
+            "checked": 127,
+            "rejected": 0,
+            "mean_tokens": 476.74
+          },
+          "aware": {
+            "exact": 24,
+            "f1": 0.42895,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 31,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 506.17
+          },
+          "aware_verified": {
+            "exact": 24,
+            "f1": 0.42895,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 31,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 506.17
+          }
+        }
+      },
+      "combined": {
+        "covered": 69,
+        "literal": 35,
+        "modes": {
+          "baseline": {
+            "exact": 20,
+            "f1": 0.374537,
+            "false_abstentions": 7,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 24,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 478.26
+          },
+          "baseline_verified": {
+            "exact": 20,
+            "f1": 0.374537,
+            "false_abstentions": 7,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 24,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 478.26
+          },
+          "packing": {
+            "exact": 23,
+            "f1": 0.453456,
+            "false_abstentions": 8,
+            "correct_abstentions": 9,
+            "unsupported": 39,
+            "empty": 0,
+            "visible": 33,
+            "checked": 127,
+            "rejected": 0,
+            "mean_tokens": 476.95
+          },
+          "packing_verified": {
+            "exact": 23,
+            "f1": 0.453456,
+            "false_abstentions": 8,
+            "correct_abstentions": 9,
+            "unsupported": 39,
+            "empty": 0,
+            "visible": 33,
+            "checked": 127,
+            "rejected": 0,
+            "mean_tokens": 476.95
+          },
+          "aware": {
+            "exact": 24,
+            "f1": 0.421658,
+            "false_abstentions": 7,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 31,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 506.35
+          },
+          "aware_verified": {
+            "exact": 24,
+            "f1": 0.421658,
+            "false_abstentions": 7,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 31,
+            "checked": 124,
+            "rejected": 0,
+            "mean_tokens": 506.35
+          }
+        }
+      }
+    }
+  },
+  "category_sizes": {
+    "1": 8,
+    "2": 18,
+    "3": 5,
+    "4": 65,
+    "5": 48
+  },
+  "deduplicated": {
+    "positives": 95,
+    "negatives": 48,
+    "decodes": 610,
+    "sources": {
+      "default": {
+        "covered": 66,
+        "literal": 33,
+        "modes": {
+          "baseline": {
+            "exact": 19,
+            "f1": 0.358651,
+            "false_abstentions": 10,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 23,
+            "checked": 121,
+            "rejected": 0,
+            "mean_tokens": 478.27
+          },
+          "baseline_verified": {
+            "exact": 19,
+            "f1": 0.358651,
+            "false_abstentions": 10,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 23,
+            "checked": 121,
+            "rejected": 0,
+            "mean_tokens": 478.27
+          },
+          "packing": {
+            "exact": 23,
+            "f1": 0.434667,
+            "false_abstentions": 8,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 32,
+            "checked": 125,
+            "rejected": 0,
+            "mean_tokens": 479.03
+          },
+          "packing_verified": {
+            "exact": 23,
+            "f1": 0.434667,
+            "false_abstentions": 8,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 32,
+            "checked": 125,
+            "rejected": 0,
+            "mean_tokens": 479.03
+          },
+          "aware": {
+            "exact": 24,
+            "f1": 0.424693,
+            "false_abstentions": 10,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 30,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 505.89
+          },
+          "aware_verified": {
+            "exact": 24,
+            "f1": 0.424693,
+            "false_abstentions": 10,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 30,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 505.89
+          },
+          "warning": {
+            "exact": 23,
+            "f1": 0.436007,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 32,
+            "checked": 0,
+            "rejected": 0,
+            "mean_tokens": 478.74
+          },
+          "veto": {
+            "exact": 20,
+            "f1": 0.354266,
+            "false_abstentions": 30,
+            "correct_abstentions": 24,
+            "unsupported": 24,
+            "empty": 0,
+            "visible": 32,
+            "checked": 125,
+            "rejected": 42,
+            "mean_tokens": 479.03
+          },
+          "baseline_fixed": {
+            "exact": 14,
+            "f1": 0.228664,
+            "false_abstentions": 58,
+            "correct_abstentions": 37,
+            "unsupported": 11,
+            "empty": 0,
+            "visible": 23,
+            "checked": 121,
+            "rejected": 73,
+            "mean_tokens": 478.27
+          },
+          "packing_fixed": {
+            "exact": 17,
+            "f1": 0.271963,
+            "false_abstentions": 55,
+            "correct_abstentions": 36,
+            "unsupported": 12,
+            "empty": 0,
+            "visible": 32,
+            "checked": 125,
+            "rejected": 73,
+            "mean_tokens": 479.03
+          },
+          "aware_fixed": {
+            "exact": 18,
+            "f1": 0.284201,
+            "false_abstentions": 48,
+            "correct_abstentions": 34,
+            "unsupported": 14,
+            "empty": 0,
+            "visible": 30,
+            "checked": 123,
+            "rejected": 62,
+            "mean_tokens": 505.89
+          }
+        }
+      },
+      "trigger": {
+        "covered": 68,
+        "literal": 33,
+        "modes": {
+          "baseline": {
+            "exact": 20,
+            "f1": 0.362159,
+            "false_abstentions": 9,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 23,
+            "checked": 121,
+            "rejected": 0,
+            "mean_tokens": 478.48
+          },
+          "baseline_verified": {
+            "exact": 20,
+            "f1": 0.362159,
+            "false_abstentions": 9,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 23,
+            "checked": 121,
+            "rejected": 0,
+            "mean_tokens": 478.48
+          },
+          "packing": {
+            "exact": 23,
+            "f1": 0.442035,
+            "false_abstentions": 8,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 32,
+            "checked": 125,
+            "rejected": 0,
+            "mean_tokens": 479.21
+          },
+          "packing_verified": {
+            "exact": 23,
+            "f1": 0.442035,
+            "false_abstentions": 8,
+            "correct_abstentions": 10,
+            "unsupported": 38,
+            "empty": 0,
+            "visible": 32,
+            "checked": 125,
+            "rejected": 0,
+            "mean_tokens": 479.21
+          },
+          "aware": {
+            "exact": 24,
+            "f1": 0.426096,
+            "false_abstentions": 9,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 30,
+            "checked": 122,
+            "rejected": 0,
+            "mean_tokens": 506.05
+          },
+          "aware_verified": {
+            "exact": 24,
+            "f1": 0.426096,
+            "false_abstentions": 9,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 30,
+            "checked": 122,
+            "rejected": 0,
+            "mean_tokens": 506.05
+          }
+        }
+      },
+      "selective": {
+        "covered": 67,
+        "literal": 35,
+        "modes": {
+          "baseline": {
+            "exact": 20,
+            "f1": 0.372218,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 24,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 478.08
+          },
+          "baseline_verified": {
+            "exact": 20,
+            "f1": 0.372218,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 24,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 478.08
+          },
+          "packing": {
+            "exact": 24,
+            "f1": 0.452966,
+            "false_abstentions": 8,
+            "correct_abstentions": 9,
+            "unsupported": 39,
+            "empty": 0,
+            "visible": 33,
+            "checked": 126,
+            "rejected": 0,
+            "mean_tokens": 476.5
+          },
+          "packing_verified": {
+            "exact": 24,
+            "f1": 0.452966,
+            "false_abstentions": 8,
+            "correct_abstentions": 9,
+            "unsupported": 39,
+            "empty": 0,
+            "visible": 33,
+            "checked": 126,
+            "rejected": 0,
+            "mean_tokens": 476.5
+          },
+          "aware": {
+            "exact": 24,
+            "f1": 0.433465,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 31,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 506.16
+          },
+          "aware_verified": {
+            "exact": 24,
+            "f1": 0.433465,
+            "false_abstentions": 8,
+            "correct_abstentions": 12,
+            "unsupported": 36,
+            "empty": 0,
+            "visible": 31,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 506.16
+          }
+        }
+      },
+      "combined": {
+        "covered": 69,
+        "literal": 35,
+        "modes": {
+          "baseline": {
+            "exact": 20,
+            "f1": 0.37848,
+            "false_abstentions": 7,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 24,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 478.29
+          },
+          "baseline_verified": {
+            "exact": 20,
+            "f1": 0.37848,
+            "false_abstentions": 7,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 24,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 478.29
+          },
+          "packing": {
+            "exact": 23,
+            "f1": 0.458229,
+            "false_abstentions": 8,
+            "correct_abstentions": 9,
+            "unsupported": 39,
+            "empty": 0,
+            "visible": 33,
+            "checked": 126,
+            "rejected": 0,
+            "mean_tokens": 476.71
+          },
+          "packing_verified": {
+            "exact": 23,
+            "f1": 0.458229,
+            "false_abstentions": 8,
+            "correct_abstentions": 9,
+            "unsupported": 39,
+            "empty": 0,
+            "visible": 33,
+            "checked": 126,
+            "rejected": 0,
+            "mean_tokens": 476.71
+          },
+          "aware": {
+            "exact": 24,
+            "f1": 0.426096,
+            "false_abstentions": 7,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 31,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 506.34
+          },
+          "aware_verified": {
+            "exact": 24,
+            "f1": 0.426096,
+            "false_abstentions": 7,
+            "correct_abstentions": 13,
+            "unsupported": 35,
+            "empty": 0,
+            "visible": 31,
+            "checked": 123,
+            "rejected": 0,
+            "mean_tokens": 506.34
+          }
+        }
+      }
+    }
+  },
+  "conversations": {
+    "conv-43": {
+      "covered": 11,
+      "literal": 7,
+      "modes": {
+        "baseline": {
+          "exact": 3,
+          "f1": 0.292472,
+          "false_abstentions": 0,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 475.58
+        },
+        "baseline_verified": {
+          "exact": 3,
+          "f1": 0.292472,
+          "false_abstentions": 0,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 475.58
+        },
+        "packing": {
+          "exact": 6,
+          "f1": 0.491572,
+          "false_abstentions": 1,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 7,
+          "checked": 22,
+          "rejected": 0,
+          "mean_tokens": 457.29
+        },
+        "packing_verified": {
+          "exact": 6,
+          "f1": 0.491572,
+          "false_abstentions": 1,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 7,
+          "checked": 22,
+          "rejected": 0,
+          "mean_tokens": 457.29
+        },
+        "aware": {
+          "exact": 7,
+          "f1": 0.591071,
+          "false_abstentions": 0,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 7,
+          "checked": 23,
+          "rejected": 0,
+          "mean_tokens": 504.79
+        },
+        "aware_verified": {
+          "exact": 7,
+          "f1": 0.591071,
+          "false_abstentions": 0,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 7,
+          "checked": 23,
+          "rejected": 0,
+          "mean_tokens": 504.79
+        },
+        "warning": {
+          "exact": 6,
+          "f1": 0.491572,
+          "false_abstentions": 1,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 7,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 456.92
+        },
+        "veto": {
+          "exact": 4,
+          "f1": 0.345739,
+          "false_abstentions": 6,
+          "correct_abstentions": 5,
+          "unsupported": 3,
+          "empty": 0,
+          "visible": 7,
+          "checked": 22,
+          "rejected": 9,
+          "mean_tokens": 457.29
+        },
+        "baseline_fixed": {
+          "exact": 3,
+          "f1": 0.239286,
+          "false_abstentions": 10,
+          "correct_abstentions": 7,
+          "unsupported": 1,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 14,
+          "mean_tokens": 475.58
+        },
+        "packing_fixed": {
+          "exact": 4,
+          "f1": 0.334375,
+          "false_abstentions": 8,
+          "correct_abstentions": 7,
+          "unsupported": 1,
+          "empty": 0,
+          "visible": 7,
+          "checked": 22,
+          "rejected": 13,
+          "mean_tokens": 457.29
+        },
+        "aware_fixed": {
+          "exact": 5,
+          "f1": 0.434821,
+          "false_abstentions": 4,
+          "correct_abstentions": 6,
+          "unsupported": 2,
+          "empty": 0,
+          "visible": 7,
+          "checked": 23,
+          "rejected": 9,
+          "mean_tokens": 504.79
+        }
+      }
+    },
+    "conv-44": {
+      "covered": 13,
+      "literal": 6,
+      "modes": {
+        "baseline": {
+          "exact": 4,
+          "f1": 0.398214,
+          "false_abstentions": 3,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 18,
+          "rejected": 0,
+          "mean_tokens": 471.92
+        },
+        "baseline_verified": {
+          "exact": 4,
+          "f1": 0.398214,
+          "false_abstentions": 3,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 18,
+          "rejected": 0,
+          "mean_tokens": 471.92
+        },
+        "packing": {
+          "exact": 4,
+          "f1": 0.436282,
+          "false_abstentions": 1,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 5,
+          "checked": 20,
+          "rejected": 0,
+          "mean_tokens": 474.96
+        },
+        "packing_verified": {
+          "exact": 4,
+          "f1": 0.436282,
+          "false_abstentions": 1,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 5,
+          "checked": 20,
+          "rejected": 0,
+          "mean_tokens": 474.96
+        },
+        "aware": {
+          "exact": 4,
+          "f1": 0.424603,
+          "false_abstentions": 1,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 5,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 506.17
+        },
+        "aware_verified": {
+          "exact": 4,
+          "f1": 0.424603,
+          "false_abstentions": 1,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 5,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 506.17
+        },
+        "warning": {
+          "exact": 4,
+          "f1": 0.436282,
+          "false_abstentions": 1,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 5,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 474.75
+        },
+        "veto": {
+          "exact": 4,
+          "f1": 0.415449,
+          "false_abstentions": 5,
+          "correct_abstentions": 4,
+          "unsupported": 4,
+          "empty": 0,
+          "visible": 5,
+          "checked": 20,
+          "rejected": 5,
+          "mean_tokens": 474.96
+        },
+        "baseline_fixed": {
+          "exact": 2,
+          "f1": 0.231548,
+          "false_abstentions": 9,
+          "correct_abstentions": 6,
+          "unsupported": 2,
+          "empty": 0,
+          "visible": 4,
+          "checked": 18,
+          "rejected": 9,
+          "mean_tokens": 471.92
+        },
+        "packing_fixed": {
+          "exact": 3,
+          "f1": 0.285714,
+          "false_abstentions": 9,
+          "correct_abstentions": 6,
+          "unsupported": 2,
+          "empty": 0,
+          "visible": 5,
+          "checked": 20,
+          "rejected": 11,
+          "mean_tokens": 474.96
+        },
+        "aware_fixed": {
+          "exact": 3,
+          "f1": 0.294048,
+          "false_abstentions": 8,
+          "correct_abstentions": 6,
+          "unsupported": 2,
+          "empty": 0,
+          "visible": 5,
+          "checked": 21,
+          "rejected": 11,
+          "mean_tokens": 506.17
+        }
+      }
+    },
+    "conv-47": {
+      "covered": 12,
+      "literal": 5,
+      "modes": {
+        "baseline": {
+          "exact": 2,
+          "f1": 0.292308,
+          "false_abstentions": 3,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 3,
+          "checked": 20,
+          "rejected": 0,
+          "mean_tokens": 476.96
+        },
+        "baseline_verified": {
+          "exact": 2,
+          "f1": 0.292308,
+          "false_abstentions": 3,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 3,
+          "checked": 20,
+          "rejected": 0,
+          "mean_tokens": 476.96
+        },
+        "packing": {
+          "exact": 2,
+          "f1": 0.314286,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 8,
+          "empty": 0,
+          "visible": 5,
+          "checked": 23,
+          "rejected": 0,
+          "mean_tokens": 462.96
+        },
+        "packing_verified": {
+          "exact": 2,
+          "f1": 0.314286,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 8,
+          "empty": 0,
+          "visible": 5,
+          "checked": 23,
+          "rejected": 0,
+          "mean_tokens": 462.96
+        },
+        "aware": {
+          "exact": 2,
+          "f1": 0.274161,
+          "false_abstentions": 3,
+          "correct_abstentions": 0,
+          "unsupported": 8,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 508.04
+        },
+        "aware_verified": {
+          "exact": 2,
+          "f1": 0.274161,
+          "false_abstentions": 3,
+          "correct_abstentions": 0,
+          "unsupported": 8,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 508.04
+        },
+        "warning": {
+          "exact": 2,
+          "f1": 0.32224,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 8,
+          "empty": 0,
+          "visible": 5,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 462.54
+        },
+        "veto": {
+          "exact": 2,
+          "f1": 0.276786,
+          "false_abstentions": 5,
+          "correct_abstentions": 5,
+          "unsupported": 3,
+          "empty": 0,
+          "visible": 5,
+          "checked": 23,
+          "rejected": 10,
+          "mean_tokens": 462.96
+        },
+        "baseline_fixed": {
+          "exact": 2,
+          "f1": 0.225,
+          "false_abstentions": 6,
+          "correct_abstentions": 7,
+          "unsupported": 1,
+          "empty": 0,
+          "visible": 3,
+          "checked": 20,
+          "rejected": 9,
+          "mean_tokens": 476.96
+        },
+        "packing_fixed": {
+          "exact": 2,
+          "f1": 0.207143,
+          "false_abstentions": 9,
+          "correct_abstentions": 6,
+          "unsupported": 2,
+          "empty": 0,
+          "visible": 5,
+          "checked": 23,
+          "rejected": 14,
+          "mean_tokens": 462.96
+        },
+        "aware_fixed": {
+          "exact": 2,
+          "f1": 0.214744,
+          "false_abstentions": 8,
+          "correct_abstentions": 6,
+          "unsupported": 2,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 11,
+          "mean_tokens": 508.04
+        }
+      }
+    },
+    "conv-48": {
+      "covered": 10,
+      "literal": 6,
+      "modes": {
+        "baseline": {
+          "exact": 5,
+          "f1": 0.437202,
+          "false_abstentions": 0,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 4,
+          "checked": 23,
+          "rejected": 0,
+          "mean_tokens": 478.88
+        },
+        "baseline_verified": {
+          "exact": 5,
+          "f1": 0.437202,
+          "false_abstentions": 0,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 4,
+          "checked": 23,
+          "rejected": 0,
+          "mean_tokens": 478.88
+        },
+        "packing": {
+          "exact": 6,
+          "f1": 0.535417,
+          "false_abstentions": 1,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 6,
+          "checked": 22,
+          "rejected": 0,
+          "mean_tokens": 504.88
+        },
+        "packing_verified": {
+          "exact": 6,
+          "f1": 0.535417,
+          "false_abstentions": 1,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 6,
+          "checked": 22,
+          "rejected": 0,
+          "mean_tokens": 504.88
+        },
+        "aware": {
+          "exact": 6,
+          "f1": 0.535417,
+          "false_abstentions": 1,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 6,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 505.38
+        },
+        "aware_verified": {
+          "exact": 6,
+          "f1": 0.535417,
+          "false_abstentions": 1,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 6,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 505.38
+        },
+        "warning": {
+          "exact": 6,
+          "f1": 0.535417,
+          "false_abstentions": 1,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 6,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 504.67
+        },
+        "veto": {
+          "exact": 5,
+          "f1": 0.452083,
+          "false_abstentions": 3,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 6,
+          "checked": 22,
+          "rejected": 5,
+          "mean_tokens": 504.88
+        },
+        "baseline_fixed": {
+          "exact": 2,
+          "f1": 0.125,
+          "false_abstentions": 14,
+          "correct_abstentions": 5,
+          "unsupported": 3,
+          "empty": 0,
+          "visible": 4,
+          "checked": 23,
+          "rejected": 18,
+          "mean_tokens": 478.88
+        },
+        "packing_fixed": {
+          "exact": 4,
+          "f1": 0.25,
+          "false_abstentions": 11,
+          "correct_abstentions": 6,
+          "unsupported": 2,
+          "empty": 0,
+          "visible": 6,
+          "checked": 22,
+          "rejected": 15,
+          "mean_tokens": 504.88
+        },
+        "aware_fixed": {
+          "exact": 3,
+          "f1": 0.1875,
+          "false_abstentions": 12,
+          "correct_abstentions": 5,
+          "unsupported": 3,
+          "empty": 0,
+          "visible": 6,
+          "checked": 21,
+          "rejected": 14,
+          "mean_tokens": 505.38
+        }
+      }
+    },
+    "conv-49": {
+      "covered": 10,
+      "literal": 4,
+      "modes": {
+        "baseline": {
+          "exact": 2,
+          "f1": 0.364438,
+          "false_abstentions": 2,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 3,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 488.46
+        },
+        "baseline_verified": {
+          "exact": 2,
+          "f1": 0.364438,
+          "false_abstentions": 2,
+          "correct_abstentions": 1,
+          "unsupported": 7,
+          "empty": 0,
+          "visible": 3,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 488.46
+        },
+        "packing": {
+          "exact": 2,
+          "f1": 0.42421,
+          "false_abstentions": 2,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 19,
+          "rejected": 0,
+          "mean_tokens": 486.42
+        },
+        "packing_verified": {
+          "exact": 2,
+          "f1": 0.42421,
+          "false_abstentions": 2,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 19,
+          "rejected": 0,
+          "mean_tokens": 486.42
+        },
+        "aware": {
+          "exact": 3,
+          "f1": 0.413297,
+          "false_abstentions": 1,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 505.96
+        },
+        "aware_verified": {
+          "exact": 3,
+          "f1": 0.413297,
+          "false_abstentions": 1,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 0,
+          "mean_tokens": 505.96
+        },
+        "warning": {
+          "exact": 2,
+          "f1": 0.42421,
+          "false_abstentions": 2,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 486.17
+        },
+        "veto": {
+          "exact": 2,
+          "f1": 0.280163,
+          "false_abstentions": 6,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 19,
+          "rejected": 6,
+          "mean_tokens": 486.42
+        },
+        "baseline_fixed": {
+          "exact": 2,
+          "f1": 0.277137,
+          "false_abstentions": 9,
+          "correct_abstentions": 5,
+          "unsupported": 3,
+          "empty": 0,
+          "visible": 3,
+          "checked": 21,
+          "rejected": 11,
+          "mean_tokens": 488.46
+        },
+        "packing_fixed": {
+          "exact": 2,
+          "f1": 0.298065,
+          "false_abstentions": 8,
+          "correct_abstentions": 5,
+          "unsupported": 3,
+          "empty": 0,
+          "visible": 4,
+          "checked": 19,
+          "rejected": 8,
+          "mean_tokens": 486.42
+        },
+        "aware_fixed": {
+          "exact": 3,
+          "f1": 0.301042,
+          "false_abstentions": 9,
+          "correct_abstentions": 4,
+          "unsupported": 4,
+          "empty": 0,
+          "visible": 4,
+          "checked": 21,
+          "rejected": 10,
+          "mean_tokens": 505.96
+        }
+      }
+    },
+    "conv-50": {
+      "covered": 10,
+      "literal": 5,
+      "modes": {
+        "baseline": {
+          "exact": 3,
+          "f1": 0.344853,
+          "false_abstentions": 2,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 5,
+          "checked": 19,
+          "rejected": 0,
+          "mean_tokens": 477.67
+        },
+        "baseline_verified": {
+          "exact": 3,
+          "f1": 0.344853,
+          "false_abstentions": 2,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 5,
+          "checked": 19,
+          "rejected": 0,
+          "mean_tokens": 477.67
+        },
+        "packing": {
+          "exact": 3,
+          "f1": 0.379067,
+          "false_abstentions": 2,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 5,
+          "checked": 20,
+          "rejected": 0,
+          "mean_tokens": 489.08
+        },
+        "packing_verified": {
+          "exact": 3,
+          "f1": 0.379067,
+          "false_abstentions": 2,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 5,
+          "checked": 20,
+          "rejected": 0,
+          "mean_tokens": 489.08
+        },
+        "aware": {
+          "exact": 2,
+          "f1": 0.283065,
+          "false_abstentions": 4,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 17,
+          "rejected": 0,
+          "mean_tokens": 505.04
+        },
+        "aware_verified": {
+          "exact": 2,
+          "f1": 0.283065,
+          "false_abstentions": 4,
+          "correct_abstentions": 3,
+          "unsupported": 5,
+          "empty": 0,
+          "visible": 4,
+          "checked": 17,
+          "rejected": 0,
+          "mean_tokens": 505.04
+        },
+        "warning": {
+          "exact": 3,
+          "f1": 0.379067,
+          "false_abstentions": 2,
+          "correct_abstentions": 2,
+          "unsupported": 6,
+          "empty": 0,
+          "visible": 5,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 488.79
+        },
+        "veto": {
+          "exact": 3,
+          "f1": 0.333234,
+          "false_abstentions": 5,
+          "correct_abstentions": 4,
+          "unsupported": 4,
+          "empty": 0,
+          "visible": 5,
+          "checked": 20,
+          "rejected": 7,
+          "mean_tokens": 489.08
+        },
+        "baseline_fixed": {
+          "exact": 3,
+          "f1": 0.259722,
+          "false_abstentions": 11,
+          "correct_abstentions": 7,
+          "unsupported": 1,
+          "empty": 0,
+          "visible": 5,
+          "checked": 19,
+          "rejected": 13,
+          "mean_tokens": 477.67
+        },
+        "packing_fixed": {
+          "exact": 2,
+          "f1": 0.239484,
+          "false_abstentions": 11,
+          "correct_abstentions": 6,
+          "unsupported": 2,
+          "empty": 0,
+          "visible": 5,
+          "checked": 20,
+          "rejected": 13,
+          "mean_tokens": 489.08
+        },
+        "aware_fixed": {
+          "exact": 2,
+          "f1": 0.255287,
+          "false_abstentions": 8,
+          "correct_abstentions": 7,
+          "unsupported": 1,
+          "empty": 0,
+          "visible": 4,
+          "checked": 17,
+          "rejected": 8,
+          "mean_tokens": 505.04
+        }
+      }
+    }
+  },
+  "categories": {
+    "1": {
+      "covered": 0,
+      "literal": 0,
+      "modes": {
+        "baseline": {
+          "exact": 0,
+          "f1": 0.091667,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 7,
+          "rejected": 0,
+          "mean_tokens": 479.38
+        },
+        "baseline_verified": {
+          "exact": 0,
+          "f1": 0.091667,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 7,
+          "rejected": 0,
+          "mean_tokens": 479.38
+        },
+        "packing": {
+          "exact": 0,
+          "f1": 0.091667,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 7,
+          "rejected": 0,
+          "mean_tokens": 478.5
+        },
+        "packing_verified": {
+          "exact": 0,
+          "f1": 0.091667,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 7,
+          "rejected": 0,
+          "mean_tokens": 478.5
+        },
+        "aware": {
+          "exact": 0,
+          "f1": 0.115476,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 6,
+          "rejected": 0,
+          "mean_tokens": 504.75
+        },
+        "aware_verified": {
+          "exact": 0,
+          "f1": 0.115476,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 6,
+          "rejected": 0,
+          "mean_tokens": 504.75
+        },
+        "warning": {
+          "exact": 0,
+          "f1": 0.091667,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 478
+        },
+        "veto": {
+          "exact": 0,
+          "f1": 0.0,
+          "false_abstentions": 5,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 7,
+          "rejected": 4,
+          "mean_tokens": 478.5
+        },
+        "baseline_fixed": {
+          "exact": 0,
+          "f1": 0.05,
+          "false_abstentions": 7,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 7,
+          "rejected": 6,
+          "mean_tokens": 479.38
+        },
+        "packing_fixed": {
+          "exact": 0,
+          "f1": 0.05,
+          "false_abstentions": 7,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 7,
+          "rejected": 6,
+          "mean_tokens": 478.5
+        },
+        "aware_fixed": {
+          "exact": 0,
+          "f1": 0.115476,
+          "false_abstentions": 5,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 6,
+          "rejected": 3,
+          "mean_tokens": 504.75
+        }
+      }
+    },
+    "2": {
+      "covered": 13,
+      "literal": 3,
+      "modes": {
+        "baseline": {
+          "exact": 1,
+          "f1": 0.211817,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 1,
+          "checked": 14,
+          "rejected": 0,
+          "mean_tokens": 475.11
+        },
+        "baseline_verified": {
+          "exact": 1,
+          "f1": 0.211817,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 1,
+          "checked": 14,
+          "rejected": 0,
+          "mean_tokens": 475.11
+        },
+        "packing": {
+          "exact": 2,
+          "f1": 0.251323,
+          "false_abstentions": 3,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 3,
+          "checked": 15,
+          "rejected": 0,
+          "mean_tokens": 455.83
+        },
+        "packing_verified": {
+          "exact": 2,
+          "f1": 0.251323,
+          "false_abstentions": 3,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 3,
+          "checked": 15,
+          "rejected": 0,
+          "mean_tokens": 455.83
+        },
+        "aware": {
+          "exact": 2,
+          "f1": 0.279718,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 3,
+          "checked": 14,
+          "rejected": 0,
+          "mean_tokens": 505.83
+        },
+        "aware_verified": {
+          "exact": 2,
+          "f1": 0.279718,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 3,
+          "checked": 14,
+          "rejected": 0,
+          "mean_tokens": 505.83
+        },
+        "warning": {
+          "exact": 2,
+          "f1": 0.251323,
+          "false_abstentions": 3,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 3,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 455.39
+        },
+        "veto": {
+          "exact": 1,
+          "f1": 0.109524,
+          "false_abstentions": 9,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 3,
+          "checked": 15,
+          "rejected": 8,
+          "mean_tokens": 455.83
+        },
+        "baseline_fixed": {
+          "exact": 0,
+          "f1": 0.031746,
+          "false_abstentions": 14,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 1,
+          "checked": 14,
+          "rejected": 10,
+          "mean_tokens": 475.11
+        },
+        "packing_fixed": {
+          "exact": 1,
+          "f1": 0.087302,
+          "false_abstentions": 12,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 3,
+          "checked": 15,
+          "rejected": 9,
+          "mean_tokens": 455.83
+        },
+        "aware_fixed": {
+          "exact": 0,
+          "f1": 0.068783,
+          "false_abstentions": 13,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 3,
+          "checked": 14,
+          "rejected": 9,
+          "mean_tokens": 505.83
+        }
+      }
+    },
+    "3": {
+      "covered": 4,
+      "literal": 0,
+      "modes": {
+        "baseline": {
+          "exact": 0,
+          "f1": 0.133333,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 4,
+          "rejected": 0,
+          "mean_tokens": 481.2
+        },
+        "baseline_verified": {
+          "exact": 0,
+          "f1": 0.133333,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 4,
+          "rejected": 0,
+          "mean_tokens": 481.2
+        },
+        "packing": {
+          "exact": 0,
+          "f1": 0.166667,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 4,
+          "rejected": 0,
+          "mean_tokens": 472
+        },
+        "packing_verified": {
+          "exact": 0,
+          "f1": 0.166667,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 4,
+          "rejected": 0,
+          "mean_tokens": 472
+        },
+        "aware": {
+          "exact": 0,
+          "f1": 0.233333,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 3,
+          "rejected": 0,
+          "mean_tokens": 507.2
+        },
+        "aware_verified": {
+          "exact": 0,
+          "f1": 0.233333,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 3,
+          "rejected": 0,
+          "mean_tokens": 507.2
+        },
+        "warning": {
+          "exact": 0,
+          "f1": 0.166667,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 471.8
+        },
+        "veto": {
+          "exact": 0,
+          "f1": 0.166667,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 4,
+          "rejected": 1,
+          "mean_tokens": 472
+        },
+        "baseline_fixed": {
+          "exact": 0,
+          "f1": 0.0,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 4,
+          "rejected": 3,
+          "mean_tokens": 481.2
+        },
+        "packing_fixed": {
+          "exact": 0,
+          "f1": 0.0,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 4,
+          "rejected": 3,
+          "mean_tokens": 472
+        },
+        "aware_fixed": {
+          "exact": 0,
+          "f1": 0.0,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 0,
+          "checked": 3,
+          "rejected": 2,
+          "mean_tokens": 507.2
+        }
+      }
+    },
+    "4": {
+      "covered": 49,
+      "literal": 30,
+      "modes": {
+        "baseline": {
+          "exact": 18,
+          "f1": 0.443986,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 22,
+          "checked": 61,
+          "rejected": 0,
+          "mean_tokens": 477.34
+        },
+        "baseline_verified": {
+          "exact": 18,
+          "f1": 0.443986,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 22,
+          "checked": 61,
+          "rejected": 0,
+          "mean_tokens": 477.34
+        },
+        "packing": {
+          "exact": 21,
+          "f1": 0.541583,
+          "false_abstentions": 3,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 29,
+          "checked": 62,
+          "rejected": 0,
+          "mean_tokens": 484.71
+        },
+        "packing_verified": {
+          "exact": 21,
+          "f1": 0.541583,
+          "false_abstentions": 3,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 29,
+          "checked": 62,
+          "rejected": 0,
+          "mean_tokens": 484.71
+        },
+        "aware": {
+          "exact": 22,
+          "f1": 0.511084,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 27,
+          "checked": 63,
+          "rejected": 0,
+          "mean_tokens": 506.95
+        },
+        "aware_verified": {
+          "exact": 22,
+          "f1": 0.511084,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 27,
+          "checked": 63,
+          "rejected": 0,
+          "mean_tokens": 506.95
+        },
+        "warning": {
+          "exact": 21,
+          "f1": 0.543541,
+          "false_abstentions": 3,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 29,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 484.51
+        },
+        "veto": {
+          "exact": 19,
+          "f1": 0.474623,
+          "false_abstentions": 14,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 29,
+          "checked": 62,
+          "rejected": 13,
+          "mean_tokens": 484.71
+        },
+        "baseline_fixed": {
+          "exact": 14,
+          "f1": 0.319256,
+          "false_abstentions": 34,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 22,
+          "checked": 61,
+          "rejected": 30,
+          "mean_tokens": 477.34
+        },
+        "packing_fixed": {
+          "exact": 16,
+          "f1": 0.367155,
+          "false_abstentions": 33,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 29,
+          "checked": 62,
+          "rejected": 30,
+          "mean_tokens": 484.71
+        },
+        "aware_fixed": {
+          "exact": 18,
+          "f1": 0.38211,
+          "false_abstentions": 27,
+          "correct_abstentions": 0,
+          "unsupported": 0,
+          "empty": 0,
+          "visible": 27,
+          "checked": 63,
+          "rejected": 25,
+          "mean_tokens": 506.95
+        }
+      }
+    },
+    "5": {
+      "covered": 0,
+      "literal": 0,
+      "modes": {
+        "baseline": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 12,
+          "unsupported": 36,
+          "empty": 0,
+          "visible": 0,
+          "checked": 36,
+          "rejected": 0,
+          "mean_tokens": 480.15
+        },
+        "baseline_verified": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 12,
+          "unsupported": 36,
+          "empty": 0,
+          "visible": 0,
+          "checked": 36,
+          "rejected": 0,
+          "mean_tokens": 480.15
+        },
+        "packing": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 10,
+          "unsupported": 38,
+          "empty": 0,
+          "visible": 0,
+          "checked": 38,
+          "rejected": 0,
+          "mean_tokens": 481.56
+        },
+        "packing_verified": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 10,
+          "unsupported": 38,
+          "empty": 0,
+          "visible": 0,
+          "checked": 38,
+          "rejected": 0,
+          "mean_tokens": 481.56
+        },
+        "aware": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 10,
+          "unsupported": 38,
+          "empty": 0,
+          "visible": 0,
+          "checked": 38,
+          "rejected": 0,
+          "mean_tokens": 504.54
+        },
+        "aware_verified": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 10,
+          "unsupported": 38,
+          "empty": 0,
+          "visible": 0,
+          "checked": 38,
+          "rejected": 0,
+          "mean_tokens": 504.54
+        },
+        "warning": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 12,
+          "unsupported": 36,
+          "empty": 0,
+          "visible": 0,
+          "checked": 0,
+          "rejected": 0,
+          "mean_tokens": 481.23
+        },
+        "veto": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 24,
+          "unsupported": 24,
+          "empty": 0,
+          "visible": 0,
+          "checked": 38,
+          "rejected": 16,
+          "mean_tokens": 481.56
+        },
+        "baseline_fixed": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 37,
+          "unsupported": 11,
+          "empty": 0,
+          "visible": 0,
+          "checked": 36,
+          "rejected": 25,
+          "mean_tokens": 480.15
+        },
+        "packing_fixed": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 36,
+          "unsupported": 12,
+          "empty": 0,
+          "visible": 0,
+          "checked": 38,
+          "rejected": 26,
+          "mean_tokens": 481.56
+        },
+        "aware_fixed": {
+          "exact": 0,
+          "f1": null,
+          "false_abstentions": 0,
+          "correct_abstentions": 34,
+          "unsupported": 14,
+          "empty": 0,
+          "visible": 0,
+          "checked": 38,
+          "rejected": 24,
+          "mean_tokens": 504.54
+        }
+      }
+    }
+  }
+}

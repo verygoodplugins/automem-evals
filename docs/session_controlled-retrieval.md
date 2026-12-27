@@ -1,0 +1,24 @@
+# Controlled retrieval and maturation
+
+The [run report](../data/results/controlled/README.md) and
+[reproduction guide](../experiments/controlled/README.md) tie the raw-history comparison
+to the shared controlled-evaluation contract. The first run uses local vectors, a pinned
+public-data canary and original synthetic probes. It consumes no paid API budget.
+
+## Integration references
+
+- #49 supplies the MemDelta schema, BEAM ablation flags and write accounting. #79
+  describes the later judged comparison. The retrieval canary adds raw cosine, C0, C1,
+  C2 and RRF over the same verbatim, chronologically eligible sessions. A cold profile
+  determines when to run maintenance. C0 through C2 determine which graph operations run.
+- #60 and #66 supply the isolated ForgetEval and PrecisionMemBench adapters and tests.
+  Their original pinned replay instructions remain separate from this run. #88 and #96
+  add explicit Memora predecessor handling and a lifecycle scenario. #98 adds the
+  preference scorer fixture and validation checks. Historical reports belong to their
+  original PRs.
+- #34 supplies the labelled-chain Node pilot. The current upstream layout and loopback
+  safeguards are reflected locally. The Python experiment evaluates source-session
+  histories independently. #113 and #115 supply the DC-Bench and Tether feasibility notes.
+  DC-Bench uses pinned public data. Dependency tests use original synthetic claims.
+
+The local integration leaves GitHub review status and merge decisions unchanged.

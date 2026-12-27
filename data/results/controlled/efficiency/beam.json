@@ -1,0 +1,570 @@
+{
+  "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "arms": {
+    "default": {},
+    "selective": {
+      "expand_relations": "selective",
+      "expand_similarity": "true"
+    },
+    "advisory": {
+      "evidence_check": "advisory"
+    },
+    "adaptive": {
+      "evidence_check": "adaptive"
+    },
+    "combined": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "adaptive"
+    },
+    "independent": {
+      "evidence_check": "independent"
+    },
+    "fast": {
+      "evidence_check": "fast"
+    },
+    "verified": {
+      "evidence_check": "verified"
+    },
+    "graph_fast": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "fast"
+    },
+    "graph_verified": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "verified"
+    }
+  },
+  "timing_repeats": 0,
+  "results": {
+    "beam": {
+      "graph": {
+        "edges": 4547,
+        "incident": 1235,
+        "documents": 1240,
+        "corpora": 1,
+        "k": 100
+      },
+      "overall": {
+        "default": {
+          "n": 20,
+          "passed": 18,
+          "changed": 0,
+          "status": {
+            "unchecked": 20
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46301.8,
+          "p50_ms": 1249.401,
+          "p95_ms": 1851.567
+        },
+        "selective": {
+          "n": 20,
+          "passed": 18,
+          "changed": 6,
+          "status": {
+            "unchecked": 20
+          },
+          "enabled": 16,
+          "candidates": 27,
+          "expanded": 6,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46289.4,
+          "p50_ms": 1278.058,
+          "p95_ms": 1933.789
+        },
+        "advisory": {
+          "n": 20,
+          "passed": 18,
+          "changed": 0,
+          "status": {
+            "weak": 6,
+            "skipped": 10,
+            "supported": 4
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46301.8,
+          "p50_ms": 1639.562,
+          "p95_ms": 2588.992
+        },
+        "adaptive": {
+          "n": 20,
+          "passed": 18,
+          "changed": 0,
+          "status": {
+            "weak": 6,
+            "skipped": 10,
+            "supported": 4
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46301.8,
+          "p50_ms": 1606.452,
+          "p95_ms": 2466.373
+        },
+        "combined": {
+          "n": 20,
+          "passed": 18,
+          "changed": 6,
+          "status": {
+            "weak": 6,
+            "skipped": 10,
+            "supported": 4
+          },
+          "enabled": 16,
+          "candidates": 27,
+          "expanded": 6,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46289.4,
+          "p50_ms": 1331.919,
+          "p95_ms": 2200.536
+        },
+        "independent": {
+          "n": 20,
+          "passed": 18,
+          "changed": 0,
+          "status": {
+            "supported": 6,
+            "skipped": 10,
+            "weak": 4
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46301.8,
+          "p50_ms": 1381.776,
+          "p95_ms": 2431.647,
+          "retrieval_count": 20,
+          "inference_count": 0,
+          "verification_count": 10
+        },
+        "fast": {
+          "n": 20,
+          "passed": 18,
+          "changed": 0,
+          "status": {
+            "weak": 6,
+            "skipped": 10,
+            "supported": 4
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46301.8,
+          "p50_ms": 1375.492,
+          "p95_ms": 2726.988,
+          "retrieval_count": 20,
+          "inference_count": 10,
+          "verification_count": 0
+        },
+        "verified": {
+          "n": 20,
+          "passed": 18,
+          "changed": 0,
+          "status": {
+            "weak": 6,
+            "skipped": 10,
+            "supported": 4
+          },
+          "enabled": 0,
+          "candidates": 0,
+          "expanded": 0,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46301.8,
+          "p50_ms": 1437.44,
+          "p95_ms": 3577.914,
+          "retrieval_count": 20,
+          "inference_count": 10,
+          "verification_count": 0
+        },
+        "graph_fast": {
+          "n": 20,
+          "passed": 18,
+          "changed": 6,
+          "status": {
+            "weak": 6,
+            "skipped": 10,
+            "supported": 4
+          },
+          "enabled": 16,
+          "candidates": 27,
+          "expanded": 6,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46289.4,
+          "p50_ms": 1407.317,
+          "p95_ms": 2582.497,
+          "retrieval_count": 20,
+          "inference_count": 10,
+          "verification_count": 0
+        },
+        "graph_verified": {
+          "n": 20,
+          "passed": 18,
+          "changed": 6,
+          "status": {
+            "weak": 6,
+            "skipped": 10,
+            "supported": 4
+          },
+          "enabled": 16,
+          "candidates": 27,
+          "expanded": 6,
+          "attempted": 0,
+          "adopted": 0,
+          "mean_chars": 46289.4,
+          "p50_ms": 1421.503,
+          "p95_ms": 2817.475,
+          "retrieval_count": 20,
+          "inference_count": 10,
+          "verification_count": 0
+        }
+      },
+      "paired": {
+        "default to adaptive": {
+          "median_delta_ms": 479.325,
+          "faster": 6,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to combined": {
+          "median_delta_ms": 382.248,
+          "faster": 7,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to fast": {
+          "median_delta_ms": 197.997,
+          "faster": 7,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to verified": {
+          "median_delta_ms": 301.336,
+          "faster": 8,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to graph_fast": {
+          "median_delta_ms": 98.634,
+          "faster": 8,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "default to graph_verified": {
+          "median_delta_ms": 286.868,
+          "faster": 6,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive to fast": {
+          "median_delta_ms": 125.039,
+          "faster": 9,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "combined to graph_fast": {
+          "median_delta_ms": 43.837,
+          "faster": 9,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive to verified": {
+          "median_delta_ms": -25.461,
+          "faster": 11,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "combined to graph_verified": {
+          "median_delta_ms": 35.26,
+          "faster": 8,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fast to verified": {
+          "median_delta_ms": 98.676,
+          "faster": 9,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "graph_fast to graph_verified": {
+          "median_delta_ms": 9.709,
+          "faster": 10,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "advisory to independent": {
+          "median_delta_ms": 133.739,
+          "faster": 9,
+          "n": 20,
+          "both": 18,
+          "neither": 2,
+          "wins": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "p": 1,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "model_agreement": {
+        "weak to supported": 2,
+        "skipped to skipped": 10,
+        "supported to supported": 4,
+        "weak to weak": 4
+      },
+      "by_category": {
+        "abstention": {
+          "default": 0,
+          "selective": 0,
+          "advisory": 0,
+          "adaptive": 0,
+          "combined": 0,
+          "independent": 0,
+          "fast": 0,
+          "verified": 0,
+          "graph_fast": 0,
+          "graph_verified": 0
+        },
+        "contradiction_resolution": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        },
+        "event_ordering": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        },
+        "information_extraction": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        },
+        "instruction_following": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        },
+        "knowledge_update": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        },
+        "multi_session_reasoning": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        },
+        "preference_following": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        },
+        "summarization": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        },
+        "temporal_reasoning": {
+          "default": 2,
+          "selective": 2,
+          "advisory": 2,
+          "adaptive": 2,
+          "combined": 2,
+          "independent": 2,
+          "fast": 2,
+          "verified": 2,
+          "graph_fast": 2,
+          "graph_verified": 2
+        }
+      }
+    }
+  }
+}

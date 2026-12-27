@@ -1,0 +1,237 @@
+{
+  "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "arms": {
+    "default": {},
+    "trigger": {
+      "evidence_check": "trigger"
+    },
+    "selective": {
+      "expand_relations": "selective",
+      "expand_similarity": "true"
+    },
+    "combined": {
+      "expand_relations": "selective",
+      "expand_similarity": "true",
+      "evidence_check": "adaptive"
+    }
+  },
+  "timing_repeats": 0,
+  "results": {
+    "conv-41": {
+      "graph": {
+        "edges": 513,
+        "incident": 136,
+        "documents": 136,
+        "corpora": 1,
+        "k": 5
+      },
+      "arms": {
+        "default": {
+          "positive_hits": 20,
+          "changed": 0
+        },
+        "trigger": {
+          "positive_hits": 20,
+          "changed": 2
+        },
+        "selective": {
+          "positive_hits": 20,
+          "changed": 11
+        },
+        "combined": {
+          "positive_hits": 20,
+          "changed": 12
+        }
+      }
+    },
+    "conv-42": {
+      "graph": {
+        "edges": 416,
+        "incident": 112,
+        "documents": 112,
+        "corpora": 1,
+        "k": 5
+      },
+      "arms": {
+        "default": {
+          "positive_hits": 15,
+          "changed": 0
+        },
+        "trigger": {
+          "positive_hits": 15,
+          "changed": 3
+        },
+        "selective": {
+          "positive_hits": 14,
+          "changed": 8
+        },
+        "combined": {
+          "positive_hits": 15,
+          "changed": 10
+        }
+      }
+    },
+    "conv-43": {
+      "graph": {
+        "edges": 464,
+        "incident": 127,
+        "documents": 128,
+        "corpora": 1,
+        "k": 5
+      },
+      "arms": {
+        "default": {
+          "positive_hits": 11,
+          "changed": 0
+        },
+        "trigger": {
+          "positive_hits": 11,
+          "changed": 1
+        },
+        "selective": {
+          "positive_hits": 11,
+          "changed": 7
+        },
+        "combined": {
+          "positive_hits": 11,
+          "changed": 8
+        }
+      }
+    },
+    "conv-44": {
+      "graph": {
+        "edges": 489,
+        "incident": 124,
+        "documents": 124,
+        "corpora": 1,
+        "k": 5
+      },
+      "arms": {
+        "default": {
+          "positive_hits": 13,
+          "changed": 0
+        },
+        "trigger": {
+          "positive_hits": 13,
+          "changed": 2
+        },
+        "selective": {
+          "positive_hits": 13,
+          "changed": 8
+        },
+        "combined": {
+          "positive_hits": 13,
+          "changed": 8
+        }
+      }
+    },
+    "conv-47": {
+      "graph": {
+        "edges": 460,
+        "incident": 124,
+        "documents": 124,
+        "corpora": 1,
+        "k": 5
+      },
+      "arms": {
+        "default": {
+          "positive_hits": 12,
+          "changed": 0
+        },
+        "trigger": {
+          "positive_hits": 13,
+          "changed": 1
+        },
+        "selective": {
+          "positive_hits": 12,
+          "changed": 5
+        },
+        "combined": {
+          "positive_hits": 13,
+          "changed": 6
+        }
+      }
+    },
+    "conv-48": {
+      "graph": {
+        "edges": 443,
+        "incident": 113,
+        "documents": 114,
+        "corpora": 1,
+        "k": 5
+      },
+      "arms": {
+        "default": {
+          "positive_hits": 10,
+          "changed": 0
+        },
+        "trigger": {
+          "positive_hits": 10,
+          "changed": 0
+        },
+        "selective": {
+          "positive_hits": 11,
+          "changed": 6
+        },
+        "combined": {
+          "positive_hits": 11,
+          "changed": 6
+        }
+      }
+    },
+    "conv-49": {
+      "graph": {
+        "edges": 359,
+        "incident": 94,
+        "documents": 94,
+        "corpora": 1,
+        "k": 5
+      },
+      "arms": {
+        "default": {
+          "positive_hits": 10,
+          "changed": 0
+        },
+        "trigger": {
+          "positive_hits": 10,
+          "changed": 0
+        },
+        "selective": {
+          "positive_hits": 10,
+          "changed": 8
+        },
+        "combined": {
+          "positive_hits": 10,
+          "changed": 8
+        }
+      }
+    },
+    "conv-50": {
+      "graph": {
+        "edges": 463,
+        "incident": 124,
+        "documents": 124,
+        "corpora": 1,
+        "k": 5
+      },
+      "arms": {
+        "default": {
+          "positive_hits": 10,
+          "changed": 0
+        },
+        "trigger": {
+          "positive_hits": 11,
+          "changed": 1
+        },
+        "selective": {
+          "positive_hits": 10,
+          "changed": 6
+        },
+        "combined": {
+          "positive_hits": 11,
+          "changed": 8
+        }
+      }
+    }
+  }
+}
