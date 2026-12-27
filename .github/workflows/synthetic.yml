@@ -1,0 +1,44 @@
+name: Synthetic evaluation checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: synthetic-${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Run offline suites and summarize counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo '### Synthetic evaluation checks'
+            echo '| Suite | Tests | Skipped | Status |'
+            echo '| --- | ---: | ---: | --- |'
+          } >> "$GITHUB_STEP_SUMMARY"
+          failed=0
+          for suite in scripts runners experiments/graph_value_probe experiments/original_index_eval; do
+            log=$(mktemp)
+            state=Passed
+            python3.12 -B -m unittest discover -s "$suite" -p 'test_*.py' > "$log" 2>&1 || state=Failed
+            count=$(awk '/^Ran [0-9]+ tests? in / { n=$2 } END { print n+0 }' "$log")
+            skipped=$(sed -nE 's/^OK \(skipped=([0-9]+)\)$/\1/p' "$log" | tail -1)
+            if (( count <= ${skipped:-0} )) || [[ "$state" != Passed ]]; then
+              state=Failed
+              failed=1
+              tail -80 "$log"
+            fi
+            printf '| %s | %s | %s | %s |\n' "$suite" "$count" "${skipped:-0}" "$state" >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit "$failed"
