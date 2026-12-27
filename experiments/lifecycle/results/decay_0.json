@@ -1,0 +1,76 @@
+{
+  "before": {
+    "insight": 0.845,
+    "brief": 0.465,
+    "plain": 0.095
+  },
+  "checkpoints": {
+    "1": {
+      "insight": 0.738919,
+      "brief": 0.591135,
+      "plain": 0.492613
+    },
+    "7": {
+      "insight": 0.607961,
+      "brief": 0.486369,
+      "plain": 0.405307
+    },
+    "30": {
+      "insight": 0.34659,
+      "brief": 0.277272,
+      "plain": 0.23106
+    },
+    "90": {
+      "insight": 0.3,
+      "brief": 0.21,
+      "plain": 0.15
+    },
+    "180": {
+      "insight": 0.3,
+      "brief": 0.21,
+      "plain": 0.15
+    },
+    "365": {
+      "insight": 0.3,
+      "brief": 0.21,
+      "plain": 0.15
+    },
+    "540": {
+      "insight": 0.3,
+      "brief": 0.21,
+      "plain": 0.15
+    }
+  },
+  "scores_day_1": {
+    "insight": 0.845,
+    "brief": 0.465,
+    "plain": 0.095
+  },
+  "scores_day_540": {
+    "insight": 0.845,
+    "brief": 0.465,
+    "plain": 0.095
+  },
+  "default_forget": {
+    "archived": 0,
+    "deleted": 0,
+    "examined": 3,
+    "preserved": 3,
+    "protected": 0
+  },
+  "importance_after": {
+    "insight": 1.0,
+    "brief": 0.7,
+    "plain": 0.5
+  },
+  "dry_run_archive_031": {
+    "archived": [
+      "plain"
+    ],
+    "protected": [
+      "insight",
+      "brief"
+    ],
+    "deleted": []
+  }
+}

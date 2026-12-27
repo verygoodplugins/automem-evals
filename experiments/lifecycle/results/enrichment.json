@@ -1,0 +1,64 @@
+{
+  "workers": {
+    "enrichment_processed": 10,
+    "steps": {}
+  },
+  "types": {
+    "0": "Habit",
+    "1": "Habit",
+    "2": "Habit",
+    "3": "Habit",
+    "4": "Habit",
+    "5": "Habit",
+    "plus0": "Preference",
+    "plus1": "Pattern",
+    "plus2": "Decision",
+    "old": "Habit"
+  },
+  "summary_prefix": 10,
+  "edges": [
+    [
+      "EXEMPLIFIES",
+      6
+    ],
+    [
+      "PRECEDED_BY",
+      35
+    ]
+  ],
+  "long_chars": 8280,
+  "tags": 48,
+  "summary_len": 23,
+  "raw_item_fields": [
+    "_query",
+    "deduped_from",
+    "final_score",
+    "id",
+    "match_score",
+    "match_type",
+    "memory",
+    "original_score",
+    "relations",
+    "score",
+    "score_components",
+    "source"
+  ],
+  "raw_memory_fields": [
+    "archived",
+    "confidence",
+    "content",
+    "content_hash",
+    "importance",
+    "last_accessed",
+    "metadata",
+    "relevance_score",
+    "summary",
+    "t_invalid",
+    "t_valid",
+    "tag_prefixes",
+    "tags",
+    "timestamp",
+    "type",
+    "updated_at"
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "runs": 0,
+    "returned_originals": 5,
+    "returned_all": 5,
+    "meta": 0,
+    "summarizes": 0,
+    "span": null
+  },
+  {
+    "runs": 1,
+    "returned_originals": 5,
+    "returned_all": 5,
+    "meta": 1,
+    "summarizes": 5,
+    "span": 0
+  },
+  {
+    "runs": 2,
+    "returned_originals": 5,
+    "returned_all": 5,
+    "meta": 2,
+    "summarizes": 10,
+    "span": 0
+  }
+]

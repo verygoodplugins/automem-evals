@@ -1,0 +1,48 @@
+{
+  "created": 6,
+  "edges": [
+    [
+      "keys",
+      "show",
+      "DISCOVERED",
+      "parallel_context",
+      0.0
+    ],
+    [
+      "pi",
+      "keys",
+      "DISCOVERED",
+      "parallel_context",
+      0.0
+    ],
+    [
+      "pi",
+      "show",
+      "DISCOVERED",
+      "parallel_context",
+      0.0
+    ],
+    [
+      "train",
+      "keys",
+      "DISCOVERED",
+      "parallel_context",
+      0.0
+    ],
+    [
+      "train",
+      "pi",
+      "CONTRADICTS",
+      null,
+      0.0
+    ],
+    [
+      "train",
+      "show",
+      "DISCOVERED",
+      "parallel_context",
+      0.0
+    ]
+  ],
+  "second": 0
+}

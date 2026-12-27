@@ -1,0 +1,124 @@
+{
+  "enriched": {
+    "now": {
+      "hits_at_1": 5,
+      "hits_at_5": 5,
+      "briefs": 0,
+      "slots": 12,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "only_in_logs": {
+      "hits_at_1": 0,
+      "hits_at_5": 0,
+      "briefs": 0,
+      "slots": 13,
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "history": {
+      "hits_at_1": 5,
+      "hits_at_5": 5,
+      "briefs": 25,
+      "slots": 25,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "initial_relations": {
+    "SIMILAR_TO/-/same": 100
+  },
+  "eligible_day7": 30,
+  "relations_after_dream": {
+    "SIMILAR_TO/-/same": 100,
+    "DISCOVERED/parallel_context/different": 36,
+    "DISCOVERED/shares_theme/same": 1
+  },
+  "cluster_day7": {
+    "count": 3,
+    "created": 3,
+    "samples": [
+      [
+        "brief1-0",
+        "brief1-1",
+        "brief1-2",
+        "brief1-3",
+        "brief1-4",
+        "brief3-0",
+        "brief3-1",
+        "brief3-2",
+        "brief3-3",
+        "brief3-4",
+        "brief4-0",
+        "brief4-1",
+        "brief4-2",
+        "brief4-3",
+        "brief4-4"
+      ],
+      [
+        "brief2-0",
+        "brief2-1",
+        "brief2-2",
+        "brief2-3",
+        "brief2-4"
+      ]
+    ]
+  },
+  "eligible_day390": 0,
+  "after_jobs": {
+    "now": {
+      "hits_at_1": 5,
+      "hits_at_5": 5,
+      "briefs": 0,
+      "slots": 12,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "only_in_logs": {
+      "hits_at_1": 0,
+      "hits_at_5": 0,
+      "briefs": 0,
+      "slots": 13,
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "history": {
+      "hits_at_1": 5,
+      "hits_at_5": 5,
+      "briefs": 25,
+      "slots": 25,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}
