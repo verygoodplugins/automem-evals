@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 RELEASE = Path("/srv/lab/release")
 EVALS = "9bc903e9d468c6aca7e6b1f57f313e806b4d077a"
+ANNUAL = "47af3cc38fac9a62c351710bf4b54f634a186908"
 PRODUCT = "db9150a52d4ff1bb4bc2d9b9e1d3d7b1cd0eb9fb"
 PROBE = RELEASE / "automem-evals/experiments/decay_batching"
 SLICE = Path(f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice")
@@ -30,6 +31,18 @@ def require(condition, message):
 
 
 def validate(mode, rows):
+    if mode == "annual":
+        expected = dict(days=365, rate=0.01, memories=5000, passes=364,
+                        jobs=dict(decay=364, creative=52, cluster=12, forget=0, identity=0),
+                        probes=105, scored=728649, verified=728649, final_pairs=4990,
+                        cache_hits=5155, supported=103, abstained=2,
+                        evidence=dict(answerable=103, required_id_found=103,
+                                      required_text_found=103, unanswerable=2, forbidden_id_found=0),
+                        rank_digest="c4b653a4ef3098f603c2ccc142dfa28d6157b2f839dd9c6581fd81aac01e672b")
+        require(rows == dict(expected, replay_s=rows["replay_s"]) and
+                math.isfinite(rows["replay_s"]) and rows["replay_s"] > 0,
+                "Incomplete annual replay or changed reference")
+        return
     if mode == "compare":
         require([(r["mode"], r["n"], r["matched_scores"]) for r in rows] ==
                 [(m, 2500, 2500) for m in ("bulk", "stock", "bulk", "bulk")],
@@ -111,6 +124,7 @@ def watch(process, start, peaks, errors):
 
 
 def trial(mode):
+    require(mode in ("compare", "timing", "capacity", "annual"), "Unsupported trial")
     run = Path(tempfile.mkdtemp(dir=RUNS, prefix=datetime.now(timezone.utc).strftime(
         "%Y%m%dT%H%M%SZ-") + mode + "-"))
     images = preflight()
@@ -119,8 +133,8 @@ def trial(mode):
     env = dict(HOME=str(Path.home()), PATH=f"{RELEASE}/venv/bin:/usr/bin:/bin",
                XDG_RUNTIME_DIR=f"/run/user/{os.getuid()}", TMPDIR=str(scratch),
                AUTOMEM_REPO=str(RELEASE / "automem"), PYTHONDONTWRITEBYTECODE="1")
-    cmd = (["bash", PROBE / "run.sh", mode] if mode != "capacity" else
-           [sys.executable, "-IB", Path(__file__).with_name("capacity.py"), scratch])
+    cmd = (["bash", PROBE / "run.sh", mode] if mode in ("compare", "timing") else
+           [sys.executable, "-IB", Path(__file__).with_name(mode + ".py"), scratch])
     before = counters()
     peaks = list(footprint())
     baseline = peaks.copy()
@@ -140,7 +154,7 @@ def trial(mode):
     require(not any(leftovers.values()), "Project cleanup incomplete")
     require(proc.returncode == 0 and not errors, f"Trial failed, see private log. {errors}")
     require(not delta["oom"] and not delta["oom_kill"], "OOM during trial")
-    filename = {"compare": "comparison", "timing": "timing", "capacity": "capacity"}[mode]
+    filename = "comparison" if mode == "compare" else mode
     (path,) = scratch.rglob(filename + ".json")
     rows = json.loads(path.read_text())
     validate(mode, rows)
@@ -153,16 +167,21 @@ def trial(mode):
                   memory_high_events=delta["high"], ram_peak_bytes=peaks[0],
                   disk_start_bytes=baseline[1], disk_peak_bytes=peaks[1],
                   leftovers=leftovers, results=rows)
+    if mode == "annual":
+        report.update(annual_evals=ANNUAL)
     (run / "report.tmp").write_text(json.dumps(report, indent=2) + "\n")
     (run / "report.tmp").rename(run / "report.json")
     shutil.rmtree(scratch)
     return run.name, rows
 
 
-def verify_github_pins():
+def verify_github_pins(annual=False):
     # The server only checks the presence of exact public commits. Never evaluate
     # a response as a ref, file, command, credential or workflow instruction.
-    for repo, pin in (("automem-evals", EVALS), ("automem", PRODUCT)):
+    pins = [("automem-evals", EVALS), ("automem", PRODUCT)]
+    if annual:
+        pins.append(("automem-evals", ANNUAL))
+    for repo, pin in pins:
         sha = output("/usr/bin/curl", "-q", "--fail", "--silent", "--show-error",
                      "--connect-timeout", "5", "--max-time", "12", "--max-filesize", "128",
                      "-H", "Accept: application/vnd.github.sha",
@@ -170,7 +189,8 @@ def verify_github_pins():
         require(sha == pin, "Public commit does not match approved pin")
 
 
-def nightly():
+def nightly(annual=False):
+    start = time.monotonic()
     receipt = RUNS.parent / "nightly.json"
     summary = dict(started=datetime.now(timezone.utc).isoformat(), phase="pins",
                    evals=EVALS, product=PRODUCT)
@@ -180,9 +200,11 @@ def nightly():
         tmp.write_text(json.dumps(dict(summary, state=state)) + "\n")
         tmp.replace(receipt)
 
+    if annual:
+        summary["annual_evals"] = ANNUAL
     save("running")
     try:
-        verify_github_pins()
+        verify_github_pins(annual)
         summary["phase"] = "compare"
         save("running")
         name, rows = trial("compare")
@@ -191,8 +213,15 @@ def nightly():
                        phase="timing")
         save("running")
         name, rows = trial("timing")
-        summary.update(timing=name, stock_5000_s=[r["duration_s"] for r in rows if r["n"] == 5000],
-                       phase="complete", finished=datetime.now(timezone.utc).isoformat())
+        summary.update(timing=name, stock_5000_s=[r["duration_s"] for r in rows if r["n"] == 5000])
+        if annual:
+            summary["phase"] = "annual"
+            save("running")
+            require(time.monotonic() - start < 240, "Insufficient time before service deadline")
+            name, result = trial("annual")
+            summary.update(annual=name, annual_result=result)
+        summary.update(phase="complete", finished=datetime.now(timezone.utc).isoformat(),
+                       elapsed_s=round(time.monotonic() - start, 3))
     except Exception:
         save("failed")
         raise
@@ -200,8 +229,8 @@ def nightly():
 
 
 def main(mode):
-    if mode == "nightly":
-        nightly()
+    if mode in ("nightly", "nightly-annual"):
+        nightly(annual=mode == "nightly-annual")
         return
     if mode in ("status", "report"):
         latest = sorted(RUNS.glob("*-*"), reverse=True)

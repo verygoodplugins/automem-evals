@@ -21,8 +21,8 @@ def endpoint(compose, service, port):
     return int(value)
 
 
-def start(cleanup):
-    project = "capacity-" + uuid.uuid4().hex
+def start(cleanup, prefix="capacity"):
+    project = prefix + "-" + uuid.uuid4().hex
     print("Isolated Docker project", project, flush=True)
     compose = ["docker", "compose", "--env-file", "/dev/null", "-p", project,
                "-f", PROBE / "compose.yaml"]

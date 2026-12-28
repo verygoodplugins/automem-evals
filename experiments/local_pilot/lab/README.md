@@ -106,3 +106,33 @@ Private execution stays separate. The owner approves full revisions, source, ima
 Successful trials delete disposable source and volumes. Preserve reviewed aggregates locally. The owner should review failed workspaces and private logs within seven days and remove only exported, inactive attempts. This is a proposed retention interval, with no automatic deletion. The workspace holds at most 32 GiB and jobs require at least 4 GiB free. Keep cached images while their pins are approved.
 
 The existing project owner controls billing, access, recovery and deletion. Confirm the plan, budget ceiling and stop date in the provider console. To close, disable the timer, stop dispatch, drain the unit, export approved aggregates, check zero objects and resolve local leases. Verify independent recovery, revoke operator access and any obsolete provider or GitHub grants. Rotate any credentials a former administrator could have read. Rebuild before any more sensitive use. Only the authorized owner should delete the server, check retained storage, backups, snapshots and IPs, and confirm billing has ended. [Hetzner bills until deletion](https://docs.hetzner.com/cloud/billing/faq/).
+
+## Optional annual replay
+
+The default timer still runs the short comparison and sizing sweep. An administrator can
+[trial the extended job](HOST.md#trial-the-annual-job) before changing any schedule.
+The five operator commands stay unchanged. A GitHub merge cannot enable the job.
+
+The extended job keeps both existing checks and then simulates 365 days at rate 0.01
+with 5,000 fictional permit records. It creates a new local fixture cache and compares
+the warm replay to the cold reference. Only one writer owns the disposable stores.
+The [original grouped implementation](../store_shadow.py) checks eligible IDs and scores
+before committing up to 128 updates at a time. The [annual check](annual.py) reads
+every eligible graph and vector score back after each pass. It also checks the final
+source IDs, graph, edges, evidence, ranks and cache coverage. A failed trial must start
+again with empty stores. Replaying a buffered write after another writer made an edit
+can publish a stale score in both stores.
+
+Require a fresh passed receipt with all three run names, the expected revisions,
+364 decay passes, 728,649 verified pairs, 4,990 surviving source pairs, 103 supported
+answers and two abstentions. The initial scheduler poll accounts for the first minute.
+`annual_result.replay_s` measures the warm replay. `elapsed_s` includes the other two
+jobs, cold preparation, startup, checks and teardown. A slow sizing sweep can leave too
+little time for the year. After four minutes the dispatcher refuses to start that phase.
+The annual worker sets a 14-minute alarm around preparation and replay to leave cleanup
+time before the existing 20-minute service deadline. Inspect any timeout as a failed trial.
+
+The simulated questions use deterministic topic vectors and in-memory retrieval.
+Only decay reads and writes the actual stores. These results cannot approve changes to
+product recall or replace judged benchmarks. No model service, private corpus, server
+flag, new daemon or connection from GitHub Actions is involved.
