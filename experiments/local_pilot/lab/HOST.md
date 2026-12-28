@@ -116,3 +116,48 @@ lab_service systemctl --user list-timers automem-nightly.timer
 To test immediately in an idle slot, run `lab_service systemctl --user start automem-nightly.service`. Verify `lab_service systemctl --user show automem-nightly.service -p Result -p ExecMainStatus`, the current nightly receipt via the normal status command and the empty object inventory. For problems inspect both `automem-nightly.service` and `lab-benchmark.service` in the user journal. Check GitHub connectivity, available quota, date, service status and the recorded stage. An old receipt can be a missed timer or a busy slot. Do not select a different revision after a failure.
 
 To pause or revoke scheduling, run `lab_service systemctl --user disable --now automem-nightly.timer`. Let any in-flight benchmark finish before replacing code. Check that the timer is inactive and the dispatcher is idle. No GitHub secret or self-hosted runner needs revocation.
+
+## Trial the annual job
+
+Use the administrator session and `lab_service` helper above. Leave the default timer
+and sudo policy intact. Reserve the lab away from 03:00 UTC, confirm it is idle and
+verify the existing release, image digests, mount and free space. Review the launcher,
+Python files and fixed public sources first. Preserve the existing root-owned scripts
+for rollback. Stage from the reviewed lab directory, never a PR checkout on the VM.
+
+The annual source is an additional Git object in the existing evals repository.
+Keep both current checkouts detached at their original pins. The annual worker
+exports only the pinned synthetic pilot modules, grouped probe and stock scorer.
+The Compose file and installed dependencies stay the same.
+
+```bash
+set -euo pipefail
+mountpoint -q /srv/lab
+repo=/srv/lab/release/automem-evals
+pin=47af3cc38fac9a62c351710bf4b54f634a186908
+test "$(git -C "$repo" rev-parse HEAD)" = 9bc903e9d468c6aca7e6b1f57f313e806b4d077a
+umask 022
+GIT_TERMINAL_PROMPT=0 git -C "$repo" -c credential.helper= fetch --no-tags --no-write-fetch-head \
+    --depth=1 https://github.com/verygoodplugins/automem-evals.git "$pin:refs/lab/annual"
+test "$(git -C "$repo" rev-parse "$pin^{commit}")" = "$pin"
+git -C "$repo" diff --exit-code HEAD "$pin" -- experiments/decay_batching/{compose.yaml,requirements.txt}
+install -o root -g root -m 0755 annual.py capacity.py run.py /usr/local/lib/automem-lab/
+for f in annual.py capacity.py run.py; do cmp "$f" "/usr/local/lib/automem-lab/$f"; done
+lab_service git -C "$repo" cat-file -e "$pin^{commit}"
+lab_service systemd-run --user --wait --collect --unit=lab-benchmark.service \
+    -p RuntimeMaxSec=20min -p UMask=0077 --working-directory="$repo" \
+    /srv/lab/release/venv/bin/python -IB /usr/local/lib/automem-lab/run.py nightly-annual
+```
+
+The manual run replaces the latest nightly receipt. Save the previous receipt first.
+Check `lab_cpu status` and `lab_cpu report` after the unit exits. Require a new
+complete three-stage receipt and empty inventory. Repeat the last command in a fresh
+slot. Allow the schedule change only after two clean combined trials below 900 seconds
+each. If either fails, retain the two-stage timer and follow the failed-trial procedure.
+
+After explicit schedule approval, install [annual.conf](annual.conf) as root, mode 0644,
+at `/etc/systemd/user/automem-nightly.service.d/annual.conf`. Verify the unit with
+`lab_service systemd-analyze --user verify /etc/systemd/user/automem-nightly.service`,
+then use `lab_service systemctl --user daemon-reload` and inspect the effective ExecStart
+with `lab_service systemctl --user cat automem-nightly.service`. To roll back, remove
+only that drop-in while idle, reload and verify that ExecStart ends in `nightly`.
