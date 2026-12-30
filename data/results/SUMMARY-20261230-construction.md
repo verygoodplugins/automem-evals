@@ -35,8 +35,8 @@ Keep the retrieval rule experimental. Before changing ranking or prompting agent
 | Job | Status |
 |---|---|
 | `0400f29bb9f7ef01` | First attempt failed on a shortened inline note. Fixed the scorer before the three measured runs. |
-| `172ecc0b618a6132` | Automatic, passed |
-| `790d649b8e192ab6` | Agent, passed |
-| `43f22302a23b158d` | Reference, passed |
+| `73b9863c19362bee` | Automatic, passed |
+| `e06cbc8a7e3eb294` | Agent, passed |
+| `1cc4590dfd104bbd` | Reference, passed |
 
 All four jobs reported cleanup. The observations concern the VPS configuration and synthetic inputs only.
