@@ -81,6 +81,27 @@ class PilotTests(unittest.TestCase):
         )
 
 
+class ReadbackTests(unittest.TestCase):
+    def test_partial_fallback_and_retired_evidence(self):
+        row = {"id": "current", "relations": [{"memory": {"id": "old"}}]}
+        result = {
+            "results": [row],
+            "vector_search": {"enabled": True, "matched": False},
+        }
+        with self.assertRaises(AssertionError):
+            pilot.verify_response(result, "current", {"old"})
+        result["vector_search"]["matched"] = True
+        pilot.verify_response(result, "current", {"old"})
+        row["relations"][0]["memory"]["summary"] = "retired"
+        with self.assertRaises(AssertionError):
+            pilot.verify_response(result, "current", {"old"})
+        row["id"] = "old"
+        row["relations"] = []
+        with self.assertRaises(AssertionError):
+            pilot.verify_response(result, "current", {"old"})
+        pilot.verify_response(result, "history", {"old"})
+
+
 class ReceiptTests(unittest.TestCase):
     def test_require_complete_matching_receipt(self):
         import hashlib

@@ -27,6 +27,8 @@ The access-control pair consists of two equally important notes. The harness ref
 | cluster | Written plus stock clustering at days 7, 30 and 90 |
 | decay | Written plus stock decay at every checkpoint before the same clustering schedule |
 
+The cluster and decay arms verify storage effects. Summary creation alone does not establish that a caller can retrieve a summary.
+
 The semantic linker writes `SIMILAR_TO`, which is outside the default set of traversed relation types on this revision. Inline payloads can still contain neighbors. The native arm tests this configuration as shipped, with only the semantic linking step of enrichment. It does not evaluate arbitrary graph traversal. Written links are supplied by the fixture when a fact becomes available. The dependency links count includes historical links. Cross-project pairs measure connectivity, not whether an edge is wrong.
 
 The worker starts a fresh process, graph and collection for each AutoMem arm. It uses in-process Flask requests, real FalkorDB and Qdrant, and cached BGE-small (384 dimensions). No hosted model, generated answer or LLM judge runs. Source IDs are deterministic to stabilize ties. Batch writes initially omit relevance, so the harness initializes it to 1 in both stores for every arm to exercise cluster eligibility. Validity changes use PATCH with readback from both stores. No purge or automatic forgetting runs. Relevance has zero direct ranking weight. The final clustering repeat happens after all scored reads and tests for new summaries with identical member sets.
