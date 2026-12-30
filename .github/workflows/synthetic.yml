@@ -42,3 +42,11 @@ jobs:
             printf '| %s | %s | %s | %s |\n' "$suite" "$count" "${skipped:-0}" "$state" >> "$GITHUB_STEP_SUMMARY"
           done
           exit "$failed"
+      - name: Check writer guidance and evidence packing
+        shell: python3.12 -B {0}
+        run: |
+          import unittest
+          suite = unittest.defaultTestLoader.discover("experiments/writer_guidance")
+          result = unittest.TextTestRunner().run(suite)
+          if not result.wasSuccessful() or result.testsRun <= len(result.skipped):
+              raise SystemExit(1)

@@ -1,0 +1,14 @@
+{
+"Wren":[["ticket sales","buying an admission"],["ticket refunds","getting my money back"]],
+"Lantern":[["nightly ledger","end of day accounting"],["live fraud alerts","suspicious card activity"]],
+"Slope":null,
+"Flint":[["public catalog feed","product listing updates"],["address checks","validating postal details"]],
+"Meadow":[["policy acknowledgments","proof of consent"],["marketing mail","promotional email"]],
+"Tempo":null,
+"Trellis":[["inventory snapshots","daily stock pictures"],["stock holds","reserving merchandise"]],
+"Spool":[["thumbnail generation","making small previews"],["original uploads","saving full size files"]],
+"Rivet":null,
+"Tonic":[["visit reminders","appointment notifications"],["prescription renewals","refilling medication"]],
+"Vesper":null,
+"Mosaic":[["abuse reports","flagging harmful content"],["appeals","contesting a moderation decision"]]
+}

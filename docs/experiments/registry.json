@@ -1,5 +1,47 @@
 [
   {
+    "id": "EXP-WRITER-GUIDANCE-20261230",
+    "title": "Current writing instructions versus explicit relationship guidance",
+    "status": "completed",
+    "hypothesis": "An extra instruction to preserve explicitly stated relationships improves evidence for indirect questions without hurting direct lookups.",
+    "result": "Both groups preserved every stated mapping and retrieved 64/64 indirect evidence sets. Direct contacts varied by pair, losing one in the first and gaining three in the second.",
+    "decision": "Keep the current instructions. Links in the first result already supplied the support records.",
+    "started": "2026-12-30",
+    "updated": "2026-12-30",
+    "artifacts": [
+      "data/results/SUMMARY-20261230-writer-guidance.md",
+      "experiments/writer_guidance/replay.py"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-BLIND-WRITER-20261230"
+    ],
+    "notes": "Four independent writers, 12 synthetic conversations. Two VPS replays had identical results. Contact and decision ranking changed with wording."
+  },
+  {
+    "id": "EXP-BLIND-WRITER-20261230",
+    "title": "Blinded writers with explicit and missing subsystem names",
+    "status": "completed",
+    "hypothesis": "A writer can preserve an explicit subsystem assignment and avoid guessing when the mapping is missing.",
+    "result": "With the same on-call links and a shared word ceiling, naming the subsystem raised complete evidence from 18 to 101 of 160. Adding membership links recovered no further hits. Four paraphrase hits were lost.",
+    "decision": "Keep defaults unchanged. Preserve stated relationships without inferring missing ones.",
+    "started": "2026-12-30",
+    "updated": "2026-12-30",
+    "artifacts": [
+      "data/results/SUMMARY-20261230-writer-probe.md",
+      "experiments/lifecycle90/writer_probe.py"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-CONSTRUCTION-20261230"
+    ],
+    "notes": "One blinded writer per condition. All 290 direct and historical outcomes matched, but one direct source fell from first to second across all four dates."
+  },
+  {
     "id": "EXP-CONSTRUCTION-20261230",
     "title": "Automatic enrichment and authored service links",
     "status": "completed",
