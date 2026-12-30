@@ -4,6 +4,12 @@
     {
       "created_at": null,
       "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261230-gateway.md",
+      "title": "Where the 31 missing gateway records went"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
       "path": "data/results/SUMMARY-20261230-lifecycle90.md",
       "title": "What reached the caller after 90 days?"
     },
@@ -3566,7 +3572,8 @@
       "EXP-LOCAL-LIFECYCLE-20261227",
       "EXP-SELECTIVE-REPLAY-20261227",
       "EXP-BRIEFING-FIELD-20261227",
-      "EXP-LIFECYCLE90-20261230"
+      "EXP-LIFECYCLE90-20261230",
+      "EXP-GATEWAY-20261230"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3578,12 +3585,38 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 18,
+    "completed": 19,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261230-gateway.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261230-gateway.md",
+        "experiments/lifecycle90/gateway.py"
+      ],
+      "branch": null,
+      "decision": "Keep the selector experimental. Check ambiguous links, access updates and actual client context before a product trial.",
+      "hypothesis": "A wider candidate search for indirect owner questions can recover the linked gateway without displacing evidence on direct lookups.",
+      "id": "EXP-GATEWAY-20261230",
+      "notes": "Fixed explicit links, synthetic histories and reused query vectors. The final guard was tuned after seeing both supplementary sets.",
+      "pr": null,
+      "related": [
+        "EXP-LIFECYCLE90-20261230"
+      ],
+      "result": "Recovered all 31 original misses and 23 more on two supplemental sets. All 720 direct and historical result lists were unchanged. The hardest set gained on three projects and none with competing named links.",
+      "started": "2026-12-30",
+      "status": "completed",
+      "title": "Recovering gateway evidence within the original word budget",
+      "updated": "2026-12-30",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [

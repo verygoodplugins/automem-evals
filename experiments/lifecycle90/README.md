@@ -61,3 +61,26 @@ python3.12 -B report.py "$HOME/.local/share/automem-bench/receipts/$JOB.json"
 ```
 
 Check the receipt's cleanup flag and logs before interpreting results. Never commit raw worker output. No credentials, private histories or unreviewed checkouts belong on the lab host.
+
+## Gateway follow-up
+
+The [rank study and results](../../data/results/SUMMARY-20261230-gateway.md) follow the 31 misses in the inline arm. [The experimental selector](gateway.py) can see only the query, state mode, original rows and candidates. The [observer](gateway_trial.py) scores both packets after selection. No product files or defaults are changed.
+
+The lab accepts one Python file, so [bundle.py](bundle.py) checks the original pilot digest and inserts an observer into a copy. The trace collects ranks before and after reranking. All three selection trials run the same policy with the same 100-word packer and limit of five. Run from this directory. The checked-in files reproduce the final trials. The initial prototype and pre-veto versions are historical diagnostics.
+
+```sh
+out=$(mktemp -d)
+python3.12 -B bundle.py gateway_trace.py > "$out/trace.py"
+python3.12 -B bundle.py gateway_trial.py > "$out/original.py"
+python3.12 -B bundle.py gateway_trial.py --challenge > "$out/challenge.py"
+python3.12 -B bundle.py gateway_trial.py --blind > "$out/blind.py"
+```
+
+Use the reviewed submission procedure above, one job at a time. Pair the first two scripts with `projects.json`, the third with `challenge.json` and the fourth with `blind.json`. Both supplemental fixtures use the single development store slot in separate jobs. The term “blind” refers to the first evaluation of the shared-name policy on that fixture. The final direct phrase veto was developed after inspecting that evaluation.
+
+The report needs the original pilot receipt `78cd14a54396d246` and the four watched receipts in the same folder. It checks hashes, cleanup, exact question order, baseline hit and vector agreement, counts and per-request word ceilings. It prints evidence changes, retries and response changes separately.
+
+```sh
+python3.12 -B gateway_report.py "$HOME/.local/share/automem-bench/receipts" \
+    "$TRACE_JOB" "$ORIGINAL_JOB" "$CHALLENGE_JOB" "$BLIND_JOB"
+```

@@ -1,0 +1,14 @@
+{
+  "dev": [
+    ["Fennel", "exports", "Crane", "Cal", "Lex", "Bigtable", "wicker"],
+    ["Zephyr", "printing", "Haven", "Mo", "Izzy", "Doris", "stone"],
+    ["Magnolia", "journals", "Raft", "Jo", "Adi", "ArangoDB", "mahogany"],
+    ["Echo", "playback", "Sundial", "Mika", "Leslie", "Neon", "silver"],
+    ["Sagebrush", "events", "Aster", "Dev", "Sol", "SpiceDB", "teal"],
+    ["Tempest", "admissions", "Racer", "Yuri", "Rin", "Fauna", "gilt"],
+    ["Firefly", "weather", "Waxwing", "Izumi", "Clem", "Pinecone", "cream"],
+    ["Redwood", "clubs", "Bark", "Kendall", "Sasha", "SurrealDB", "oak"],
+    ["Canyon", "filings", "Crest", "Shay", "Arlo", "Neo4j", "titanium"],
+    ["Marigold", "sensors", "Beam", "Jody", "Dani", "TiDB", "elm"]
+  ]
+}
