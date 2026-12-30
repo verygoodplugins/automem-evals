@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PILOT_SHA = "6ce38d30d38e70fd0c6e94b0564ec00c55ec2caf78297ddc89e0b18b7975b2e1"
+PILOT_SHA = "d031787e366e492866fe9c8cee4ca0da0a009fe50ba5857c724744cbfbc1928b"
 
 
 def build(extension, challenge=False, blind=False):
@@ -27,7 +27,7 @@ def build(extension, challenge=False, blind=False):
     code = (HERE / extension).read_text()
     if extension == "gateway_trial.py":
         code = (
-            (HERE / "gateway.py").read_text()
+            (HERE / "gateway.py").read_text().replace("from pilot import measure", "")
             + "\n"
             + code.replace(
                 "from gateway import select, should_retry\nfrom pilot import measure",
