@@ -55,6 +55,20 @@ class PathTests(unittest.TestCase):
                 self.choose(path_trial.corrupt(pool))[-1]["id"], self.right["id"]
             )
 
+    def test_oversized_tail_does_not_fund_a_replacement(self):
+        for inline in (False, True):
+            with self.subTest(inline=inline):
+                rows = [record(i, "note " * 10) for i in range(4)]
+                if inline:
+                    rows[-1]["relations"] = [{"memory": {"summary": "large " * 70}}]
+                else:
+                    rows.append(record(4, "large " * 70))
+                self.assertEqual(pilot.measure(rows, [], [])[2], 40)
+                result = self.choose(self.pool, base=rows)
+                self.assertIs(result[-1], self.left)
+                self.assertEqual(sum(map(row_words, result)), 32)
+                self.assertEqual(pilot.measure(result, [], [])[2], 32)
+
     def test_refuses_missing_ambiguous_or_unaffordable_evidence(self):
         self.assertIs(self.choose([self.left]), self.base)
         self.assertIs(
