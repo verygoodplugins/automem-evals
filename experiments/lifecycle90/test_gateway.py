@@ -59,6 +59,17 @@ class GatewayTests(unittest.TestCase):
                 gateway.select(QUERY, "current", self.base, candidate), self.base
             )
 
+    def test_ambiguous_pairs_and_oversized_tail(self):
+        other = record(10, "Orion via Nova.", "Nova has a guide.")
+        other["relations"] *= 2
+        self.assertIs(
+            gateway.select(QUERY, "current", self.base, [other, self.bridge]), self.base
+        )
+        rows = [*self.base[:-1], record(11, "irrelevant " * 120)]
+        self.assertIs(
+            gateway.select(QUERY, "current", rows, [self.bridge])[-1], self.bridge
+        )
+
     def test_literal_direct_veto(self):
         text = "Who handles the upstream partner for Orion account setup?"
         self.assertTrue(gateway.should_retry(text, "current", self.base))
