@@ -2,7 +2,7 @@
 
 import time
 
-from gateway import select, should_retry
+from gateway import row_words, select, should_retry
 from paths import needs_search, resolve
 from pilot import measure
 
@@ -66,6 +66,10 @@ class Study:
             changed = [r["id"] for r in output] != [r["id"] for r in previous]
             if i in (1, 2):
                 assert changed == (output != previous)
+            # Original API responses can exceed the reader's allowance. A
+            # replacement must fit in full without relying on truncation.
+            if output != rows and i != 3:
+                assert sum(map(row_words, output)) == words
             competing = 0
             if kind in ("literal", "paraphrase"):
                 # Distinguish introducing the other service from retaining it.

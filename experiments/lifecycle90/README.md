@@ -108,4 +108,4 @@ python3.12 -B path_report.py "$HOME/.local/share/automem-bench/receipts" \
     "$PATHS_JOB" "$PROJECTS_JOB" "$CHALLENGE_JOB" "$BLIND_JOB"
 ```
 
-The report verifies worker and input hashes, model, query counts, cleanup, initial scores, per-question budgets, control stability and the prior replay. The competitor columns track the other service's route only on the new named and paraphrased questions. The ambiguous group has no gold answer and is excluded from accuracy.
+Unchanged server responses use the standard segment packer. Replacement rows must also fit in full before scoring. The report verifies worker and input hashes, model, query counts, cleanup, initial scores, per-question budgets, control stability and the prior replay. The competitor columns track the other service's route only on the new named and paraphrased questions. The ambiguous group has no gold answer and is excluded from accuracy.
