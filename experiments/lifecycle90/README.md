@@ -35,9 +35,11 @@ The worker starts a fresh process, graph and collection for each AutoMem arm. It
 
 ## Scoring and safeguards
 
+This pilot assumes a populated untagged store with several active records per project. It rejects empty responses as an invalid trial. It does not evaluate abstention or empty collections. The cluster diagnostic compares the member sets actually linked in storage. It checks summary counts and a minimum of five members, but cannot detect every missing edge from a larger group. It does not verify each summary's declared cluster size.
+
 - Five top-level results and up to 100 whitespace words. Read each top-level text followed by its inline relations in response order. Skip whole segments that do not fit. Repeats consume the budget. This is a fixed packing proxy, not the MCP client's tokenizer.
 - A hit requires the full text of every labeled source. A link ID, paraphrase or a summary that omits the original text earns no credit. For the vacancy the caller must receive both the route and the withdrawal. An empty response cannot pass. History requires the original owner.
-- Separately scan every returned row including nested fields before packing for any exact retired source text on current requests. This can miss fragments and paraphrases. Stale and complete evidence can coexist.
+- Separately scan every returned row including nested fields before packing for any exact retired source text on current requests. This can miss fragments and paraphrases. The text scan uses serialized JSON and the fixture test rules out source characters requiring escaping. Stale and complete evidence can coexist.
 - The four negative controls mutate audit inputs independently. They check a missing directed edge, duplicate cluster members across summaries, relevance below the importance floor, and an invalidated ID still current. These test the detector. They do not inject faults into a live server.
 - The worker checks source counts, stored vectors, validity flags, score parity, actual model, unexpected fallback calls, matched vector searches, mechanism activation and cross-arm vector equality. Request times exclude query embedding and network transit. Per-project paired changes are descriptive because the histories share wording and retrieval pools.
 
@@ -80,7 +82,7 @@ python3.12 -B bundle.py gateway_trial.py --blind > "$out/blind.py"
 
 Use the reviewed submission procedure above, one job at a time. Pair the first two scripts with `projects.json`, the third with `challenge.json` and the fourth with `blind.json`. Both supplemental fixtures use the single development store slot in separate jobs. The term “blind” refers to the first evaluation of the shared-name policy on that fixture. The final direct phrase veto was developed after inspecting that evaluation.
 
-The report needs the original pilot receipt `78cd14a54396d246` and the four watched receipts in the same folder. It checks hashes, cleanup, exact question order, baseline hit and vector agreement, counts and per-request word ceilings. It prints evidence changes, retries and response changes separately.
+The report needs the original pilot receipt `6c00f6207b33dbee` and the four watched receipts in the same folder. It checks hashes, cleanup, exact question order, baseline hit and vector agreement, counts and per-request word ceilings. It prints evidence changes, retries and response changes separately.
 
 ```sh
 python3.12 -B gateway_report.py "$HOME/.local/share/automem-bench/receipts" \
