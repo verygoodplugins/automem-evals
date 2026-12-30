@@ -147,6 +147,7 @@ class ReceiptTests(unittest.TestCase):
             (arms["native"], "vector_digest", "changed"),
             (arms["decay"]["counts"], "vector_matches", 169),
             (arms["written"], "hits", []),
+            (arms["inline"]["counts"], "dependency_both_uncapped", 1),
         ):
             old = obj[key]
             obj[key] = bad

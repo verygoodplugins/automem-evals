@@ -32,6 +32,11 @@ def validate(result):
     for split, arms in metrics["splits"].items():
         assert set(arms) == set(pilot.ARMS)
         assert len({a["vector_digest"] for a in arms.values()}) == 1
+        labels = [
+            kind
+            for day in pilot.DAYS
+            for _, kind, _, _ in pilot.events(projects[split], split, day)[3]
+        ]
         for arm, data in arms.items():
             n = len(projects[split])
             assert data["model"] == pilot.MODEL
@@ -67,6 +72,15 @@ def validate(result):
                     <= counts[kind + "_budget_losses"]
                     <= counts[kind + "_both_uncapped"]
                     <= total
+                )
+                capped = sum(
+                    row[0]
+                    for label, row in zip(labels, data["hits"], strict=True)
+                    if label == kind
+                )
+                assert (
+                    counts[kind + "_both_uncapped"] - counts[kind + "_budget_losses"]
+                    == capped
                 )
             for hit, stale, words in data["hits"] + data["raw"]:
                 assert hit in (0, 1) and stale in (0, 1) and 0 <= words <= pilot.BUDGET
