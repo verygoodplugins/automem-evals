@@ -34,12 +34,19 @@ class ConstructionTests(unittest.TestCase):
 
     def test_budget_and_shortened_text(self):
         # First segment is 4 words, inline summary consumes 2 more.
-        packet = [[0, -2], [1]]
+        packet = [[0, [-2, "S"]], [1]]
         self.assertEqual(report.facts(packet, [4, 3], 8, [0, 1]), (0, 6))
         self.assertEqual(report.facts(packet, [4, 3], 9, [0, 1]), (1, 9))
-        self.assertEqual(report.facts([[0, -2]], [4, 2], 6, [0, 1]), (0, 6))
+        self.assertEqual(report.facts([[0, [-2, "S"]]], [4, 2], 6, [0, 1]), (0, 6))
         with self.assertRaises(AssertionError):
             report.pack([[0]] * 6, [1], 100)
+
+    def test_parallel_edges_require_retained_type(self):
+        # The similarity edge to the same target fits before PART_OF.
+        row = [0, [1, "R"], [2, "S"], [2, "P"]]
+        self.assertFalse(report.has_path([row], [4, 2, 2], 8, [0, 1, 2]))
+        self.assertTrue(report.has_path([row], [4, 2, 2], 10, [0, 1, 2]))
+        self.assertFalse(report.has_path([row], [4, 2, 2], 6, [0, 1, 2]))
 
     def test_writer_assembly(self):
         for writer in construction.WRITERS:

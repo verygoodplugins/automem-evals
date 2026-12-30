@@ -71,7 +71,8 @@ class Study:
                     # Enrichment can shorten inline text to one sentence. Charge its
                     # actual words, but never credit a fragment as a complete source.
                     text = content(edge)
-                    visible.append(positions.get(text, -len(text.split())))
+                    label = {"RELATES_TO": "R", "PART_OF": "P"}.get(edge["type"], "S")
+                    visible.append([positions.get(text, -len(text.split())), label])
             packet.append(visible)
         self.packets.append([packet, int(retry), score])
 

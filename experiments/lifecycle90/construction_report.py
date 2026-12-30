@@ -12,20 +12,28 @@ from gateway_report import receipt
 from writing_notes import opaque
 
 
-def pack(packet, sizes, budget):
+def pack(packet, sizes, budget, *, typed=False):
     visible, words = [], 0
     assert 0 < len(packet) <= 5
     for row in packet:
         assert row and row[0] >= 0
         kept = []
-        for idx in row:
+        for idx, label in [(row[0], None), *row[1:]]:
+            assert label in (None, "R", "P", "S")
             size = sizes[idx] if idx >= 0 else -idx
             if words + size <= budget:
                 words += size
                 if idx >= 0:
-                    kept.append(idx)
+                    kept.append((idx, label) if typed else idx)
         visible.append(kept)
     return visible, words
+
+
+def has_path(packet, sizes, budget, needed):
+    route, owner, scope = needed
+    required = {(route, None), (owner, "R"), (scope, "P")}
+    visible, _ = pack(packet, sizes, budget, typed=True)
+    return any(required.issubset(row) for row in visible)
 
 
 def facts(packet, sizes, budget, expected):
@@ -82,7 +90,11 @@ def check(run, projects, writer):
             hit, words = facts(packet, sizes, 100, needed)
             assert score == [hit, 0, words] and retry in (0, 1)
             if kind != "history":
-                assert not any(i in retired for row in packet for i in row)
+                assert not any(
+                    i in retired
+                    for row in packet
+                    for i in [row[0], *(idx for idx, _ in row[1:])]
+                )
             if kind == "ambiguous":
                 observations.append((kind, packet, words, None, None))
                 continue
@@ -156,10 +168,7 @@ def verify(directory, jobs):
             full, _ = facts(packet, sizes, 100, needed)
             assert used <= first[2] <= 100
             visible, _ = pack(packet, sizes, first[2])
-            complete_path = linked and any(
-                row[0] == needed[0] and set(needed) <= set(kept)
-                for row, kept in zip(packet, visible, strict=True)
-            )
+            complete_path = linked and has_path(packet, sizes, first[2], needed)
             visible_ids = {i for row in visible for i in row}
             counter.update(
                 route_contact=int(
