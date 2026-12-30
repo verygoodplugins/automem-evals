@@ -25,7 +25,7 @@ The same word matching failed when “reservations” stood in for “booking.�
 
 ## Costs and failure modes
 
-- On the 490 new requests the previous selector needed 108 wider searches and the typed selector needed 187. Of those 187, 120 were for paraphrased or underspecified requests with no benefit. The median shared extra lookup took 18.9 ms across 198 actual fetches including the stress test, excluding embedding and network time. The lab suppresses access writes. A second live recall could reinforce unseen memories.
+- On the 490 new requests the previous selector needed 108 wider searches and the typed selector needed 187. Of those 187, 120 were for paraphrased or underspecified requests with no benefit. The median shared extra lookup took 19.6 ms across 198 actual fetches including the stress test, excluding embedding and network time. The lab suppresses access writes. A second live recall could reinforce unseen memories.
 - Reversing the membership and incidental labels on visible subsystem links during selection reduced the cross-linked named group to **2/40**. In the other 38 responses the competing route appeared without complete evidence for the requested service. This deliberately extreme corruption check tests reliance on labels. It does not estimate an error rate in the field.
 - Every response retained the first result and stayed within five rows, 100 words including inline content, and its own previous and initial word counts on the same store. Named requests totaled 2,287 words versus 2,564 previously. This comparison holds the supplied graph fixed. Adding links can itself increase the initial payload. Word counts are a proxy for reader context, and omit transport, formatting and metadata.
 - All 880 previous questions had identical results under the typed and previous policies, including the five previously difficult projects. All 1,010 direct and historical controls across both corpora kept identical result lists, with 976 hits and no retries. No current response contained a full retired source text. The 64 gains had zero paired losses under correct labels.
@@ -38,7 +38,7 @@ The same word matching failed when “reservations” stood in for “booking.�
 
 | Fixture | VPS receipt |
 |---|---|
-| New paired services | `43d0efe8378a6dc6` |
-| Original development and held-out | `ec79df3ef60908f6` |
-| Additional wording | `181bdaa7251f2863` |
-| Previous competing links | `c9fb3e3af37bb617` |
+| New paired services | `32b7715c96315cf2` |
+| Original development and held-out | `15b15b3a26916cf5` |
+| Additional wording | `c88642ef9f4b44ef` |
+| Previous competing links | `3db09efa46822d90` |

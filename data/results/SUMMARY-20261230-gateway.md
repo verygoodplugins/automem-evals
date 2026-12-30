@@ -30,9 +30,9 @@ Gold source labels, expected answers, scenario kinds and fixture IDs stay outsid
 | Fixture | Owner and vacancy hits before → after | Direct and history hits before → after | Additional searches | Median extra time per retry |
 |---|---:|---:|---:|---:|
 | Original development | 40 → 40 / 40 | 128 → 128 / 130 | 0 | — |
-| Original held-out | 9 → 40 / 40 | 123 → 123 / 130 | 31 | 14.7 ms |
-| Different wording and an unrelated link | 22 → 34 / 40 | 201 → 201 / 210 | 12 | 15.3 ms |
-| Further paraphrases and competing named links | 10 → 21 / 40 | 243 → 243 / 250 | 23 | 17.6 ms |
+| Original held-out | 9 → 40 / 40 | 123 → 123 / 130 | 31 | 19.5 ms |
+| Different wording and an unrelated link | 22 → 34 / 40 | 201 → 201 / 210 | 12 | 21.3 ms |
+| Further paraphrases and competing named links | 10 → 21 / 40 | 243 → 243 / 250 | 23 | 18.1 ms |
 
 Across 880 paired questions, the final selector made 66 extra searches. It gained 54 complete evidence sets and lost none. All 640 direct and 80 history requests kept the same rows without a retry. The scorer found no complete retired text on current requests. The original 31 recovered cases contained 1,154 words in total versus 1,206 previously. Twenty-seven finished with four rows and four with three. This necessarily displaced other material. The labels only test the required evidence.
 
@@ -46,11 +46,11 @@ The worker disables access updates, uses a fixed clock, supplied links and an in
 
 ## VPS verification
 
-All jobs used [the same reviewed product revision](https://github.com/verygoodplugins/automem/commit/8e825a9df23701c5cfdf587676b86afe43723c6d) with 384-dimensional BAAI/bge-small-en-v1.5, synthetic content, no paid inference, real FalkorDB and Qdrant. The [receipt checker](../../experiments/lifecycle90/gateway_report.py) verifies the final worker and fixture hashes, counts, model, vector matches, paired budgets and cleanup against the original inline baseline `78cd14a54396d246`. All nine VPS jobs reported successful cleanup. No production changes or scheduled runs.
+All jobs used [the same reviewed product revision](https://github.com/verygoodplugins/automem/commit/8e825a9df23701c5cfdf587676b86afe43723c6d) with 384-dimensional BAAI/bge-small-en-v1.5, synthetic content, no paid inference, real FalkorDB and Qdrant. The [receipt checker](../../experiments/lifecycle90/gateway_report.py) verifies the final worker and fixture hashes, counts, model, vector matches, paired budgets and cleanup against the original inline baseline `6c00f6207b33dbee`. The rank trace and final policy were rerun with the stricter pilot. The paired results matched the first runs. All listed jobs reported cleanup. No production changes or scheduled runs.
 
 | Run | Job |
 |---|---|
-| Rank trace | `525f8a3a2e2602e6` |
+| Rank trace | `b9c2528ad698ad9b` |
 | Initial rule on original and extra wording | `dc265a845fbec0f7`, `3d0f727450cb41f8` |
 | Shared names before literal phrase check | `e1ff01a9ece1b50d`, `6fe34c56a92052f3`, `320644b4d53ee1f8` |
-| Final rule on original, extra wording and competing names | `7345d6b97ba9a991`, `26d869e266d88a0a`, `c1e51ef00bda717a` |
+| Final rule on original, extra wording and competing names | `ece96b5317b7c9f7`, `8f64ccc6b93d6fc0`, `a2448d72dce6afb6` |

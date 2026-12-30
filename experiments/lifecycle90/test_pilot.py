@@ -22,7 +22,10 @@ class PilotTests(unittest.TestCase):
                 self.assertFalse(seen.intersection(docs))
                 for doc in docs.values():
                     self.assertNotIn(doc["content"], all_text)
-                    all_text.add(doc["content"])
+                    # The frozen worker scans a JSON envelope for retired text.
+                    text = doc["content"]
+                    self.assertEqual(json.dumps(text, ensure_ascii=False)[1:-1], text)
+                    all_text.add(text)
                     self.assertNotIn("expected", doc)
                 seen.update(docs)
                 active.update(docs)
