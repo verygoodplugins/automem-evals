@@ -1,0 +1,14 @@
+{
+  "dev": [
+    ["Cypress", "transfers", "Acorn", "Tali", "Ari", "Yugabyte", "fern"],
+    ["Tundra", "broadcasts", "Slate", "Dara", "Kori", "Supabase", "spruce"],
+    ["Pelican", "refunds", "Quill", "Bell", "Kit", "Couchbase", "cinnabar"],
+    ["Flax", "metrics", "Barley", "Bo", "Cass", "Elasticsearch", "ruby"],
+    ["Aspen", "bookings", "Drum", "Rey", "Eli", "Spanner", "ivory"],
+    ["Pollen", "drawings", "Kestrel", "Lou", "Gigi", "JanusGraph", "moss"],
+    ["Maple", "printing", "Pilot", "Cam", "Vali", "Appwrite", "suede"],
+    ["Harrier", "approvals", "Pear", "Storm", "Fern", "Milvus", "wool"],
+    ["Tulip", "search", "Parade", "Vera", "Rio", "Cosmos", "bronze"],
+    ["Comet", "transcripts", "Latch", "Addison", "Ren", "Dgraph", "vellum"]
+  ]
+}
