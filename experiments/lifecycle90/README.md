@@ -1,0 +1,44 @@
+# Does an older project memory give better evidence?
+
+This pilot compares the same 20 fictional projects over 90 simulated days. It asks whether a caller receives every source needed to answer a question, including when a previously valid answer no longer holds. This is an exploratory retrieval diagnostic.
+
+## Workload
+
+[Projects](projects.json) supplies ten development histories and ten held-out histories with different names, domains and wording. Each split shares one store per arm so other projects can compete. The splits share the event structure. The development smoke uses the first two projects only. No holdout queries go to a development store. Each history has 15 source records and 17 questions.
+
+| Day | Newly available evidence | Questions per project |
+|---|---|---:|
+| 1 | Database decision, gateway dependency, owner, temporary repair and an access-control pair | 3 |
+| 7 | Six similar shift reports including one unique detail | 4 |
+| 30 | New owner and permanent fix. The writer explicitly retires the old owner and temporary fix. | 5 |
+| 90 | Owner leaves without a replacement. The writer retires the second owner. | 5 |
+
+The access-control pair consists of two equally important notes. The harness refreshes the access timestamp of one at each checkpoint after creation. Recall probes disable access writes and the harness checks source state before and after each block. It uses the [historical clock approach](../local_pilot/clock/README.md) with checkpoint timestamps, UTC reads in the pinned product modules and a temporary clock around each Flask call. No scheduler runs. Scores use stock formulas at four checkpoints, so no daily scheduling or intervening activity is implied.
+
+## Comparisons
+
+| Arm | Behavior |
+|---|---|
+| raw | Exact cosine over all original text available by this day, including superseded values, using the same BGE vectors |
+| cold | AutoMem with explicit validity updates, no links and no expansion |
+| native | Cold plus the product's semantic linker on new sources and the default expansion request |
+| inline | Cold with explicit gateway-to-coverage links and expansion disabled |
+| written | Same explicit links with expansion requested |
+| cluster | Written plus stock clustering at days 7, 30 and 90 |
+| decay | Written plus stock decay at every checkpoint before the same clustering schedule |
+
+The cluster and decay arms verify storage effects. Summary creation alone does not establish that a caller can retrieve a summary.
+
+The semantic linker writes `SIMILAR_TO`, which is outside the default set of traversed relation types on this revision. Inline payloads can still contain neighbors. The native arm tests this configuration as shipped, with only the semantic linking step of enrichment. It does not evaluate arbitrary graph traversal. Written links are supplied by the fixture when a fact becomes available. The dependency links count includes historical links. Cross-project pairs measure connectivity, not whether an edge is wrong.
+
+The worker starts a fresh process, graph and collection for each AutoMem arm. It uses in-process Flask requests, real FalkorDB and Qdrant, and cached BGE-small (384 dimensions). No hosted model, generated answer or LLM judge runs. Source IDs are deterministic to stabilize ties. Batch writes initially omit relevance, so the harness initializes it to 1 in both stores for every arm to exercise cluster eligibility. Validity changes use PATCH with readback from both stores. No purge or automatic forgetting runs. Relevance has zero direct ranking weight. The final clustering repeat happens after all scored reads and tests for new summaries with identical member sets.
+
+## Scoring and safeguards
+
+This pilot assumes a populated untagged store with several active records per project. It rejects empty responses as an invalid trial. It does not evaluate abstention or empty collections. The cluster diagnostic compares the member sets actually linked in storage. It checks summary counts and a minimum of five members, but cannot detect every missing edge from a larger group. It does not verify each summary's declared cluster size.
+
+- Five top-level results and up to 100 whitespace words. Read each top-level text followed by its inline relations in response order. Skip whole segments that do not fit. Repeats consume the budget. This is a fixed packing proxy, not the MCP client's tokenizer.
+- A hit requires the full text of every labeled source. A link ID, paraphrase or a summary that omits the original text earns no credit. For the vacancy the caller must receive both the route and the withdrawal. An empty response cannot pass. History requires the original owner.
+- Separately scan every returned row including nested fields before packing for any exact retired source text on current requests. This can miss fragments and paraphrases. The text scan uses serialized JSON and the fixture test rules out source characters requiring escaping. Stale and complete evidence can coexist.
+- The four negative controls mutate audit inputs independently. They check a missing directed edge, duplicate cluster members across summaries, relevance below the importance floor, and an invalidated ID still current. These test the detector. They do not inject faults into a live server.
+- The worker checks source counts, stored vectors, validity flags, score parity, actual model, unexpected fallback calls, matched vector searches, mechanism activation and cross-arm vector equality. Request times exclude query embedding and network transit. Per-project paired changes are descriptive because the histories share wording and retrieval pools.
