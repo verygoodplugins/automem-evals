@@ -42,3 +42,5 @@ jobs:
             printf '| %s | %s | %s | %s |\n' "$suite" "$count" "${skipped:-0}" "$state" >> "$GITHUB_STEP_SUMMARY"
           done
           exit "$failed"
+      - name: Check writer guidance and evidence packing
+        run: python3.12 -B -m unittest discover -s experiments/writer_guidance -p 'test_*.py'

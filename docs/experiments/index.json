@@ -4,6 +4,18 @@
     {
       "created_at": null,
       "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261230-writer-guidance.md",
+      "title": "Does an extra writing instruction help preserve relationships?"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261230-writer-probe.md",
+      "title": "Does one explicit subsystem name change what a writer can preserve?"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
       "path": "data/results/SUMMARY-20261230-construction.md",
       "title": "Which useful links survive ordinary writes?"
     },
@@ -2529,7 +2541,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-12-30T11:48:02+00:00",
+  "generated_at": "2026-12-30T15:26:38+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3587,7 +3599,9 @@
       "EXP-LIFECYCLE90-20261230",
       "EXP-GATEWAY-20261230",
       "EXP-PATHS-20261230",
-      "EXP-CONSTRUCTION-20261230"
+      "EXP-CONSTRUCTION-20261230",
+      "EXP-BLIND-WRITER-20261230",
+      "EXP-WRITER-GUIDANCE-20261230"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3599,12 +3613,64 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 21,
+    "completed": 23,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261230-writer-guidance.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261230-writer-guidance.md",
+        "experiments/writer_guidance/replay.py"
+      ],
+      "branch": null,
+      "decision": "Keep the current instructions. Links in the first result already supplied the support records.",
+      "hypothesis": "An extra instruction to preserve explicitly stated relationships improves evidence for indirect questions without hurting direct lookups.",
+      "id": "EXP-WRITER-GUIDANCE-20261230",
+      "notes": "Four independent writers, 12 synthetic conversations. Two VPS replays had identical results. Contact and decision ranking changed with wording.",
+      "pr": null,
+      "related": [
+        "EXP-BLIND-WRITER-20261230"
+      ],
+      "result": "Both groups preserved every stated mapping and retrieved 64/64 indirect evidence sets. Direct contacts varied by pair, losing one in the first and gaining three in the second.",
+      "started": "2026-12-30",
+      "status": "completed",
+      "title": "Current writing instructions versus explicit relationship guidance",
+      "updated": "2026-12-30",
+      "worktree": null,
+      "worktree_status": null
+    },
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261230-writer-probe.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261230-writer-probe.md",
+        "experiments/lifecycle90/writer_probe.py"
+      ],
+      "branch": null,
+      "decision": "Keep defaults unchanged. Preserve stated relationships without inferring missing ones.",
+      "hypothesis": "A writer can preserve an explicit subsystem assignment and avoid guessing when the mapping is missing.",
+      "id": "EXP-BLIND-WRITER-20261230",
+      "notes": "One blinded writer per condition. All 290 direct and historical outcomes matched, but one direct source fell from first to second across all four dates.",
+      "pr": null,
+      "related": [
+        "EXP-CONSTRUCTION-20261230"
+      ],
+      "result": "With the same on-call links and a shared word ceiling, naming the subsystem raised complete evidence from 18 to 101 of 160. Adding membership links recovered no further hits. Four paraphrase hits were lost.",
+      "started": "2026-12-30",
+      "status": "completed",
+      "title": "Blinded writers with explicit and missing subsystem names",
+      "updated": "2026-12-30",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [

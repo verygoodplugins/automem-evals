@@ -1,0 +1,63 @@
+    instant = START
+    store = projects["stores"][arm]
+    fixed = [uuid.uuid5(uuid.NAMESPACE_URL, "writer/" + k) for k in store]
+    seq = iter(fixed)
+    with patch("automem.api.memory.uuid", SimpleNamespace(uuid4=seq.__next__, UUID=uuid.UUID)):
+        payload = [dict(doc, timestamp=instant.isoformat()) for doc in store.values()]
+        saved = request("POST", "/memory/batch", json={"memories": payload})
+    assert saved["memory_ids"] == list(map(str, fixed))
+    assert saved["qdrant"] == "stored (48)"
+    ids = dict(zip(store, saved["memory_ids"], strict=True))
+    assert all(doc["content"] in vectors for doc in store.values())
+    assert q.count(name, exact=True).count == len(ids) == 48
+    for a, b, t in projects["links"]:
+        request("POST", "/associate", json={"memory1_id":ids[a], "memory2_id":ids[b],
+                                           "type": t, "strength":0.95})
+        explicit.add((ids[a],ids[b],t))
+    actual = read("MATCH (a:Memory)-[r]->(b:Memory) RETURN a.id,b.id,type(r)")
+    assert set(map(tuple, actual)) == explicit and len(explicit) == 36
+    queries = [q for _, q, _ in projects["probes"]]
+    record(queries)
+    assert len(queries) == len(set(queries)) == 68
+    packets = []
+    by_text = {v["content"]: k for k,v in store.items()}
+    for query in queries:
+        params = dict(query=query,limit=5,embedding=",".join(map(str,vectors[query])),
+                      expand_relations="false",recency_bias="off",state_mode="current")
+        result = request("GET", "/recall", query_string=params)
+        assert result["state_mode"] == "current"
+        counts["matched"] += int(result["vector_search"]["matched"])
+        assert 0 < len(result["results"]) <= 5
+        packet = []
+        for row in result["results"]:
+            visible = []
+            for segment in [row, *(row.get("relations") or [])]:
+                mem = segment.get("memory") or {}
+                text = mem.get("content") or mem.get("summary") or ""
+                if text:
+                    visible.append(by_text.get(text, -len(text.split())))
+            assert visible and isinstance(visible[0],str) and ids[visible[0]] == row["id"]
+            packet.append(visible)
+        packets.append(packet)
+    assert counts["matched"] == 68 and not counts["unexpected_embeddings"]
+    assert provider is app.state.embedding_provider
+    return dict(packets=packets, counts=dict(counts), model=provider.model_name, size=384,
+                documents=len(ids),edges=len(explicit),
+                query_digest=hashlib.sha256(json.dumps([vectors[t] for t in queries]).encode()).hexdigest())
+
+
+if __name__ == "__main__":
+    assert __debug__ and os.environ["AUTOMEM_REVISION"] == REV
+    data = json.loads(Path("/fixture.json").read_text())
+    if len(sys.argv)>1:
+        print("ARM " + json.dumps(run(data,"writer",sys.argv[1])))
+    else:
+        results = {}
+        for arm in data["stores"]:
+            assert arm in ("current","guidance","current_reverse","guidance_reverse")
+            print("PROGRESS", arm, flush=True)
+            out = subprocess.run([sys.executable,"-B",__file__,arm],check=True,
+                                 stdout=subprocess.PIPE,text=True)
+            results[arm] = json.loads(next(s[4:] for s in out.stdout.splitlines() if s.startswith("ARM ")))
+        assert len({r["query_digest"] for r in results.values()}) == 1
+        print("RESULT " + json.dumps(results,separators=(",",":")))
