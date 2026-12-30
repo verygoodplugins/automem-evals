@@ -103,3 +103,78 @@ class ReadbackTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             pilot.verify_response(result, "current", {"old"})
         pilot.verify_response(result, "history", {"old"})
+
+
+class ReceiptTests(unittest.TestCase):
+    def test_require_complete_matching_receipt(self):
+        import hashlib
+
+        import report
+
+        receipt = {
+            "state": "passed",
+            "cleaned": True,
+            "error": None,
+            "sha": pilot.REV,
+            "script_sha256": hashlib.sha256(
+                Path(pilot.__file__).read_bytes()
+            ).hexdigest(),
+            "fixture_sha256": hashlib.sha256(
+                (report.HERE / "projects.json").read_bytes()
+            ).hexdigest(),
+        }
+        arms = {}
+        for arm in pilot.ARMS:
+            counts = {"api_calls": 170, "vector_matches": 170, "decay_writes": 470}
+            for kind, n in (("dependency", 30), ("absence", 10)):
+                for suffix in (
+                    "route_top",
+                    "target_top",
+                    "both_top",
+                    "both_uncapped",
+                    "budget_losses",
+                ):
+                    counts[kind + "_" + suffix] = 0
+                counts[kind + "_neither_top"] = n
+            days = {
+                str(day): {"documents": n}
+                for day, n in zip(pilot.DAYS, (60, 120, 140, 150), strict=True)
+            }
+            days["90"].update(
+                written=30,
+                dependency_links=30,
+                native=10,
+                hot=0.3,
+                idle=0.2,
+                summaries=1,
+            )
+            arms[arm] = {
+                "model": pilot.MODEL,
+                "vector_digest": "test",
+                "counts": counts,
+                "days": days,
+                "hits": [[0, 0, 50]] * 170,
+                "raw": [[0, 0, 50]] * 170 if arm == "cold" else [],
+            }
+        data = {
+            "receipt": receipt,
+            "metrics": {
+                "controls": pilot.controls(),
+                "splits": {"dev": arms, "holdout": arms},
+            },
+        }
+        report.validate(data)
+        for obj, key, bad in (
+            (receipt, "cleaned", False),
+            (receipt, "sha", "wrong"),
+            (arms["cold"], "model", "placeholder"),
+            (arms["native"], "vector_digest", "changed"),
+            (arms["decay"]["counts"], "vector_matches", 169),
+            (arms["written"], "hits", []),
+            (arms["inline"]["counts"], "dependency_both_uncapped", 1),
+        ):
+            old = obj[key]
+            obj[key] = bad
+            with self.assertRaises(AssertionError):
+                report.validate(data)
+            obj[key] = old

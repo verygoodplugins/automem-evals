@@ -1,5 +1,28 @@
 [
   {
+    "id": "EXP-LIFECYCLE90-20261230",
+    "title": "Graph evidence and maintenance across 90 simulated days",
+    "status": "completed",
+    "hypothesis": "Supplying gateway links, discovering semantic neighbors, clustering and decaying old notes improve complete evidence within five results and 100 words.",
+    "result": "Written links helped in both synthetic splits. Requesting expansion lost some of those gains. The semantic linker missed the labeled dependencies. Decay changed stored scores and clustering changed summary membership without improving evidence coverage.",
+    "decision": "Keep product defaults and the nightly schedule. Test whether a wider candidate pool recovers the missing gateway record within the same output budget. Use repeated cluster membership as a regression check.",
+    "started": "2026-12-30",
+    "updated": "2026-12-30",
+    "artifacts": [
+      "data/results/SUMMARY-20261230-lifecycle90.md",
+      "experiments/lifecycle90/README.md"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-LOCAL-LIFECYCLE-20261227",
+      "EXP-SELECTIVE-RECALL-20261226",
+      "EXP-SEMANTIC-ADAPTIVE-20261226"
+    ],
+    "notes": "Public VPS pilot using BGE-small, explicit validity updates and source-text evidence. No generated answers or paid calls."
+  },
+  {
     "id": "EXP-BRIEFING-FIELD-20261227",
     "title": "Historical coverage and selective expiry on real briefings",
     "status": "completed",
