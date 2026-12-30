@@ -4,6 +4,8 @@
 
 The [previous test](SUMMARY-20261230-writer-probe.md) changed what the source text said. This test held the source text constant and changed only the writing instructions. The results are compatible. Preserving a fact can matter a great deal even when an extra reminder to preserve it adds nothing.
 
+The decision rule was to require consistent gains with no invented assignments or direct regressions before recommending a change.
+
 ## What changed
 
 Four independent Codex writers each received the same 12 [fictional conversations](../../experiments/writer_guidance/observations.json) and three prior records per project. One pair received the conversations in the order shown. Another pair received them in reverse. Each pair had one writer using [a summary of the storage rules and the shared exercise instructions](../../experiments/writer_guidance/instructions.txt) and one with this additional paragraph.
@@ -35,7 +37,7 @@ For direct contacts, the guided writer lost Cliff in the first pair and gained D
 
 ## Limits and verification
 
-The [protocol](../../experiments/writer_guidance/protocol.md) specifies five top-level results including inline evidence and a maximum of 100 whitespace words. For the primary comparison the reader repacks each pair at the smaller of the two observed word counts for that query. Total packed words were 12,647 under current instructions and 12,701 with guidance. Both had the same per-question ceilings. Whole segments can leave different amounts of unused space. This is a word proxy for reader context. We measured neither tokenizer cost nor generated answer accuracy.
+The scoring protocol specifies five top-level results including inline evidence and a maximum of 100 whitespace words. For the primary comparison the reader repacks each pair at the smaller of the two observed word counts for that query. Total packed words were 12,647 under current instructions and 12,701 with guidance. Both had the same per-question ceilings. Whole segments can leave different amounts of unused space. This is a word proxy for reader context. We measured neither tokenizer cost nor generated answer accuracy.
 
 These are two writers per condition on the same small set of explicit, settled decisions. The indirect questions reached the ceiling. The result cannot rule out a benefit for long, implicit or interrupted exchanges. No production prompt change is justified by this sample.
 

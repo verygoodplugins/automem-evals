@@ -43,4 +43,10 @@ jobs:
           done
           exit "$failed"
       - name: Check writer guidance and evidence packing
-        run: python3.12 -B -m unittest discover -s experiments/writer_guidance -p 'test_*.py'
+        shell: python3.12 -B {0}
+        run: |
+          import unittest
+          suite = unittest.defaultTestLoader.discover("experiments/writer_guidance")
+          result = unittest.TextTestRunner().run(suite)
+          if not result.wasSuccessful() or result.testsRun <= len(result.skipped):
+              raise SystemExit(1)

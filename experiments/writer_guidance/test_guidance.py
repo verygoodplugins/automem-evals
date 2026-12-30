@@ -19,10 +19,12 @@ class WriterGuidanceTests(unittest.TestCase):
         self.assertNotIn("Who should I contact", before)
 
     def test_annotated_decisions(self):
-        # The semantic audit applies only to these 48 texts. Re-read changes before crediting them.
+        # Re-audit the service mapping if any source, query or decision changes.
+        files = ("observations.json", "queries.json", "decisions.json")
+        raw = b"".join((replay.HERE / f).read_bytes() for f in files)
         self.assertEqual(
-            hashlib.sha256((replay.HERE / "decisions.json").read_bytes()).hexdigest(),
-            "a502783179cb1cca0cdc653ce502e57dd989faa3be037ecc014affda81d68d11",
+            hashlib.sha256(raw).hexdigest(),
+            "34c27036c3b4d609fe66f0648eabc5c82c05ce502fcf2282eab78787c73bd0af",
         )
 
     def test_same_recalled_records_and_project_order(self):

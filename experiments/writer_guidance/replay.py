@@ -21,9 +21,8 @@ def packet(arm):
         instructions += "\n" + GUIDANCE + "\n"
     if arm.endswith("_reverse"):
         rows.reverse()
-    for i, (p, a, b, ta, tb, c, u, v) in enumerate(rows):
-        if not i:
-            instructions += "\nConversations\n"
+    instructions += "\nConversations\n"
+    for p, a, b, ta, tb, c, u, v in rows:
         instructions += (
             f"\nProject {p}\nRecall\na. {ta} is the support team for {a}.\n"
             f"b. {tb} handles incidents for {b}.\nc. {p} considered {c} as a single provider.\n"
@@ -38,7 +37,7 @@ def fixture():
     key = read("queries")
     decisions = read("decisions")
     assert set(decisions) == set(ARMS)
-    docs, links, probes = {}, [], []
+    docs, probes = {}, []
     for p, a, b, ta, tb, c, *_ in cases:
         for label, content in (
             ("a", f"{ta} is the support team for {a}."),
