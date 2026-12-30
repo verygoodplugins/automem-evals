@@ -88,3 +88,26 @@ The report needs the original pilot receipt `6c00f6207b33dbee` and the four watc
 python3.12 -B gateway_report.py "$HOME/.local/share/automem-bench/receipts" \
     "$TRACE_JOB" "$ORIGINAL_JOB" "$CHALLENGE_JOB" "$BLIND_JOB"
 ```
+
+## Competing services
+
+The [results](../../data/results/SUMMARY-20261230-paths.md) compare the previous selector, matching any adjacent text, and matching only membership links. [path_cases.py](path_cases.py) creates paired questions and synthetic directed edges for [ten projects](paths.json). The [selector](paths.py) receives only the query, state, original and previous packets, visible candidates and matching mode. The [observer](path_trial.py) also checks deliberately swapped edge types on copies of the responses. No extra edges are written during the stress test.
+
+From this directory, build the reviewed lab inputs and run the offline suite.
+
+```sh
+out=$(mktemp -d)
+for fixture in paths projects challenge blind; do
+    python3.12 -B path_bundle.py "$fixture" > "$out/$fixture.py"
+done
+python3.12 -B -m unittest discover -s . -p 'test_*.py'
+```
+
+Follow the public lab submission and watch procedure above, pairing each script with the same basename JSON file, one at a time. The three previous fixture replays also need the previous selector receipts listed in [path_report.py](path_report.py). Use the four new watched job IDs in order.
+
+```sh
+python3.12 -B path_report.py "$HOME/.local/share/automem-bench/receipts" \
+    "$PATHS_JOB" "$PROJECTS_JOB" "$CHALLENGE_JOB" "$BLIND_JOB"
+```
+
+Unchanged server responses use the standard segment packer. Replacement rows must also fit in full before scoring. The report verifies worker and input hashes, model, query counts, cleanup, initial scores, per-question budgets, control stability and the prior replay. The competitor columns track the other service's route only on the new named and paraphrased questions. The ambiguous group has no gold answer and is excluded from accuracy.
