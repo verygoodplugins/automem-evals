@@ -111,3 +111,24 @@ python3.12 -B path_report.py "$HOME/.local/share/automem-bench/receipts" \
 ```
 
 Unchanged server responses use the standard segment packer. Replacement rows must also fit in full before scoring. The report verifies worker and input hashes, model, query counts, cleanup, initial scores, per-question budgets, control stability and the prior replay. The competitor columns track the other service's route only on the new named and paraphrased questions. The ambiguous group has no gold answer and is excluded from accuracy.
+
+## Graph construction
+
+The [writer comparison](../../data/results/SUMMARY-20261230-construction.md) keeps enrichment enabled for every store. From this directory use the following commands to inspect the writer inputs and assemble the single-file workers.
+
+```sh
+out=$(mktemp -d)
+python3.12 -B writing_notes.py > "$out/notes.jsonl"
+for writer in automatic agent reference; do
+    python3.12 -B construction.py "$writer" > "$out/$writer.py"
+done
+```
+
+The [writer input](writing_notes.py) replaces fixture keys with opaque IDs and orders each day's new records by those IDs. The instruction for this session was to link a route to the current on-call information for the named service, add subsystem membership only when supported, and avoid guessing. The writer had seen the answers. The [association replay](associations.json) records source ID, target ID and relation type by day. Only the agent worker includes these choices. The reference worker additionally knows the fixture's subsystem assignments through the supplied edges.
+
+Review the bundles and submit them separately with the same `paths.json` using the lab procedure above. Watch each job through cleanup. The checker verifies the edge sets and reconstructs each output from document positions. After the main document position, each inline segment records its position and relation code. R means RELATES_TO, P means PART_OF and S groups other links. A negative position records the word cost of a shortened segment that earns no source credit. Only the matching R and P links on the route row count toward a complete path. The `hits` column uses the automatic store's allowance per probe and `full` uses the common 100-word ceiling.
+
+```sh
+python3.12 -B construction_report.py "$HOME/.local/share/automem-bench/receipts" \
+    "$AUTO_JOB" "$AGENT_JOB" "$REFERENCE_JOB"
+```

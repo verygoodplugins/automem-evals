@@ -1,0 +1,49 @@
+{
+  "1": [
+    ["0936d0", "4b0e12", "RELATES_TO"],
+    ["121551", "6ffa8a", "RELATES_TO"],
+    ["23b992", "5f2620", "RELATES_TO"],
+    ["36215e", "62ca64", "RELATES_TO"],
+    ["4f5957", "d3fab4", "RELATES_TO"],
+    ["523a07", "89879b", "RELATES_TO"],
+    ["564c61", "64b9a7", "RELATES_TO"],
+    ["5ed832", "9107f3", "RELATES_TO"],
+    ["5fe45c", "72f028", "RELATES_TO"],
+    ["752349", "c6608b", "RELATES_TO"],
+    ["7a9830", "721e73", "RELATES_TO"],
+    ["82e01d", "cff204", "RELATES_TO"],
+    ["88f878", "7cba81", "RELATES_TO"],
+    ["9077d8", "a17ba6", "RELATES_TO"],
+    ["927861", "f5e248", "RELATES_TO"],
+    ["ac5344", "563fc9", "RELATES_TO"],
+    ["bdffd4", "0f741d", "RELATES_TO"],
+    ["bf2707", "3714ea", "RELATES_TO"],
+    ["d757da", "fe5303", "RELATES_TO"],
+    ["e4cb96", "9e179a", "RELATES_TO"]
+  ],
+  "7": [],
+  "30": [
+    ["bdffd4", "03ee36", "RELATES_TO"],
+    ["82e01d", "079848", "RELATES_TO"],
+    ["5ed832", "0a8c84", "RELATES_TO"],
+    ["564c61", "3f093f", "RELATES_TO"],
+    ["523a07", "582c52", "RELATES_TO"],
+    ["121551", "7c71de", "RELATES_TO"],
+    ["23b992", "9a931d", "RELATES_TO"],
+    ["bf2707", "a51cce", "RELATES_TO"],
+    ["d757da", "b940f2", "RELATES_TO"],
+    ["36215e", "fb534c", "RELATES_TO"]
+  ],
+  "90": [
+    ["36215e", "02de5b", "RELATES_TO"],
+    ["bf2707", "067993", "RELATES_TO"],
+    ["564c61", "1f5fa2", "RELATES_TO"],
+    ["5ed832", "261412", "RELATES_TO"],
+    ["23b992", "2bc86b", "RELATES_TO"],
+    ["523a07", "375216", "RELATES_TO"],
+    ["bdffd4", "3dd62b", "RELATES_TO"],
+    ["121551", "80259f", "RELATES_TO"],
+    ["82e01d", "af527e", "RELATES_TO"],
+    ["d757da", "f17229", "RELATES_TO"]
+  ]
+}
