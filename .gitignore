@@ -38,6 +38,8 @@ data/results/**/*.jsonl
 !data/results/beam/*/MANIFEST.json
 !data/results/precision-context-20261026/MANIFEST.json
 !data/results/beam/*/shim_stats.jsonl
+# Fixed input to the dashboard refresh and retention tests.
+!data/results/postmerge-20261022/historical-scores.json
 data/results/*-comparison.md
 data/results/matrix/*.json
 # Endpoint-comparison run dirs (relchain sweeps etc.) — raw per-run trees with

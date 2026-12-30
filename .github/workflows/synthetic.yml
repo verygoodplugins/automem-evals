@@ -28,7 +28,7 @@ jobs:
             echo '| --- | ---: | ---: | --- |'
           } >> "$GITHUB_STEP_SUMMARY"
           failed=0
-          for suite in scripts runners experiments/graph_value_probe experiments/original_index_eval experiments/local_pilot experiments/local_pilot/lab experiments/lifecycle90; do
+          for suite in scripts runners experiments/graph_value_probe experiments/original_index_eval experiments/local_pilot experiments/local_pilot/lab experiments/lifecycle90 data/results/postmerge-20261022; do
             log=$(mktemp)
             state=Passed
             python3.12 -B -m unittest discover -s "$suite" -p 'test_*.py' > "$log" 2>&1 || state=Failed
