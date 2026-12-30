@@ -1,0 +1,14 @@
+{
+  "dev": [
+    ["Copper","hiking","Plume","Lou","Jess","MySQL","felt","Drum","Quinn","billing","invoices","dispatch","routing"],
+    ["Lilac","loans","Arrow","Remy","Kit","Postgres","green","Harbor","Cruz","payroll","salaries","alerts","notifications"],
+    ["Onyx","photos","Prism","Cam","Jean","SQLite","wool","Finch","River","search","queries","uploads","imports"],
+    ["Reed","diaries","Glow","Finn","Lane","Redis","maple","Flame","Hayden","tracking","telemetry","backups","snapshots"],
+    ["Fir","gaming","Bell","Ali","Jules","MariaDB","brown","Moon","Jesse","messages","chat","catalog","inventory"],
+    ["Opal","cinemas","Lark","Jo","Ash","DynamoDB","pine","Spiral","Lee","booking","reservations","payments","checkout"],
+    ["Heron","listings","Navy","Kai","Sam","MongoDB","wax","Ridge","Toni","accounts","profiles","analytics","reports"],
+    ["Bison","watches","Wave","Eli","Sage","Bigtable","paper","Lily","Bo","returns","refunds","shipping","deliveries"],
+    ["Glacier","events","Port","Max","Ari","Cassandra","glass","Harrier","Terry","scheduling","calendar","sales","purchases"],
+    ["Plover","rewards","Spark","Charlie","Taylor","Oracle","slate","Patch","Jin","login","authentication","support","helpdesk"]
+  ]
+}

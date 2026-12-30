@@ -1,5 +1,26 @@
 [
   {
+    "id": "EXP-PATHS-20261230",
+    "title": "Distinguishing competing service owners with membership links",
+    "status": "completed",
+    "hypothesis": "A service’s subsystem membership can disambiguate generic links to two possible responders at fixed context size.",
+    "result": "Named subsystem questions improved from 13/80 to 77/80. Matching any neighbor got 43/80. Paraphrases stayed at 23/80. All 1,010 direct and historical controls kept identical results.",
+    "decision": "Keep experimental. Check whether ordinary writes provide reliable membership links before investing further.",
+    "started": "2026-12-30",
+    "updated": "2026-12-30",
+    "artifacts": [
+      "data/results/SUMMARY-20261230-paths.md",
+      "experiments/lifecycle90/paths.py"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-GATEWAY-20261230"
+    ],
+    "notes": "Ten synthetic projects, two services per project. Swapping the link labels reduced the cross-linked named group from 40/40 to 2/40."
+  },
+  {
     "id": "EXP-GATEWAY-20261230",
     "title": "Recovering gateway evidence within the original word budget",
     "status": "completed",
