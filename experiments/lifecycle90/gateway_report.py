@@ -11,7 +11,7 @@ import bundle
 import challenge
 import pilot
 
-BASE = "78cd14a54396d246"
+BASE = "6c00f6207b33dbee"
 
 
 def receipt(path, script, fixture):

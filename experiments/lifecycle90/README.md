@@ -80,7 +80,7 @@ python3.12 -B bundle.py gateway_trial.py --blind > "$out/blind.py"
 
 Use the reviewed submission procedure above, one job at a time. Pair the first two scripts with `projects.json`, the third with `challenge.json` and the fourth with `blind.json`. Both supplemental fixtures use the single development store slot in separate jobs. The term “blind” refers to the first evaluation of the shared-name policy on that fixture. The final direct phrase veto was developed after inspecting that evaluation.
 
-The report needs the original pilot receipt `78cd14a54396d246` and the four watched receipts in the same folder. It checks hashes, cleanup, exact question order, baseline hit and vector agreement, counts and per-request word ceilings. It prints evidence changes, retries and response changes separately.
+The report needs the original pilot receipt `6c00f6207b33dbee` and the four watched receipts in the same folder. It checks hashes, cleanup, exact question order, baseline hit and vector agreement, counts and per-request word ceilings. It prints evidence changes, retries and response changes separately.
 
 ```sh
 python3.12 -B gateway_report.py "$HOME/.local/share/automem-bench/receipts" \

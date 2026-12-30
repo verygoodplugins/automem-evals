@@ -46,7 +46,7 @@ The worker disables access updates, uses a fixed clock, supplied links and an in
 
 ## VPS verification
 
-All jobs used [the same reviewed product revision](https://github.com/verygoodplugins/automem/commit/8e825a9df23701c5cfdf587676b86afe43723c6d) with 384-dimensional BAAI/bge-small-en-v1.5, synthetic content, no paid inference, real FalkorDB and Qdrant. The [receipt checker](../../experiments/lifecycle90/gateway_report.py) verifies the final worker and fixture hashes, counts, model, vector matches, paired budgets and cleanup against the original inline baseline `78cd14a54396d246`. All nine VPS jobs reported successful cleanup. No production changes or scheduled runs.
+All jobs used [the same reviewed product revision](https://github.com/verygoodplugins/automem/commit/8e825a9df23701c5cfdf587676b86afe43723c6d) with 384-dimensional BAAI/bge-small-en-v1.5, synthetic content, no paid inference, real FalkorDB and Qdrant. The [receipt checker](../../experiments/lifecycle90/gateway_report.py) verifies the final worker and fixture hashes, counts, model, vector matches, paired budgets and cleanup against the original inline baseline `6c00f6207b33dbee`. All nine VPS jobs reported successful cleanup. No production changes or scheduled runs.
 
 | Run | Job |
 |---|---|
