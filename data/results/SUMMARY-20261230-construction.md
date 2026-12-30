@@ -12,7 +12,7 @@ The same ten synthetic projects, 200 notes, retirements and 490 probes ran on th
 | Enrichment plus agent-authored links | 40/40 | 0/20 | 4/80 | 14/80 | 0/160 |
 | Enrichment plus reference links | 40/40 | 20/20 | 61/80 | 12/80 | 71/160 |
 
-Each answer requires the route, current responder or vacancy, and subsystem note. The last column also requires the stored directed links and all three texts together on the route row. The three texts can coincide without proving which service belongs to which subsystem. The agent's 18 text hits illustrate that difference. These scores measure evidence, not generated answers.
+Each answer requires the route, current responder or vacancy, and subsystem note. The last column also requires both directed link types and all three texts retained together on the same route row. The three texts can coincide without proving which service belongs to which subsystem. The agent's 18 text hits illustrate that difference. These scores measure evidence, not generated answers.
 
 **What the writer knew.** The session that authored the [frozen associations](../../experiments/lifecycle90/associations.json) had seen the fixture and answers. It used the shuffled texts and opaque IDs to connect each service route to explicit on-call updates, leaving unsupported membership unspecified. All 40 choices matched the reference, with no extra associations. This is a feasibility demonstration with a deliberate direction convention. It cannot estimate a fresh agent's accuracy or how often one would write these links unprompted. The reference additionally supplies 20 memberships and ten incidental links.
 
@@ -35,8 +35,8 @@ Keep the retrieval rule experimental. Before changing ranking or prompting agent
 | Job | Status |
 |---|---|
 | `0400f29bb9f7ef01` | First attempt failed on a shortened inline note. Fixed the scorer before the three measured runs. |
-| `e158845208588148` | Automatic, passed |
-| `c94f1ae8955ac2c9` | Agent, passed |
-| `7c123eee8e7ef035` | Reference, passed |
+| `172ecc0b618a6132` | Automatic, passed |
+| `790d649b8e192ab6` | Agent, passed |
+| `43f22302a23b158d` | Reference, passed |
 
 All four jobs reported cleanup. The observations concern the VPS configuration and synthetic inputs only.
