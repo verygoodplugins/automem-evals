@@ -10,6 +10,7 @@ from gateway import (
     row_words,
     supports,
 )
+from pilot import measure
 
 
 def terms(query):
@@ -59,7 +60,7 @@ def resolve(query, mode, original, previous, wider, typed):
     if len(selected) != 1 or selected[0]["id"] in {r["id"] for r in original}:
         return previous
     chosen = selected[0]
-    remaining = min(100, sum(map(row_words, previous))) - row_words(chosen)
+    remaining = measure(previous, [], [])[2] - row_words(chosen)
     prefix = []
     for row in original[:-1]:
         remaining -= row_words(row)
