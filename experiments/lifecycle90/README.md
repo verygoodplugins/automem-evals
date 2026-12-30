@@ -35,9 +35,11 @@ The worker starts a fresh process, graph and collection for each AutoMem arm. It
 
 ## Scoring and safeguards
 
+This pilot assumes a populated untagged store with several active records per project. It rejects empty responses as an invalid trial. It does not evaluate abstention or empty collections. The cluster diagnostic compares the member sets actually linked in storage. It checks summary counts and a minimum of five members, but cannot detect every missing edge from a larger group. It does not verify each summary's declared cluster size.
+
 - Five top-level results and up to 100 whitespace words. Read each top-level text followed by its inline relations in response order. Skip whole segments that do not fit. Repeats consume the budget. This is a fixed packing proxy, not the MCP client's tokenizer.
 - A hit requires the full text of every labeled source. A link ID, paraphrase or a summary that omits the original text earns no credit. For the vacancy the caller must receive both the route and the withdrawal. An empty response cannot pass. History requires the original owner.
-- Separately scan every returned row including nested fields before packing for any exact retired source text on current requests. This can miss fragments and paraphrases. Stale and complete evidence can coexist.
+- Separately scan every returned row including nested fields before packing for any exact retired source text on current requests. This can miss fragments and paraphrases. The text scan uses serialized JSON and the fixture test rules out source characters requiring escaping. Stale and complete evidence can coexist.
 - The four negative controls mutate audit inputs independently. They check a missing directed edge, duplicate cluster members across summaries, relevance below the importance floor, and an invalidated ID still current. These test the detector. They do not inject faults into a live server.
 - The worker checks source counts, stored vectors, validity flags, score parity, actual model, unexpected fallback calls, matched vector searches, mechanism activation and cross-arm vector equality. Request times exclude query embedding and network transit. Per-project paired changes are descriptive because the histories share wording and retrieval pools.
 
