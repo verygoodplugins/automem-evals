@@ -21,7 +21,7 @@ MODEL = "BAAI/bge-small-en-v1.5"
 DAYS = (1, 7, 30, 90)
 ARMS = ("cold", "native", "inline", "written", "cluster", "decay")
 BUDGET = 100
-START = dt.datetime(2025, 1, 1, 12, tzinfo=dt.UTC)
+START = dt.datetime(2025, 1, 1, 12, tzinfo=dt.timezone.utc)  # noqa: UP017 - Python 3.10
 
 
 def history(project, split, day):
@@ -168,6 +168,18 @@ def measure(rows, required, stale, budget=BUDGET):
     )
 
 
+def verify_response(response, mode, invalid_ids):
+    vector = response["vector_search"]
+    assert vector["enabled"] and vector["matched"], "vector search fallback"
+    if mode == "current":
+        for row in response["results"]:
+            assert row["id"] not in invalid_ids
+            for edge in row.get("relations") or []:
+                memory = edge.get("memory") or {}
+                if memory.get("id") in invalid_ids:
+                    assert set(memory) == {"id"}, "retired inline evidence"
+
+
 def audit(pairs, actual, groups, scores, retired, visible):
     return {
         "missing_links": len(pairs - actual),
@@ -248,8 +260,12 @@ def run(projects, split, arm):
                 url, method=method, headers={"Authorization": "Bearer synthetic"}, **kw
             )
         assert r.status_code in (200, 201), (url, r.status_code, r.data[:200])
-        return r.get_json()
+        result = r.get_json()
+        if url == "/recall":
+            verify_response(result, kw["query_string"]["state_mode"], retired_at)
+        return result
 
+    retired_at = {}
     vectors, ids, documents, retired, explicit = {}, {}, {}, set(), set()
     counts, day_stats, hits, raw, durations = Counter(), {}, [], [], []
 
@@ -306,6 +322,7 @@ def run(projects, split, arm):
         )
         retired.update(removed)
         for key in removed:
+            retired_at[ids[key]] = instant
             request("PATCH", "/memory/" + ids[key], json={"t_invalid": stamp})
         if day > 1:
             q.set_payload(
@@ -384,6 +401,9 @@ def run(projects, split, arm):
                 == (key in retired)
                 == bool(point.payload.get("t_invalid"))
             ), key
+            if key in retired:
+                for value in (invalid, point.payload["t_invalid"]):
+                    assert dt.datetime.fromisoformat(value) == retired_at[mid]
             assert cosine(vectors[text], point.vector) > 0.99999
             assert abs(point.payload["relevance_score"] - score) < 1e-6
         groups = [
