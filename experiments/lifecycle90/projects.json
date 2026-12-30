@@ -1,0 +1,26 @@
+{
+  "dev": [
+    ["Juniper", "invoices", "Kite", "Arden", "Blair", "Postgres", "quartz"],
+    ["Cobalt", "ticketing", "Rook", "Casey", "Drew", "SQLite", "linden"],
+    ["Tamarind", "forecasting", "Nook", "Ellis", "Frankie", "MariaDB", "topaz"],
+    ["Fjord", "reservations", "Drift", "Gael", "Harper", "MySQL", "birch"],
+    ["Nimbus", "shipping", "Reef", "Indigo", "Jordan", "Redis", "cotton"],
+    ["Orchard", "scheduling", "Strata", "Kai", "Lake", "DynamoDB", "jade"],
+    ["Beryl", "search", "Vale", "Marin", "Noel", "ClickHouse", "flint"],
+    ["Thistle", "orders", "Grove", "Oakley", "Parker", "Cassandra", "opal"],
+    ["Glacier", "billing", "Quartzite", "Quinn", "Robin", "DuckDB", "clay"],
+    ["Saffron", "telemetry", "Gale", "Skyler", "Taylor", "InfluxDB", "brass"]
+  ],
+  "holdout": [
+    ["Atlas", "cartography", "Dawn", "Avery", "Bellamy", "PostGIS", "teak"],
+    ["Violet", "access", "Ripple", "Cameron", "Dakota", "CockroachDB", "pearl"],
+    ["Harbor", "freight", "Beacon", "Emery", "Finley", "Oracle", "denim"],
+    ["Willow", "payments", "Sail", "Grey", "Hayden", "Firebird", "cedar"],
+    ["Aurora", "catalogs", "Talon", "Ira", "Jules", "CouchDB", "amber"],
+    ["Russet", "reports", "Falcon", "Kerry", "Logan", "TimescaleDB", "slate"],
+    ["Indium", "notifications", "Foam", "Morgan", "Nico", "MongoDB", "copper"],
+    ["Garnet", "inventory", "Brook", "Ollie", "Presley", "ScyllaDB", "linen"],
+    ["Lyric", "audio", "Mesa", "Reese", "Sage", "RocksDB", "rosewood"],
+    ["Coral", "analytics", "Spoke", "Terry", "Val", "BigQuery", "onyx"]
+  ]
+}
