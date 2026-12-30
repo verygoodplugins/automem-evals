@@ -14,9 +14,9 @@ from gateway_report import receipt
 # Prior jobs are the final selector from the first study, in fixture order.
 CONFIGS = (
     ("paths", path_cases, None),
-    ("projects", pilot, "7345d6b97ba9a991"),
-    ("challenge", challenge, "26d869e266d88a0a"),
-    ("blind", blind, "c1e51ef00bda717a"),
+    ("projects", pilot, "ece96b5317b7c9f7"),
+    ("challenge", challenge, "8f64ccc6b93d6fc0"),
+    ("blind", blind, "a2448d72dce6afb6"),
 )
 
 
