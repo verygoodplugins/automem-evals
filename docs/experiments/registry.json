@@ -1,5 +1,26 @@
 [
   {
+    "id": "EXP-CONSTRUCTION-20261230",
+    "title": "Automatic enrichment and authored service links",
+    "status": "completed",
+    "hypothesis": "Enrichment or writer-authored links can recover the graph structure needed for competing service queries.",
+    "result": "Automatic links joined 0/40 responder pairs. A non-blind writer linked 40/40, but no subsystem assignments were stated. Matched evidence hits were 0/160 automatic, 18/160 authored and 73/160 with the reference graph.",
+    "decision": "Keep experimental. Test explicit versus omitted subsystem facts before changing retrieval.",
+    "started": "2026-12-30",
+    "updated": "2026-12-30",
+    "artifacts": [
+      "data/results/SUMMARY-20261230-construction.md",
+      "experiments/lifecycle90/construction.py"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-PATHS-20261230"
+    ],
+    "notes": "All stores used the same automatic edges. Optional spaCy model absent. The writer saw the answers. All 290 direct and historical outcomes matched."
+  },
+  {
     "id": "EXP-PATHS-20261230",
     "title": "Distinguishing competing service owners with membership links",
     "status": "completed",
