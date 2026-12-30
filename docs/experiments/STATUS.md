@@ -2,7 +2,7 @@
 
 Historical AMB snapshot: LoCoMo, PersonaMem, BEAM-100K values retained from the index generated 2026-06-22T20:26:29+00:00 because the raw archives are unavailable. These are historical values, not fresh AMB results. Source: origin/main@35fa73d, docs/experiments/index.json; full source commit/hash recorded per retained row in index.json.
 
-Generated: `2026-12-27T19:57:40+00:00`
+Generated: `2026-12-30T11:48:02+00:00`
 
 Refresh with `python3 data/results/postmerge-20261022/refresh_dashboard.py`.
 Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
@@ -18,6 +18,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 - `EXP-GRAPH-VALUE-20261111` **Controlled graph expansion and scope diagnostic** - `in-progress`; Graph expansion can improve linked-fact retrieval within a fixed context budget without returning foreign, stale, or excessive evidence. Decision: Complete isolated no-judge mini/full benchmarks and record comparisons; independently review scope and limit PRs. Do not infer agent success or general graph value from the combined synthetic replay. Artifacts: 1. Updated: `2026-11-13`.
 - `EXP-EVOMEMBENCH` **EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan** - `in-progress`; A tag-isolated AutoMem recall/store backend can be wired into the EvoMemBench CrossEp-Know driver without editing the unlicensed upstream tree; supersession (t_invalid, INVALIDATED_BY) can only be credited on the separate InEp-Know FactConsolidation suite. Decision: Track in issue #90 at medium-low priority: runners/evomembench/ adapter plus a 17-episode CrossEp-Know wiring smoke on a local AutoMem endpoint after an owner-approved cap and a spend-guard path. No vendoring of upstream code or data. InEp-Know FactConsolidation adapter is a separate follow-up. Artifacts: 1. Updated: `2026-11-10`.
 - `EXP-MEME` **MEME multi-entity and evolving memory: Cascade/Absence/Deletion adapter plan** - `in-progress`; Typed AutoMem edges plus t_invalid supersession may deliver the change event or a propagated value in a single retrieval, closing Cascade/Absence/Deletion without Opus-class write-time cost. Decision: Track adapter work in the MEME issue (pending filing); no paid run until the spend guard supports the paper's models or a non-comparable column is chosen, and the owner approves a cap. Publish per-task accuracy with answerer/judge/cost disclosure only after actual AutoMem runs. Artifacts: 1. Updated: `2026-11-04`.
+- `EXP-LIFECYCLE90-20261230` **Graph evidence and maintenance across 90 simulated days** - `completed`; Supplying gateway links, discovering semantic neighbors, clustering and decaying old notes improve complete evidence within five results and 100 words. Decision: Keep product defaults and the nightly schedule. Test whether a wider candidate pool recovers the missing gateway record within the same output budget. Use repeated cluster membership as a regression check. Artifacts: 1. Updated: `2026-12-30`.
 - `EXP-BRIEFING-FIELD-20261227` **Historical coverage and selective expiry on real briefings** - `completed`; Dated checkpoints can recover earlier evidence. Selective expiry may reduce older briefing results while preserving the original in history. Decision: Keep retention unchanged. Use time windows only with date evidence. Compare reviewed server commits on the frozen slice. Test enabled maintenance, concurrent reads and rollback separately before rollout. Artifacts: 1. Updated: `2026-12-27`.
 - `EXP-SELECTIVE-REPLAY-20261227` **Selective briefing expiry and chronological semantic replay** - `completed`; Keeping uncertain briefings current can preserve reader evidence. A cached year of observed and archive-supplemented events can fit the local budget across three rates. Decision: Keep defaults. Test unseen templates with independent review. Separate missing historical sources from ranking differences. Require crash recovery and consistent guarded write gains before enabling batching. Artifacts: 1. Updated: `2026-12-27`.
 - `EXP-LOCAL-LIFECYCLE-20261227` **Local lifecycle replay, evidence retention and inference reuse** - `completed`; Expiring briefings after saving linked facts can improve outcome retrieval without sacrificing unique details. Cached work and grouped decay can make annual controls practical. Decision: Keep defaults. Test selective expiry with independent evidence review and history recovery. Limit grouped writes to quiescent lab data. Artifacts: 1. Updated: `2026-12-27`.
@@ -50,6 +51,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ```mermaid
 flowchart LR
+  EXP_LIFECYCLE90_20261230["EXP-LIFECYCLE90-20261230: Graph evidence and maintenance across 90 simulated days"]
   EXP_BRIEFING_FIELD_20261227["EXP-BRIEFING-FIELD-20261227: Historical coverage and selective expiry on real briefings"]
   EXP_SELECTIVE_REPLAY_20261227["EXP-SELECTIVE-REPLAY-20261227: Selective briefing expiry and chronological semantic replay"]
   EXP_LOCAL_LIFECYCLE_20261227["EXP-LOCAL-LIFECYCLE-20261227: Local lifecycle replay, evidence retention and inference reuse"]
@@ -86,6 +88,9 @@ flowchart LR
   EXP_WRIT["EXP-WRIT: WRIT adapter diagnostics"]
   EXP_MATURATION["EXP-MATURATION: Memory maturation evaluation concept"]
   EXP_ORPHAN_FAMA_MEMORA_RELCHAIN["EXP-ORPHAN-FAMA-MEMORA-RELCHAIN: Undocumented FAMA, Memora, and relation-chain result clusters"]
+  EXP_LIFECYCLE90_20261230 --> EXP_LOCAL_LIFECYCLE_20261227
+  EXP_LIFECYCLE90_20261230 --> EXP_SELECTIVE_RECALL_20261226
+  EXP_LIFECYCLE90_20261230 --> EXP_SEMANTIC_ADAPTIVE_20261226
   EXP_BRIEFING_FIELD_20261227 --> EXP_SELECTIVE_REPLAY_20261227
   EXP_BRIEFING_FIELD_20261227 --> EXP_DECAY_BATCHING_20261227
   EXP_SELECTIVE_REPLAY_20261227 --> EXP_LOCAL_LIFECYCLE_20261227

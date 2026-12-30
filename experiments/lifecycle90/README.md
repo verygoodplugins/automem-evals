@@ -1,6 +1,6 @@
 # Does an older project memory give better evidence?
 
-This pilot compares the same 20 fictional projects over 90 simulated days. It asks whether a caller receives every source needed to answer a question, including when a previously valid answer no longer holds. This is an exploratory retrieval diagnostic.
+This pilot compares the same 20 fictional projects over 90 simulated days. It asks whether a caller receives every source needed to answer a question, including when a previously valid answer no longer holds. See the [experiment report](../../data/results/SUMMARY-20261230-lifecycle90.md) for measurements and limitations. This is an exploratory retrieval diagnostic.
 
 ## Workload
 
@@ -38,3 +38,26 @@ The worker starts a fresh process, graph and collection for each AutoMem arm. It
 - Separately scan every returned row including nested fields before packing for any exact retired source text on current requests. This can miss fragments and paraphrases. Stale and complete evidence can coexist.
 - The four negative controls mutate audit inputs independently. They check a missing directed edge, duplicate cluster members across summaries, relevance below the importance floor, and an invalidated ID still current. These test the detector. They do not inject faults into a live server.
 - The worker checks source counts, stored vectors, validity flags, score parity, actual model, unexpected fallback calls, matched vector searches, mechanism activation and cross-arm vector equality. Request times exclude query embedding and network transit. Per-project paired changes are descriptive because the histories share wording and retrieval pools.
+
+## Run
+
+Use Python 3.12 for the offline checks. The score reader needs the exact script and fixture that produced the receipt.
+
+```sh
+python3.12 -B -m unittest discover -s experiments/lifecycle90 -p 'test_*.py'
+```
+
+For the Mac CPU lab client, review the [public server revision](https://github.com/verygoodplugins/automem/commit/8e825a9df23701c5cfdf587676b86afe43723c6d), [worker](pilot.py) and synthetic fixture before submitting. Read the local lab runbook and check for existing jobs first. Keep clear of the 03:00–03:20 UTC nightly window.
+
+```sh
+cd experiments/lifecycle90
+~/.local/bin/automem-lab status
+~/.local/bin/automem-bench list
+~/.local/bin/automem-bench submit 8e825a9df23701c5cfdf587676b86afe43723c6d pilot.py \
+    --fixture projects.json --reviewed-public --seconds 1200 --notify
+# Set JOB to the returned ID. The watcher writes the receipt locally.
+~/.local/bin/automem-bench watch "$JOB"
+python3.12 -B report.py "$HOME/.local/share/automem-bench/receipts/$JOB.json"
+```
+
+Check the receipt's cleanup flag and logs before interpreting results. Never commit raw worker output. No credentials, private histories or unreviewed checkouts belong on the lab host.
