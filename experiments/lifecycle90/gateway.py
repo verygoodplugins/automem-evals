@@ -2,6 +2,8 @@
 
 import re
 
+from pilot import measure
+
 # Keep the intervention narrow. A generic people or project lookup should not trigger it.
 PERSON = re.compile(r"\b(?:who|whom|whose|contact|owner|on[- ]call)\b", re.IGNORECASE)
 INDIRECT = re.compile(
@@ -31,22 +33,23 @@ def row_words(row):
     return sum(len(content(x).split()) for x in (row, *(row.get("relations") or [])))
 
 
-def supports(row, names):
+def support_count(row, names):
     text = content(row)
     if not names.intersection(proper_names(text)):
-        return False
+        return 0
     # The supporting pair must share another name, e.g. project -> service -> responder.
     # An ID-only stub is not evidence. Do not fetch hidden or superseded content.
     others = proper_names(text) - names
-    return (
-        sum(
-            1
-            for rel in row.get("relations") or []
-            if rel.get("type") == "RELATES_TO"
-            and others.intersection(proper_names(content(rel)))
-        )
-        == 1
+    return sum(
+        1
+        for rel in row.get("relations") or []
+        if rel.get("type") == "RELATES_TO"
+        and others.intersection(proper_names(content(rel)))
     )
+
+
+def supports(row, names):
+    return support_count(row, names) == 1
 
 
 def direct_phrase(query, names, original):
@@ -81,13 +84,11 @@ def select(query, mode, original, candidates, budget=100):
     if not original or not should_retry(query, mode, original):
         return original
     names = anchors(query)
-    matches = [r for r in candidates if supports(r, names)]
+    matches = [r for r in candidates for _ in range(support_count(r, names))]
     if len(matches) != 1 or matches[0]["id"] in {r["id"] for r in original}:
         return original
     bridge = matches[0]
-    initial = sum(map(row_words, original))
-    if initial > budget:
-        return original
+    initial = measure(original, [], [], budget)[2]
     allowance = initial - row_words(bridge)
     prefix = []
     for row in original[:-1]:
