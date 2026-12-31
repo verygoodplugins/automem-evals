@@ -136,3 +136,55 @@ The simulated questions use deterministic topic vectors and in-memory retrieval.
 Only decay reads and writes the actual stores. These results cannot approve changes to
 product recall or replace judged benchmarks. No model service, private corpus, server
 flag, new daemon or connection from GitHub Actions is involved.
+
+## Diagnosing a slow annual replay
+
+The [profile builder](build_profile.py) prepares a one-off job for the separate
+`automem-bench` service. It uses the same public AutoMem commit, cold fixture,
+warm workload, daily score checks and [final acceptance criteria](run.py) as
+the December 28 trial. It calls `annual.replay` directly. The custom worker owns
+the stores, deadline and cleanup. It does not install code, change the timer
+or replace the nightly receipt.
+
+Use a full Git checkout with the two public eval revisions in the builder.
+From the repository root, choose a new output directory outside the checkout.
+Review the generated script and synthetic fixture before submitting.
+
+```sh
+lab="$HOME/.local/bin/automem-lab"
+bench="$HOME/.local/bin/automem-bench"
+"$lab" status
+"$lab" report
+"$bench" list
+out="$(mktemp -d)/annual"
+python3.12 -B experiments/local_pilot/lab/build_profile.py "$out"
+shasum -a 256 "$out/trial.py" "$out/fixture.json"
+```
+
+With the lab idle and enough time before the nightly window, submit the
+reviewed files. Save the returned job ID and use it with `status`, `watch`
+and `result`. Confirm that the receipt matches the hashes and revision and
+reports successful cleanup. A timed-out job has no validated annual result.
+
+```sh
+"$bench" submit db9150a52d4ff1bb4bc2d9b9e1d3d7b1cd0eb9fb "$out/trial.py" \
+    --fixture "$out/fixture.json" --reviewed-public --seconds 3600 --notify
+```
+
+[The worker](profile_worker.py) emits cumulative wall seconds and completed
+score pairs after each 30th verified decay pass and at pass 364. Subtract
+adjacent snapshots to compare intervals. The timing categories are exclusive.
+
+| Field | Includes |
+|---|---|
+| `cold` | Preparing the reference and fixture cache |
+| `sync` | Synchronizing changing records, links and vectors before maintenance |
+| `graph_write`, `vector_write` | Grouped score updates including client overhead and waiting for each database |
+| `scoring` | Remaining grouped decay work including reads, scoring, buffering and comparisons |
+| `readback` | Reading both stores and checking every eligible ID and score after each pass |
+| `other` | Remaining elapsed time through that checkpoint, including clock events and fixture lookups |
+
+The last checkpoint precedes final verification. `elapsed_s` also covers that
+tail. The custom runner uses private container addresses, separate CPU limits
+and temporary in-memory storage. Use the profile to decide what to measure
+next. Only a complete fixed-dispatcher trial can qualify the nightly schedule.
