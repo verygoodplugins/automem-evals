@@ -1,5 +1,26 @@
 [
   {
+    "id": "EXP-CONVERSATION-CAPTURE-20261230",
+    "title": "Spontaneous storage and association over three conversations",
+    "status": "completed",
+    "hypothesis": "Agents retain decisions, corrections and fixes across ordinary requests. An optional store-and-link call reduces separate writes.",
+    "result": "Both groups preserved all four assignments, two fixes and two corrections. Writes fell from 12 to 8. Five results and 100 words did not retain all required sources for the full handoffs.",
+    "decision": "Treat combined writes as a convenience. Keep verification and explicit link direction.",
+    "started": "2026-12-30",
+    "updated": "2026-12-30",
+    "artifacts": [
+      "data/results/SUMMARY-20261230-conversation-capture.md",
+      "experiments/conversation_capture/check.py"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-WRITER-GUIDANCE-20261230"
+    ],
+    "notes": "Two fictional projects. Four isolated histories. Tool behavior was simulated locally. The VPS replay tested the final active memories with the existing server."
+  },
+  {
     "id": "EXP-WRITER-GUIDANCE-20261230",
     "title": "Current writing instructions versus explicit relationship guidance",
     "status": "completed",

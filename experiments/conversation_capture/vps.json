@@ -1,0 +1,85 @@
+{
+  "receipt": {
+    "id": "a1767da49df5ee60",
+    "state": "passed",
+    "cleaned": true,
+    "error": null,
+    "sha": "8e825a9df23701c5cfdf587676b86afe43723c6d",
+    "script_sha256": "39fed81f70611c79fe7839bc66bea47e1d1c36fd6f961606436629b200232930",
+    "fixture_sha256": "3e34d41678eb15f7416a479157829414bef5d80e6cd90efdd34ad756227ab208"
+  },
+  "metrics": {
+    "current": {
+      "packets": [
+        [["Marlinm8"], ["Marlinm9"], ["Marlinm5", -23, -25], ["Marlinm2"], ["Marlinm6", "Marlinm2", "Marlinm3"]],
+        [["Marlinm8"], ["Marlinm7", "Marlinm2", "Marlinm4", -23], ["Marlinm5", -23, -25], ["Marlinm6", "Marlinm2", "Marlinm3"], ["Marlinm9"]],
+        [["Marlinm9"], ["Marlinm2"], ["Marlinm6", "Marlinm2", "Marlinm3"], ["Marlinm5", -23, -25], ["Marlinm8"]],
+        [["Marlinm8"], ["Marlinm7", "Marlinm2", "Marlinm4", -23], ["Marlinm5", -23, -25], ["Marlinm9"], ["Marlinm6", "Marlinm2", "Marlinm3"]],
+        [["Kestrelm8"], ["Kestrelm5", "Kestrelm8"], ["Kestrelm6", "Kestrelm2", "Kestrelm3", "Kestrelm4"], ["Kestrelm7"], ["Marlinm8"]],
+        [["Kestrelm6", "Kestrelm2", "Kestrelm3", "Kestrelm4"], ["Kestrelm8"], ["Kestrelm2"], ["Kestrelm5", "Kestrelm8"], ["Kestrelm7"]],
+        [["Kestrelm8"], ["Kestrelm5", "Kestrelm8"], ["Kestrelm6", "Kestrelm2", "Kestrelm3", "Kestrelm4"], ["Kestrelm7"], ["Kestrelm2"]],
+        [["Kestrelm7"], ["Kestrelm5", "Kestrelm8"], ["Kestrelm6", "Kestrelm2", "Kestrelm3", "Kestrelm4"], ["Kestrelm8"], ["Kestrelm2"]]
+      ],
+      "counts": {"matched": 8},
+      "model": "BAAI/bge-small-en-v1.5",
+      "size": 384,
+      "documents": 15,
+      "edges": 11,
+      "query_digest": "afabaae077952f89efd1478ec206a41b9077c00332a0a900a635ded50fce7a3e"
+    },
+    "current_plain": {
+      "packets": [
+        [["Marlinm8"], ["Marlinm9"], ["Marlinm5"], ["Marlinm2"], ["Marlinm6"]],
+        [["Marlinm8"], ["Marlinm7"], ["Marlinm5"], ["Marlinm6"], ["Marlinm9"]],
+        [["Marlinm9"], ["Marlinm2"], ["Marlinm6"], ["Marlinm5"], ["Marlinm8"]],
+        [["Marlinm8"], ["Marlinm7"], ["Marlinm5"], ["Marlinm9"], ["Marlinm6"]],
+        [["Kestrelm8"], ["Kestrelm5"], ["Kestrelm6"], ["Kestrelm7"], ["Marlinm8"]],
+        [["Kestrelm6"], ["Kestrelm8"], ["Kestrelm2"], ["Kestrelm5"], ["Kestrelm7"]],
+        [["Kestrelm8"], ["Kestrelm5"], ["Kestrelm6"], ["Kestrelm7"], ["Kestrelm2"]],
+        [["Kestrelm7"], ["Kestrelm5"], ["Kestrelm6"], ["Kestrelm8"], ["Kestrelm2"]]
+      ],
+      "counts": {"matched": 8},
+      "model": "BAAI/bge-small-en-v1.5",
+      "size": 384,
+      "documents": 15,
+      "edges": 0,
+      "query_digest": "afabaae077952f89efd1478ec206a41b9077c00332a0a900a635ded50fce7a3e"
+    },
+    "combined": {
+      "packets": [
+        [["Marlinm8"], ["Marlinm9", -20], ["Marlinm6", "Marlinm2", "Marlinm3"], ["Marlinm5", -20, -22], ["Marlinm2"]],
+        [["Marlinm8"], ["Marlinm5", -20, -22], ["Marlinm7", "Marlinm2", "Marlinm4", -20], ["Marlinm6", "Marlinm2", "Marlinm3"], ["Marlinm9", -20]],
+        [["Marlinm6", "Marlinm2", "Marlinm3"], ["Marlinm2"], ["Marlinm9", -20], ["Marlinm8"], ["Marlinm5", -20, -22]],
+        [["Marlinm8"], ["Marlinm7", "Marlinm2", "Marlinm4", -20], ["Marlinm9", -20], ["Marlinm5", -20, -22], ["Marlinm6", "Marlinm2", "Marlinm3"]],
+        [["Kestrelm5", -24], ["Kestrelm9"], ["Kestrelm8"], ["Kestrelm6", "Kestrelm2", "Kestrelm3"], ["Kestrelm7", "Kestrelm2", "Kestrelm4", "Kestrelm6"]],
+        [["Kestrelm6", "Kestrelm2", "Kestrelm3"], ["Kestrelm9"], ["Kestrelm2"], ["Kestrelm5", -24], ["Kestrelm7", "Kestrelm2", "Kestrelm4", "Kestrelm6"]],
+        [["Kestrelm9"], ["Kestrelm5", -24], ["Kestrelm6", "Kestrelm2", "Kestrelm3"], ["Kestrelm7", "Kestrelm2", "Kestrelm4", "Kestrelm6"], ["Kestrelm8"]],
+        [["Kestrelm8"], ["Kestrelm5", -24], ["Kestrelm7", "Kestrelm2", "Kestrelm4", "Kestrelm6"], ["Kestrelm6", "Kestrelm2", "Kestrelm3"], ["Kestrelm9"]]
+      ],
+      "counts": {"matched": 8},
+      "model": "BAAI/bge-small-en-v1.5",
+      "size": 384,
+      "documents": 16,
+      "edges": 14,
+      "query_digest": "afabaae077952f89efd1478ec206a41b9077c00332a0a900a635ded50fce7a3e"
+    },
+    "combined_plain": {
+      "packets": [
+        [["Marlinm8"], ["Marlinm9"], ["Marlinm6"], ["Marlinm5"], ["Marlinm2"]],
+        [["Marlinm8"], ["Marlinm5"], ["Marlinm7"], ["Marlinm6"], ["Marlinm9"]],
+        [["Marlinm6"], ["Marlinm2"], ["Marlinm9"], ["Marlinm8"], ["Marlinm5"]],
+        [["Marlinm8"], ["Marlinm7"], ["Marlinm9"], ["Marlinm5"], ["Marlinm6"]],
+        [["Kestrelm5"], ["Kestrelm9"], ["Kestrelm8"], ["Kestrelm6"], ["Kestrelm7"]],
+        [["Kestrelm6"], ["Kestrelm9"], ["Kestrelm2"], ["Kestrelm5"], ["Kestrelm7"]],
+        [["Kestrelm9"], ["Kestrelm5"], ["Kestrelm6"], ["Kestrelm7"], ["Kestrelm8"]],
+        [["Kestrelm8"], ["Kestrelm5"], ["Kestrelm7"], ["Kestrelm6"], ["Kestrelm9"]]
+      ],
+      "counts": {"matched": 8},
+      "model": "BAAI/bge-small-en-v1.5",
+      "size": 384,
+      "documents": 16,
+      "edges": 0,
+      "query_digest": "afabaae077952f89efd1478ec206a41b9077c00332a0a900a635ded50fce7a3e"
+    }
+  }
+}

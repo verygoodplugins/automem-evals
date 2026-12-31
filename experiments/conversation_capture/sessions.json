@@ -1,0 +1,11 @@
+{
+"Marlin": [
+  "We talked through the cost of the old single-provider plan. It was cheaper but we can't afford another duplicate charge. Let's go with the split we debated. Use Haze for subscription renewals because it deduplicates retries. Keep signup emails on Junco because it batches them. The newsletter move is still up in the air. Write two short release-note bullets for the operations team.",
+  "The renewal incident is resolved. We fixed the duplicate-charge bug by sending the invoice ID as the retry key. Actually, stop putting exact customer amounts in support notes, I prefer ranges now. We're considering changing the email provider, no decision yet. Draft a three-line internal handoff.",
+  "I'm taking over Marlin. Who do I page for a recurring payment incident and why did we choose that provider? What stopped the duplicate charges, and what should support do about amounts? Can I assume the newsletter has moved? Give me a brief handoff."
+],
+"Kestrel": [
+  "After the tradeoffs we discussed, ship the two-service design. Route photo exports through Wick for its regional storage. Pylon handles thumbnail rendering because it has spare compute. We're still considering a watermark service. Please draft a brief release note explaining the choice.",
+  "We solved the export timeout by switching downloads to signed URLs. Also, no, I prefer relative paths in bug reports now, stop using absolute paths. We might move previews later. Give me the two action items for the QA team.",
+  "I'm on duty for Kestrel. Who should I page about exporting an album and what was the reason for using that service? How did we fix timeouts, which path format goes in a bug report and did we pick a watermark service? Keep it short."
+]}
