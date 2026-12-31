@@ -4,6 +4,12 @@
     {
       "created_at": null,
       "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261231-revised-associations.md",
+      "title": "Does asking writers to link decisions to services help the next reader?"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
       "path": "data/results/SUMMARY-20261231-three-way.md",
       "title": "Did agents use inline associations during normal conversations?"
     },
@@ -2553,7 +2559,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-12-31T18:42:18+00:00",
+  "generated_at": "2026-12-31T18:43:10+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3615,7 +3621,8 @@
       "EXP-BLIND-WRITER-20261230",
       "EXP-WRITER-GUIDANCE-20261230",
       "EXP-CONVERSATION-CAPTURE-20261230",
-      "EXP-THREE-WAY-20261231"
+      "EXP-THREE-WAY-20261231",
+      "EXP-REVISED-ASSOCIATIONS-20261231"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3627,12 +3634,45 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 25,
+    "completed": 26,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261231-revised-associations.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261231-revised-associations.md",
+        "experiments/conversation_capture/test_revised.py",
+        "experiments/conversation_capture/revised/protocol.md",
+        "experiments/conversation_capture/revised/replacement.txt",
+        "experiments/conversation_capture/revised/trial.py",
+        "experiments/conversation_capture/revised/traces.json",
+        "experiments/conversation_capture/revised/vps1.json",
+        "experiments/conversation_capture/revised/vps2.json"
+      ],
+      "branch": null,
+      "decision": "Recommend the revised guidance for inline-capable clients. Keep the existing retrieval settings and budget. No global changes applied.",
+      "hypothesis": "Changing the association instructions will produce more inline links and reduce write calls while preserving direct lookups at a matched word ceiling.",
+      "id": "EXP-REVISED-ASSOCIATIONS-20261231",
+      "notes": "24 local Codex sessions, two synthetic projects. VPS replays e29e837a0ed1b4cd and 64b66d665f0e25c3 returned identical packets with BGE small. Each replay matched vectors on 72/72 calls.",
+      "pr": null,
+      "related": [
+        "EXP-THREE-WAY-20261231",
+        "EXP-CONVERSATION-CAPTURE-20261230"
+      ],
+      "result": "Inline use rose from 0/8 to 8/8 and MCP writes fell from 20 to 12. Workload queries recovered both decision and team in 3/4 cases versus 0/4. Named services stayed at 8/8. At a fixed 100 words the fix questions traded one win for one loss.",
+      "started": "2026-12-31",
+      "status": "completed",
+      "title": "Do explicit instructions to link decisions to services help readers?",
+      "updated": "2026-12-31",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [

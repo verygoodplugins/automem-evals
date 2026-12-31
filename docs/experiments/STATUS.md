@@ -2,7 +2,7 @@
 
 Historical AMB snapshot: LoCoMo, PersonaMem, BEAM-100K values retained from the index generated 2026-06-22T20:26:29+00:00 because the raw archives are unavailable. These are historical values, not fresh AMB results. Source: origin/main@35fa73d, docs/experiments/index.json; full source commit/hash recorded per retained row in index.json.
 
-Generated: `2026-12-31T18:42:18+00:00`
+Generated: `2026-12-31T18:43:10+00:00`
 
 Refresh with `python3 data/results/postmerge-20261022/refresh_dashboard.py`.
 Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
@@ -18,6 +18,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 - `EXP-GRAPH-VALUE-20261111` **Controlled graph expansion and scope diagnostic** - `in-progress`; Graph expansion can improve linked-fact retrieval within a fixed context budget without returning foreign, stale, or excessive evidence. Decision: Complete isolated no-judge mini/full benchmarks and record comparisons; independently review scope and limit PRs. Do not infer agent success or general graph value from the combined synthetic replay. Artifacts: 1. Updated: `2026-11-13`.
 - `EXP-EVOMEMBENCH` **EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan** - `in-progress`; A tag-isolated AutoMem recall/store backend can be wired into the EvoMemBench CrossEp-Know driver without editing the unlicensed upstream tree; supersession (t_invalid, INVALIDATED_BY) can only be credited on the separate InEp-Know FactConsolidation suite. Decision: Track in issue #90 at medium-low priority: runners/evomembench/ adapter plus a 17-episode CrossEp-Know wiring smoke on a local AutoMem endpoint after an owner-approved cap and a spend-guard path. No vendoring of upstream code or data. InEp-Know FactConsolidation adapter is a separate follow-up. Artifacts: 1. Updated: `2026-11-10`.
 - `EXP-MEME` **MEME multi-entity and evolving memory: Cascade/Absence/Deletion adapter plan** - `in-progress`; Typed AutoMem edges plus t_invalid supersession may deliver the change event or a propagated value in a single retrieval, closing Cascade/Absence/Deletion without Opus-class write-time cost. Decision: Track adapter work in the MEME issue (pending filing); no paid run until the spend guard supports the paper's models or a non-comparable column is chosen, and the owner approves a cap. Publish per-task accuracy with answerer/judge/cost disclosure only after actual AutoMem runs. Artifacts: 1. Updated: `2026-11-04`.
+- `EXP-REVISED-ASSOCIATIONS-20261231` **Do explicit instructions to link decisions to services help readers?** - `completed`; Changing the association instructions will produce more inline links and reduce write calls while preserving direct lookups at a matched word ceiling. Decision: Recommend the revised guidance for inline-capable clients. Keep the existing retrieval settings and budget. No global changes applied. Artifacts: 1. Updated: `2026-12-31`.
 - `EXP-THREE-WAY-20261231` **Do agents adopt inline links across conversations?** - `completed`; Explicit relationship guidance improves capture, and optional inline links reduce write calls without costing direct recall. Decision: Keep global instructions unchanged. Test whether explicitly allowing store-time links in the four-step instructions changes adoption before crediting the feature with call savings. Artifacts: 1. Updated: `2026-12-31`.
 - `EXP-CONVERSATION-CAPTURE-20261230` **Spontaneous storage and association over three conversations** - `completed`; Agents retain decisions, corrections and fixes across ordinary requests. An optional store-and-link call reduces separate writes. Decision: Treat combined writes as a convenience. Keep verification and explicit link direction. Artifacts: 1. Updated: `2026-12-30`.
 - `EXP-WRITER-GUIDANCE-20261230` **Current writing instructions versus explicit relationship guidance** - `completed`; An extra instruction to preserve explicitly stated relationships improves evidence for indirect questions without hurting direct lookups. Decision: Keep the current instructions. Links in the first result already supplied the support records. Artifacts: 1. Updated: `2026-12-30`.
@@ -58,6 +59,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ```mermaid
 flowchart LR
+  EXP_REVISED_ASSOCIATIONS_20261231["EXP-REVISED-ASSOCIATIONS-20261231: Do explicit instructions to link decisions to services help readers?"]
   EXP_THREE_WAY_20261231["EXP-THREE-WAY-20261231: Do agents adopt inline links across conversations?"]
   EXP_CONVERSATION_CAPTURE_20261230["EXP-CONVERSATION-CAPTURE-20261230: Spontaneous storage and association over three conversations"]
   EXP_WRITER_GUIDANCE_20261230["EXP-WRITER-GUIDANCE-20261230: Current writing instructions versus explicit relationship guidance"]
@@ -102,6 +104,8 @@ flowchart LR
   EXP_WRIT["EXP-WRIT: WRIT adapter diagnostics"]
   EXP_MATURATION["EXP-MATURATION: Memory maturation evaluation concept"]
   EXP_ORPHAN_FAMA_MEMORA_RELCHAIN["EXP-ORPHAN-FAMA-MEMORA-RELCHAIN: Undocumented FAMA, Memora, and relation-chain result clusters"]
+  EXP_REVISED_ASSOCIATIONS_20261231 --> EXP_THREE_WAY_20261231
+  EXP_REVISED_ASSOCIATIONS_20261231 --> EXP_CONVERSATION_CAPTURE_20261230
   EXP_THREE_WAY_20261231 --> EXP_CONVERSATION_CAPTURE_20261230
   EXP_THREE_WAY_20261231 --> EXP_WRITER_GUIDANCE_20261230
   EXP_CONVERSATION_CAPTURE_20261230 --> EXP_WRITER_GUIDANCE_20261230
