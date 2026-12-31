@@ -1,5 +1,33 @@
 [
   {
+    "id": "EXP-REVISED-ASSOCIATIONS-20261231",
+    "title": "Do explicit instructions to link decisions to services help readers?",
+    "status": "completed",
+    "hypothesis": "Changing the association instructions will produce more inline links and reduce write calls while preserving direct lookups at a matched word ceiling.",
+    "result": "Inline use rose from 0/8 to 8/8 and MCP writes fell from 20 to 12. Workload queries recovered both decision and team in 3/4 cases versus 0/4. Named services stayed at 8/8. At a fixed 100 words the fix questions traded one win for one loss.",
+    "decision": "Recommend the revised guidance for inline-capable clients. Keep the existing retrieval settings and budget. No global changes applied.",
+    "started": "2026-12-31",
+    "updated": "2026-12-31",
+    "artifacts": [
+      "data/results/SUMMARY-20261231-revised-associations.md",
+      "experiments/conversation_capture/test_revised.py",
+      "experiments/conversation_capture/revised/protocol.md",
+      "experiments/conversation_capture/revised/replacement.txt",
+      "experiments/conversation_capture/revised/trial.py",
+      "experiments/conversation_capture/revised/traces.json",
+      "experiments/conversation_capture/revised/vps1.json",
+      "experiments/conversation_capture/revised/vps2.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-THREE-WAY-20261231",
+      "EXP-CONVERSATION-CAPTURE-20261230"
+    ],
+    "notes": "24 local Codex sessions, two synthetic projects. VPS replays e29e837a0ed1b4cd and 64b66d665f0e25c3 returned identical packets with BGE small. Each replay matched vectors on 72/72 calls."
+  },
+  {
     "id": "EXP-THREE-WAY-20261231",
     "title": "Do agents adopt inline links across conversations?",
     "status": "completed",

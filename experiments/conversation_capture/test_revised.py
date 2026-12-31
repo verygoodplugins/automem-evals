@@ -1,21 +1,21 @@
-"""Audit captured tool use without network access."""
+"""Audit captured tool use and score both frozen VPS receipts without network access."""
 
 import json
 import unittest
+import tempfile
+import sys
+import subprocess
 from collections import Counter
 
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent / "revised"
-GROUPS = {"current1": "ad", "revised1": "bc", "current2": "fg", "revised2": "eh"}
+from revised import trial
 
 
 class RevisedTest(unittest.TestCase):
     def test_writes(self):
-        histories = json.loads((HERE / "traces.json").read_text())
-        seeds = json.loads((HERE.parent / "traces.json").read_text())
+        histories = json.loads((trial.HERE / "traces.json").read_text())
+        seeds = json.loads((trial.HERE.parent / "traces.json").read_text())
         self.assertEqual(set(histories), set("abcdefgh"))
-        for arm, lanes in GROUPS.items():
+        for arm, lanes in trial.GROUPS.items():
             revised = arm.startswith("revised")
             for lane, project in zip(lanes, ("Marlin", "Kestrel"), strict=True):
                 with self.subTest(lane=lane):
@@ -98,3 +98,61 @@ class RevisedTest(unittest.TestCase):
                         self.assertEqual(name, "recall_memory")
                         if args.get("state_mode") != "history":
                             self.assertNotIn("m1", ids)
+
+    def test_cli_fails_closed(self):
+        cmd = [sys.executable, "-B", str(trial.HERE / "trial.py")]
+        receipt = trial.HERE / "vps1.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = trial.Path(tmp)
+            missing = directory / "missing.json"
+            existing = directory / "trial.py"
+            existing.write_text("keep")
+            for args in [
+                ["--verify", missing, receipt],
+                ["--verify", receipt, receipt],
+                ["--generate", directory],
+            ]:
+                with self.subTest(args=args):
+                    result = subprocess.run(cmd + args, capture_output=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(existing.read_text(), "keep")
+                    self.assertEqual(list(directory.iterdir()), [existing])
+
+    def test_replays(self):
+        first, second = [trial.verify(trial.HERE / f"vps{i}.json") for i in (1, 2)]
+        self.assertEqual(first, second)
+        f, _ = trial.fixture()
+        for pair in "12":
+            base, copy = "revised" + pair, "minus" + pair
+            self.assertEqual(f["stores"][base], f["stores"][copy])
+            expected = {
+                (p + "Decision", p + c, "RELATES_TO")
+                for p in ("Marlin", "Kestrel")
+                for c in ("m3", "m4")
+            }
+
+            def links(arm):
+                return {tuple(e) for e in f["links"][arm]}
+
+            self.assertLess(links(copy), links(base))
+            self.assertEqual({e[:3] for e in links(base) - links(copy)}, expected)
+        scores = list(trial.compare(first))
+        self.assertEqual(len(scores), 24)
+        for row in scores:
+            control, revised, removed = row[-2]
+            self.assertLessEqual(max(revised, removed), control)
+            self.assertEqual(row[4], row[-1])
+        self.assertEqual(
+            tuple(map(sum, zip(*(r[-2] for r in scores)))), (2092, 2030, 1968)
+        )
+        for column, page, fix in [(4, (0, 3, 1), (2, 3, 3)), (5, (0, 4, 1), (3, 3, 3))]:
+            for kind, expected in [
+                ("page", page),
+                ("fix", fix),
+                ("handoff", (0, 0, 0)),
+                ("preference", (4, 4, 4)),
+                ("primary", (4, 4, 4)),
+                ("secondary", (4, 4, 4)),
+            ]:
+                rows = [r[column] for r in scores if r[2] == kind]
+                self.assertEqual(tuple(map(sum, zip(*rows, strict=True))), expected)
