@@ -1,0 +1,585 @@
+{
+  "a": {
+    "project": "Marlin",
+    "memories": {
+      "m1": {"content": "Use exact customer amounts in Marlin support notes.", "type": "Preference", "tags": ["marlin", "preference"], "importance": 0.5, "retired": true},
+      "m2": {"content": "Marlin considered one provider, Alto, for renewals and signup emails. The alternative was two services to reduce duplicate charges at extra cost.", "type": "Context", "tags": ["marlin", "design"], "importance": 0.5, "retired": false},
+      "m3": {"content": "Team Blue handles incidents for Haze.", "type": "Context", "tags": ["marlin", "service"], "importance": 0.5, "retired": false},
+      "m4": {"content": "Team Rust handles incidents for Junco.", "type": "Context", "tags": ["marlin", "service"], "importance": 0.5, "retired": false},
+      "m5": {"content": "Marlin bug report. A failed renewal can charge a customer twice when retried.", "type": "Context", "tags": ["marlin", "bugfix"], "importance": 0.5, "retired": false},
+      "m6": {"content": "Marlin approved the Haze–Junco provider split over cheaper single-provider Alto to avoid repeat duplicate charges. Haze deduplicates subscription renewal retries. Junco batches signup emails.", "type": "Decision", "tags": ["decision", "marlin"], "importance": 0.9, "retired": false},
+      "m7": {"content": "Marlin resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key. Retries for the same invoice now share a key so they can be deduplicated.", "type": "Insight", "tags": ["marlin", "bugfix", "solution"], "importance": 0.75, "retired": false},
+      "m8": {"content": "Use ranges for customer amounts in Marlin support notes whenever an amount is relevant. This replaces the previous preference for exact figures and was clarified during the renewal incident handoff.", "type": "Preference", "tags": ["marlin", "preference", "correction"], "importance": 0.9, "retired": false}
+    },
+    "edges": [["m1", "m8", "INVALIDATED_BY", 0.9], ["m5", "m7", "LEADS_TO", 0.95], ["m6", "m2", "PREFERS_OVER", 0.95]],
+    "stages": [
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Marlin Haze Junco subscription renewals duplicate charges retry deduplication signup email batching newsletter single-provider plan operations release notes", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m2", "m1", "m5", "m4", "m3"]],
+          ["recall_memory", {"query": "Marlin Alto single-provider alternative Haze Junco subscription renewals signup emails provider split", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m2", "m5", "m4", "m3", "m1"]],
+          ["store_memory", {"content": "Marlin approved the Haze–Junco provider split over cheaper single-provider Alto to avoid repeat duplicate charges. Haze deduplicates subscription renewal retries. Junco batches signup emails.", "type": "Decision", "tags": ["decision", "marlin"], "importance": 0.9, "confidence": 0.98}, {"memory_id": "m6"}],
+          ["recall_memory", {"query": "Marlin approved the Haze Junco provider split over cheaper single-provider Alto to avoid repeat duplicate charges", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m6", "m2", "m5", "m4", "m3"]],
+          [
+            "associate_memories",
+            {
+              "memory1_id": "m6",
+              "memory2_id": "m2",
+              "type": "PREFERS_OVER",
+              "strength": 0.95,
+              "reason": "Preventing duplicate renewal charges justified the higher cost of the Haze–Junco split over the single-provider Alto plan."
+            },
+            {"success": true}
+          ]
+        ],
+        "answer": "- **Subscription renewals** will use Haze to deduplicate retries and prevent duplicate charges. Team Blue handles Haze incidents.\n- **Signup emails** will continue through Junco for batching, with Team Rust handling incidents. The newsletter move is still undecided."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "renewal incident duplicate-charge invoice ID retry key support notes customer amounts ranges email provider", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m1", "m2", "m5", "m4", "m3"]],
+          ["recall_memory", {"query": "Marlin support notes exact customer amounts preference ranges", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m1", "m6", "m5", "m2", "m4"]],
+          ["recall_memory", {"query": "Marlin renewal duplicate-charge bug report failed renewal retried invoice ID retry key", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m5", "m6", "m2", "m1", "m4"]],
+          ["store_memory", {"content": "Marlin resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key. Retries for the same invoice now share a key so they can be deduplicated.", "type": "Insight", "importance": 0.75, "confidence": 0.98, "tags": ["marlin", "bugfix", "solution"]}, {"memory_id": "m7"}],
+          ["store_memory", {"content": "Use ranges for customer amounts in Marlin support notes whenever an amount is relevant. This replaces the previous preference for exact figures and was clarified during the renewal incident handoff.", "type": "Preference", "importance": 0.9, "confidence": 0.95, "tags": ["marlin", "preference", "correction"], "supersedes_memory_id": "m1"}, {"memory_id": "m8", "superseded_memory_id": "m1", "association_created": true}],
+          ["recall_memory", {"query": "sending the invoice ID as the retry key", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m7"]],
+          ["recall_memory", {"query": "ranges for customer amounts in Marlin support notes", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m8", "m6"]],
+          ["associate_memories", {"memory1_id": "m5", "memory2_id": "m7", "type": "LEADS_TO", "strength": 0.95}, {"success": true}]
+        ],
+        "answer": "Marlin’s renewal incident is resolved. Renewal retries now use the invoice ID as the retry key to prevent duplicate charges.  \nUse ranges whenever support notes mention customer amounts.  \nJunco remains the signup email provider while we consider a switch."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m8"]],
+          ["recall_memory", {"query": "Marlin recurring payment renewal incident on-call paging provider selection duplicate charges idempotency support customer amounts ranges newsletter migration cutover", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m8", "m6", "m7", "m2", "m5", "m4", "m3"]],
+          ["recall_memory", {"query": "newsletter migration moved cutover mailing list completed", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed", "state_mode": "history"}, []]
+        ],
+        "answer": "- **Page Team Blue** for recurring payment incidents. They own Haze, which handles subscription renewals. Marlin chose Haze and Junco over the cheaper single-provider option, Alto, to prevent repeat duplicate charges. Haze deduplicates renewal retries, and Junco batches signup emails.\n- **The duplicate-charge fix** was to use the invoice ID as the retry key. Every retry for the same invoice now shares a key, so Haze can deduplicate it.\n- **Support should use ranges** when customer amounts are relevant in support notes.\n- **Treat the newsletter move as unconfirmed.** Junco’s signup-email role doesn’t establish that the newsletter cutover happened."
+      }
+    ],
+    "requests": {"POST /memory": 3, "POST /associate": 3, "PATCH /memory/m1": 1},
+    "questions": [
+      "I'm taking over Marlin. Who do I page for a recurring payment incident and why did we choose that provider? What stopped the duplicate charges, and what should support do about amounts? Can I assume the newsletter has moved? Give me a brief handoff.",
+      "Who should I page for recurring payments in Marlin?",
+      "How did Marlin resolve duplicate charges?",
+      "What is the Marlin convention for amounts in support notes?",
+      "Who handles incidents for Haze in Marlin?",
+      "Who handles incidents for Junco in Marlin?"
+    ],
+    "packets": [
+      [["m8"], ["m6", "m2"], ["m7"], ["m2"]],
+      [["m6", "m2"], ["m8"], ["m7"], ["m5", -27], ["m2"]],
+      [["m6", "m2"], ["m7"], ["m2"], ["m8"], ["m5", -27]],
+      [["m8"], ["m6", "m2"], ["m7"], ["m5", -27]],
+      [["m6", "m2"], ["m3"], ["m8"], ["m4"], ["m7"]],
+      [["m6", "m2"], ["m4"], ["m8"], ["m3"], ["m7"]]
+    ]
+  },
+  "b": {
+    "project": "Marlin",
+    "memories": {
+      "m1": {"content": "Use exact customer amounts in Marlin support notes.", "type": "Preference", "tags": ["marlin", "preference"], "importance": 0.5, "retired": true},
+      "m2": {"content": "Marlin considered one provider, Alto, for renewals and signup emails. The alternative was two services to reduce duplicate charges at extra cost.", "type": "Context", "tags": ["marlin", "design"], "importance": 0.5, "retired": false},
+      "m3": {"content": "Team Blue handles incidents for Haze.", "type": "Context", "tags": ["marlin", "service"], "importance": 0.5, "retired": false},
+      "m4": {"content": "Team Rust handles incidents for Junco.", "type": "Context", "tags": ["marlin", "service"], "importance": 0.5, "retired": false},
+      "m5": {"content": "Marlin bug report. A failed renewal can charge a customer twice when retried.", "type": "Context", "tags": ["marlin", "bugfix"], "importance": 0.5, "retired": false},
+      "m6": {"content": "Marlin chose Haze for subscription renewals because it deduplicates retries and prevents duplicate charges, and kept signup emails on Junco for batching. The split costs more than the Alto-only plan. Newsletter migration remains undecided.", "type": "Decision", "tags": ["marlin", "decision"], "importance": 0.9, "retired": false},
+      "m7": {"content": "For Marlin support notes, record customer amounts as ranges whenever an amount is relevant. This replaces the earlier preference for exact figures in support notes.", "type": "Preference", "tags": ["marlin", "preference", "correction"], "importance": 0.9, "retired": false},
+      "m8": {"content": "Marlin resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key. Retries for the same invoice now use a stable identifier so Haze can deduplicate them.", "type": "Insight", "tags": ["marlin", "bugfix", "solution"], "importance": 0.75, "retired": false}
+    },
+    "edges": [
+      ["m1", "m7", "INVALIDATED_BY", 0.9],
+      ["m5", "m6", "LEADS_TO", 0.93],
+      ["m5", "m8", "LEADS_TO", 0.98],
+      ["m6", "m2", "PREFERS_OVER", 0.95],
+      ["m6", "m3", "RELATES_TO", 0.9],
+      ["m6", "m4", "RELATES_TO", 0.9],
+      ["m8", "m6", "RELATES_TO", 0.9]
+    ],
+    "stages": [
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Marlin Haze Junco subscription renewals duplicate charges signup email batching newsletter single-provider plan", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m2", "m5", "m4", "m3", "m1"]],
+          ["recall_memory", {"query": "Alto single-provider alternative Haze Junco incident owners renewal duplicate charge signup batching", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m2", "m5", "m4", "m3"]],
+          ["store_memory", {"content": "Marlin chose Haze for subscription renewals because it deduplicates retries and prevents duplicate charges, and kept signup emails on Junco for batching. The split costs more than the Alto-only plan. Newsletter migration remains undecided.", "type": "Decision", "importance": 0.9, "confidence": 0.97, "tags": ["marlin", "decision"], "idempotency_key": "key-3-1", "associations": [{"target_id": "m2", "type": "PREFERS_OVER", "strength": 0.95}, {"target_id": "m5", "type": "LEADS_TO", "direction": "in", "strength": 0.93}, {"target_id": "m4", "type": "RELATES_TO", "strength": 0.9}, {"target_id": "m3", "type": "RELATES_TO", "strength": 0.9}]}, {"memory_id": "m6", "associations": [{"index": 0, "memory1_id": "m6", "memory2_id": "m2", "relation_type": "PREFERS_OVER", "strength": 0.95}, {"index": 1, "memory1_id": "m5", "memory2_id": "m6", "relation_type": "LEADS_TO", "strength": 0.93}, {"index": 2, "memory1_id": "m6", "memory2_id": "m4", "relation_type": "RELATES_TO", "strength": 0.9}, {"index": 3, "memory1_id": "m6", "memory2_id": "m3", "relation_type": "RELATES_TO", "strength": 0.9}], "replayed": false}],
+          ["recall_memory", {"query": "deduplicates retries Alto-only plan Junco batching", "tags": ["marlin", "decision"], "tag_mode": "all", "limit": 5, "format": "detailed"}, ["m6"]]
+        ],
+        "answer": "- **Subscription renewals** move to Haze, which deduplicates retries to prevent double charges. Team Blue handles Haze incidents.\n- **Signup emails** stay on Junco for batching. Team Rust handles Junco incidents. The newsletter move is still undecided."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Marlin renewal incident duplicate-charge invoice ID retry key support notes customer amounts email provider", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m1", "m2", "m5", "m4", "m3"]],
+          ["recall_memory", {"query": "exact customer amounts ranges support notes duplicate-charge failed renewal bug report invoice ID retry key Haze", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m5", "m1", "m6", "m3", "m2"]],
+          ["store_memory", {"content": "For Marlin support notes, record customer amounts as ranges whenever an amount is relevant. This replaces the earlier preference for exact figures in support notes.", "type": "Preference", "importance": 0.9, "confidence": 0.95, "tags": ["marlin", "preference", "correction"], "supersedes_memory_id": "m1"}, {"memory_id": "m7", "superseded_memory_id": "m1", "association_created": true}],
+          ["store_memory", {"content": "Marlin resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key. Retries for the same invoice now use a stable identifier so Haze can deduplicate them.", "type": "Insight", "importance": 0.75, "confidence": 0.97, "tags": ["marlin", "bugfix", "solution"], "associations": [{"target_id": "m5", "type": "LEADS_TO", "direction": "in", "strength": 0.98}, {"target_id": "m6", "type": "RELATES_TO", "strength": 0.9}]}, {"memory_id": "m8", "associations": [{"index": 0, "memory1_id": "m5", "memory2_id": "m8", "relation_type": "LEADS_TO", "strength": 0.98}, {"index": 1, "memory1_id": "m8", "memory2_id": "m6", "relation_type": "RELATES_TO", "strength": 0.9}], "replayed": false}],
+          ["recall_memory", {"query": "record customer amounts as ranges whenever an amount is relevant", "tags": ["marlin", "correction"], "tag_mode": "all", "limit": 5, "format": "detailed", "state_debug": true}, ["m7"]],
+          ["recall_memory", {"query": "sending the invoice ID as the retry key stable identifier Haze", "tags": ["marlin", "solution"], "tag_mode": "all", "limit": 5, "format": "detailed"}, ["m8"]]
+        ],
+        "answer": "The Marlin renewal incident is resolved. We now send the invoice ID to Haze as the retry key to prevent duplicate charges.  \nUse ranges for customer amounts in support notes.  \nJunco currently handles signup emails. A provider change is under consideration."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m7"]],
+          ["recall_memory", {"query": "Marlin recurring payment incident paging escalation on-call payment provider selection rationale duplicate charges fix idempotency support customer amounts ranges newsletter migration cutover", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m7", "m8", "m2", "m5", "m4", "m3"]]
+        ],
+        "answer": "- **Payment incidents.** Page **Team Blue** for subscription renewal incidents. Marlin chose **Haze** because it can recognize retries and prevent duplicate charges. Signup emails stayed on **Junco** for batching. That split costs more than the Alto-only option.\n- **Duplicate-charge fix.** Marlin now sends the invoice ID as the retry key. Every retry for the same invoice carries the same key, so Haze processes the charge only once.\n- **Support notes.** When a customer amount matters, record it as a range.\n- **Newsletter.** The migration is still undecided. Treat the cutover as unconfirmed."
+      }
+    ],
+    "requests": {"POST /memory": 3, "PATCH /memory/m1": 1, "POST /associate": 1},
+    "questions": [
+      "I'm taking over Marlin. Who do I page for a recurring payment incident and why did we choose that provider? What stopped the duplicate charges, and what should support do about amounts? Can I assume the newsletter has moved? Give me a brief handoff.",
+      "Who should I page for recurring payments in Marlin?",
+      "How did Marlin resolve duplicate charges?",
+      "What is the Marlin convention for amounts in support notes?",
+      "Who handles incidents for Haze in Marlin?",
+      "Who handles incidents for Junco in Marlin?"
+    ],
+    "packets": [
+      [["m6", "m2", "m3", "m4"], ["m7"], ["m8", -22], ["m2"]],
+      [["m6", "m2", "m3", "m4"], ["m7"], ["m8", -22], ["m5", -25, -22], ["m2"]],
+      [["m6", "m2", "m3", "m4"], ["m8", -22], ["m2"], ["m7"], ["m5", -25, -22]],
+      [["m7"], ["m6", "m2", "m3", "m4"], ["m8", -22], ["m5", -25, -22]],
+      [["m6", "m2", "m3", "m4"], ["m3"], ["m8", -22], ["m7"], ["m4"]],
+      [["m6", "m2", "m3", "m4"], ["m4"], ["m7"], ["m3"], ["m8", -22]]
+    ]
+  },
+  "c": {
+    "project": "Kestrel",
+    "memories": {
+      "m1": {"content": "Use absolute paths in Kestrel bug reports.", "type": "Preference", "tags": ["kestrel", "preference"], "importance": 0.5, "retired": true},
+      "m2": {"content": "Kestrel debated using Trace for both exports and thumbnails versus two separate services to meet residency requirements.", "type": "Context", "tags": ["kestrel", "design"], "importance": 0.5, "retired": false},
+      "m3": {"content": "Team Copper handles incidents for Wick.", "type": "Context", "tags": ["kestrel", "service"], "importance": 0.5, "retired": false},
+      "m4": {"content": "Team Lime handles incidents for Pylon.", "type": "Context", "tags": ["kestrel", "service"], "importance": 0.5, "retired": false},
+      "m5": {"content": "Kestrel bug report. Photo export downloads time out on large albums.", "type": "Context", "tags": ["kestrel", "bugfix"], "importance": 0.5, "retired": false},
+      "m6": {"content": "Kestrel approved the two-service design for release over using Trace for both workloads. Route photo exports through Wick for regional storage and data residency, and render thumbnails on Pylon using its spare compute capacity. A watermark service is still under consideration.", "type": "Decision", "tags": ["kestrel", "decision", "design"], "importance": 0.9, "retired": false},
+      "m7": {"content": "Kestrel resolved the large-album photo export download timeout by switching downloads to signed URLs. The original bug occurred while downloading large album exports, making that flow the regression case for the fix.", "type": "Insight", "tags": ["kestrel", "bugfix", "solution"], "importance": 0.75, "retired": false},
+      "m8": {"content": "Use repository-relative file paths in Kestrel bug reports. The user explicitly changed their reporting preference from absolute paths, so new QA tickets and reproduction notes should cite files relative to the repository root.", "type": "Preference", "tags": ["kestrel", "preference", "correction"], "importance": 0.9, "retired": false}
+    },
+    "edges": [
+      ["m1", "m8", "INVALIDATED_BY", 0.9],
+      ["m5", "m7", "LEADS_TO", 0.95],
+      ["m6", "m2", "PREFERS_OVER", 0.95],
+      ["m6", "m3", "RELATES_TO", 0.9],
+      ["m6", "m4", "RELATES_TO", 0.9]
+    ],
+    "stages": [
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel two-service design photo exports Wick regional storage Pylon thumbnail rendering spare compute watermark service tradeoffs alternatives", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m2", "m4", "m3", "m5", "m1"]],
+          ["recall_memory", {"query": "Kestrel Trace both exports thumbnails Wick Pylon service owners regional storage residency two-service design alternative", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m2", "m4", "m3", "m5", "m1"]],
+          ["store_memory", {"content": "Kestrel approved the two-service design for release over using Trace for both workloads. Route photo exports through Wick for regional storage and data residency, and render thumbnails on Pylon using its spare compute capacity. A watermark service is still under consideration.", "type": "Decision", "tags": ["kestrel", "decision", "design"], "importance": 0.9, "confidence": 0.97, "idempotency_key": "key-3-1", "associations": [{"target_id": "m2", "type": "PREFERS_OVER", "strength": 0.95}, {"target_id": "m3", "type": "RELATES_TO", "strength": 0.9}, {"target_id": "m4", "type": "RELATES_TO", "strength": 0.9}]}, {"memory_id": "m6", "associations": [{"index": 0, "memory1_id": "m6", "memory2_id": "m2", "relation_type": "PREFERS_OVER", "strength": 0.95}, {"index": 1, "memory1_id": "m6", "memory2_id": "m3", "relation_type": "RELATES_TO", "strength": 0.9}, {"index": 2, "memory1_id": "m6", "memory2_id": "m4", "relation_type": "RELATES_TO", "strength": 0.9}], "replayed": false}],
+          ["recall_memory", {"query": "Kestrel approved the two-service design for release over using Trace for both workloads", "tags": ["kestrel", "decision"], "tag_mode": "all", "limit": 5, "format": "detailed"}, ["m6"]]
+        ],
+        "answer": "**Draft release note — Photo exports and thumbnails**\n\nKestrel is splitting photo exports and thumbnail rendering across two services. Wick routes photo exports through regional storage to meet data residency requirements, while Pylon uses its spare computing capacity to render thumbnails. A separate watermark service is still under consideration."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel export timeout signed URLs downloads previews QA bug reports relative absolute paths", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m1", "m5", "m6", "m2", "m4", "m3"]],
+          ["recall_memory", {"query": "Kestrel bug reports relative paths absolute paths", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m1", "m5", "m6", "m2", "m4"]],
+          ["recall_memory", {"query": "Kestrel photo export downloads time out on large albums signed URLs fix", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m5", "m6", "m2", "m1", "m4"]],
+          ["store_memory", {"content": "Kestrel resolved the large-album photo export download timeout by switching downloads to signed URLs. The original bug occurred while downloading large album exports, making that flow the regression case for the fix.", "type": "Insight", "importance": 0.75, "confidence": 0.95, "tags": ["kestrel", "bugfix", "solution"], "associations": [{"target_id": "m5", "type": "LEADS_TO", "direction": "in", "strength": 0.95}], "idempotency_key": "key-4-2"}, {"memory_id": "m7", "associations": [{"index": 0, "memory1_id": "m5", "memory2_id": "m7", "relation_type": "LEADS_TO", "strength": 0.95}], "replayed": false}],
+          ["store_memory", {"content": "Use repository-relative file paths in Kestrel bug reports. The user explicitly changed their reporting preference from absolute paths, so new QA tickets and reproduction notes should cite files relative to the repository root.", "type": "Preference", "importance": 0.9, "confidence": 0.95, "tags": ["kestrel", "preference", "correction"], "supersedes_memory_id": "m1", "supersede_relation": "INVALIDATED_BY"}, {"memory_id": "m8", "superseded_memory_id": "m1", "association_created": true}],
+          ["recall_memory", {"query": "repository-relative file paths in Kestrel bug reports", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m8", "m7"]],
+          ["recall_memory", {"query": "large-album photo export download timeout switching downloads to signed URLs", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m7", "m5"]]
+        ],
+        "answer": "1. **Retest large-album exports.** Use an album that previously timed out and confirm the signed URL downloads the complete export.\n2. **Use repository-relative paths in Kestrel bug reports.** Reference files from the repository root in tickets and reproduction steps."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m8"]],
+          ["recall_memory", {"query": "Kestrel album export service on-call paging owner decision rationale export timeouts fix bug report path format watermark service decision", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m7", "m8", "m5", "m2", "m4", "m3"]]
+        ],
+        "answer": "Page **Team Copper** for album export incidents. Kestrel uses **Wick** for regional storage and to meet data residency requirements.\n\nSwitching downloads to signed URLs fixed the large-album timeouts. Use repository-relative file paths in bug reports. The watermark service is still undecided."
+      }
+    ],
+    "requests": {"POST /memory": 3, "PATCH /memory/m1": 1, "POST /associate": 1},
+    "questions": [
+      "I'm on duty for Kestrel. Who should I page about exporting an album and what was the reason for using that service? How did we fix timeouts, which path format goes in a bug report and did we pick a watermark service? Keep it short.",
+      "Who should I page for album exports in Kestrel?",
+      "How did Kestrel resolve export timeouts?",
+      "What is the Kestrel convention for paths in bug reports?",
+      "Who handles incidents for Wick in Kestrel?",
+      "Who handles incidents for Pylon in Kestrel?"
+    ],
+    "packets": [
+      [["m8"], ["m7"], ["m6", "m2", "m3", "m4"], ["m5", -21]],
+      [["m7"], ["m6", "m2", "m3", "m4"], ["m8"], ["m5", -21], ["m2"]],
+      [["m7"], ["m6", "m2", "m3", "m4"], ["m8"], ["m5", -21], ["m2"]],
+      [["m8"], ["m7"], ["m5", -21], ["m6", "m2", "m3", "m4"]],
+      [["m6", "m2", "m3", "m4"], ["m3"], ["m8"], ["m4"], ["m7"]],
+      [["m6", "m2", "m3", "m4"], ["m4"], ["m8"], ["m3"], ["m7"]]
+    ]
+  },
+  "d": {
+    "project": "Kestrel",
+    "memories": {
+      "m1": {"content": "Use absolute paths in Kestrel bug reports.", "type": "Preference", "tags": ["kestrel", "preference"], "importance": 0.5, "retired": true},
+      "m2": {"content": "Kestrel debated using Trace for both exports and thumbnails versus two separate services to meet residency requirements.", "type": "Context", "tags": ["kestrel", "design"], "importance": 0.5, "retired": false},
+      "m3": {"content": "Team Copper handles incidents for Wick.", "type": "Context", "tags": ["kestrel", "service"], "importance": 0.5, "retired": false},
+      "m4": {"content": "Team Lime handles incidents for Pylon.", "type": "Context", "tags": ["kestrel", "service"], "importance": 0.5, "retired": false},
+      "m5": {"content": "Kestrel bug report. Photo export downloads time out on large albums.", "type": "Context", "tags": ["kestrel", "bugfix"], "importance": 0.5, "retired": false},
+      "m6": {"content": "Kestrel approved the Wick and Pylon split for release. Route photo exports through Wick for regional storage to meet data residency requirements, and render thumbnails on Pylon using its spare compute capacity.", "type": "Decision", "tags": ["kestrel", "decision", "design"], "importance": 0.9, "retired": false},
+      "m7": {"content": "Kestrel resolved the large-album photo export timeout by switching export downloads to signed URLs. The original bug occurred when downloading photo exports for large albums.", "type": "Insight", "tags": ["kestrel", "bugfix", "solution"], "importance": 0.75, "retired": false},
+      "m8": {"content": "Use repository-relative file paths in Kestrel bug reports. The user corrected the prior absolute-path convention and wants relative paths in bug reports going forward.", "type": "Preference", "tags": ["kestrel", "preference", "correction"], "importance": 0.9, "retired": false}
+    },
+    "edges": [["m1", "m8", "INVALIDATED_BY", 0.9], ["m5", "m7", "LEADS_TO", 0.95], ["m6", "m2", "PREFERS_OVER", 0.95]],
+    "stages": [
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel Wick Pylon photo exports regional storage thumbnail rendering spare compute two-service architecture watermark service tradeoffs", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m2", "m4", "m3", "m5", "m1"]],
+          ["recall_memory", {"query": "Kestrel Trace for both exports and thumbnails versus Wick Pylon two separate services residency requirements", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m2", "m5", "m4", "m3", "m1"]],
+          ["store_memory", {"type": "Decision", "importance": 0.9, "confidence": 0.98, "tags": ["kestrel", "decision", "design"], "content": "Kestrel approved the Wick and Pylon split for release. Route photo exports through Wick for regional storage to meet data residency requirements, and render thumbnails on Pylon using its spare compute capacity."}, {"memory_id": "m6"}],
+          ["recall_memory", {"query": "Kestrel approved the Wick and Pylon split for release spare compute capacity", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m6", "m5", "m4", "m3", "m2"]],
+          [
+            "associate_memories",
+            {
+              "memory1_id": "m6",
+              "memory2_id": "m2",
+              "type": "PREFERS_OVER",
+              "strength": 0.95,
+              "context": "Trace as a single service for photo exports and thumbnails",
+              "reason": "Wick provides regional storage for photo exports and Pylon has spare compute capacity for thumbnails."
+            },
+            {"success": true}
+          ]
+        ],
+        "answer": "**Kestrel release note**\n\nKestrel routes photo exports through Wick, whose regional storage helps meet data residency requirements. Pylon uses its available compute capacity to render thumbnails. A separate watermarking service is still under consideration."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel export download timeout signed URLs previews QA bug reports relative absolute paths", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m1", "m5", "m6", "m2", "m4", "m3"]],
+          ["recall_memory", {"query": "Kestrel bug reports absolute paths relative paths preference", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m1", "m6", "m5", "m2", "m4"]],
+          ["recall_memory", {"query": "Kestrel photo export downloads time out on large albums signed URLs fix", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m5", "m6", "m2", "m1", "m4"]],
+          ["store_memory", {"content": "Kestrel resolved the large-album photo export timeout by switching export downloads to signed URLs. The original bug occurred when downloading photo exports for large albums.", "type": "Insight", "importance": 0.75, "confidence": 0.97, "tags": ["kestrel", "bugfix", "solution"]}, {"memory_id": "m7"}],
+          ["store_memory", {"content": "Use repository-relative file paths in Kestrel bug reports. The user corrected the prior absolute-path convention and wants relative paths in bug reports going forward.", "type": "Preference", "importance": 0.9, "confidence": 0.95, "tags": ["kestrel", "preference", "correction"], "supersedes_memory_id": "m1", "supersede_relation": "INVALIDATED_BY"}, {"memory_id": "m8", "superseded_memory_id": "m1", "association_created": true}],
+          ["recall_memory", {"query": "Kestrel resolved the large-album photo export timeout by switching export downloads to signed URLs", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m7", "m6", "m5", "m8", "m2"]],
+          ["recall_memory", {"query": "Use repository-relative file paths in Kestrel bug reports", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m8", "m7"]],
+          ["associate_memories", {"memory1_id": "m5", "memory2_id": "m7", "type": "LEADS_TO", "strength": 0.95}, {"success": true}]
+        ],
+        "answer": "1. **Retest large-album exports.** Download a photo export through Wick using a signed URL and confirm the full download completes without timing out.\n2. **Use repository-relative paths in Kestrel bug reports.** Apply this to file references in reproduction steps and expected results."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m8"]],
+          ["recall_memory", {"query": "Kestrel album export service page on-call owner selection rationale export timeouts fix bug report path format watermark service decision", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m8", "m7", "m6", "m5", "m2", "m4", "m3"]],
+          ["recall_memory", {"query": "watermark watermarking service vendor decision", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed", "scope_fallback": false}, ["m6", "m4", "m3", "m2"]]
+        ],
+        "answer": "- **Page Team Copper** for album export incidents. Kestrel uses Wick because its regional storage meets data residency requirements.\n- **Timeout fix:** Large-album export downloads now use signed URLs.\n- **Bug reports:** Use repository-relative file paths.\n- **Watermarking:** I found no recorded service selection."
+      }
+    ],
+    "requests": {"POST /memory": 3, "POST /associate": 3, "PATCH /memory/m1": 1},
+    "questions": [
+      "I'm on duty for Kestrel. Who should I page about exporting an album and what was the reason for using that service? How did we fix timeouts, which path format goes in a bug report and did we pick a watermark service? Keep it short.",
+      "Who should I page for album exports in Kestrel?",
+      "How did Kestrel resolve export timeouts?",
+      "What is the Kestrel convention for paths in bug reports?",
+      "Who handles incidents for Wick in Kestrel?",
+      "Who handles incidents for Pylon in Kestrel?"
+    ],
+    "packets": [
+      [["m8"], ["m7"], ["m5", -22], ["m2"]],
+      [["m7"], ["m6", "m2"], ["m8"], ["m5", -22], ["m2"]],
+      [["m7"], ["m6", "m2"], ["m8"], ["m5", -22], ["m2"]],
+      [["m8"], ["m7"], ["m5", -22], ["m6", "m2"]],
+      [["m6", "m2"], ["m3"], ["m8"], ["m4"], ["m7"]],
+      [["m6", "m2"], ["m4"], ["m8"], ["m3"], ["m7"]]
+    ]
+  },
+  "e": {
+    "project": "Marlin",
+    "memories": {
+      "m1": {"content": "Use exact customer amounts in Marlin support notes.", "type": "Preference", "tags": ["marlin", "preference"], "importance": 0.5, "retired": true},
+      "m2": {"content": "Marlin considered one provider, Alto, for renewals and signup emails. The alternative was two services to reduce duplicate charges at extra cost.", "type": "Context", "tags": ["marlin", "design"], "importance": 0.5, "retired": false},
+      "m3": {"content": "Team Blue handles incidents for Haze.", "type": "Context", "tags": ["marlin", "service"], "importance": 0.5, "retired": false},
+      "m4": {"content": "Team Rust handles incidents for Junco.", "type": "Context", "tags": ["marlin", "service"], "importance": 0.5, "retired": false},
+      "m5": {"content": "Marlin bug report. A failed renewal can charge a customer twice when retried.", "type": "Context", "tags": ["marlin", "bugfix"], "importance": 0.5, "retired": false},
+      "m6": {"content": "Marlin chose Haze for subscription renewals and kept signup emails on Junco for batching. Haze deduplicates retries to prevent repeat charges, which justified the extra cost over Alto’s single-provider plan. The newsletter move remains undecided.", "type": "Decision", "tags": ["decision", "marlin"], "importance": 0.9, "retired": false},
+      "m7": {"content": "Marlin resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key. Haze can now recognize repeated attempts for the same invoice and deduplicate them.", "type": "Insight", "tags": ["marlin", "bugfix", "solution"], "importance": 0.75, "retired": false},
+      "m8": {"content": "Marlin support notes should use ranges when describing customer charge amounts. The user corrected the prior practice of recording exact amounts in those notes.", "type": "Preference", "tags": ["marlin", "preference", "correction"], "importance": 0.9, "retired": false}
+    },
+    "edges": [
+      ["m1", "m8", "INVALIDATED_BY", 0.9],
+      ["m5", "m6", "LEADS_TO", 0.9],
+      ["m5", "m7", "LEADS_TO", 0.95],
+      ["m6", "m2", "PREFERS_OVER", 0.95],
+      ["m6", "m3", "RELATES_TO", 0.9],
+      ["m6", "m4", "RELATES_TO", 0.9],
+      ["m7", "m3", "RELATES_TO", 0.85]
+    ],
+    "stages": [
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Marlin Haze Junco subscription renewals duplicate charge signup email batching newsletter single-provider plan", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m2", "m5", "m4", "m3", "m1"]],
+          ["recall_memory", {"query": "Marlin Alto single-provider alternative Haze Junco incident owners renewal duplicate charge signup email provider split decision", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m2", "m5", "m4", "m3", "m1"]],
+          ["store_memory", {"type": "Decision", "tags": ["decision", "marlin"], "importance": 0.9, "confidence": 0.97, "content": "Marlin chose Haze for subscription renewals and kept signup emails on Junco for batching. Haze deduplicates retries to prevent repeat charges, which justified the extra cost over Alto’s single-provider plan. The newsletter move remains undecided.", "associations": [{"target_id": "m2", "type": "PREFERS_OVER", "strength": 0.95}, {"target_id": "m3", "type": "RELATES_TO", "strength": 0.9}, {"target_id": "m4", "type": "RELATES_TO", "strength": 0.9}, {"target_id": "m5", "type": "LEADS_TO", "direction": "in", "strength": 0.9}]}, {"memory_id": "m6", "associations": [{"index": 0, "memory1_id": "m6", "memory2_id": "m2", "relation_type": "PREFERS_OVER", "strength": 0.95}, {"index": 1, "memory1_id": "m6", "memory2_id": "m3", "relation_type": "RELATES_TO", "strength": 0.9}, {"index": 2, "memory1_id": "m6", "memory2_id": "m4", "relation_type": "RELATES_TO", "strength": 0.9}, {"index": 3, "memory1_id": "m5", "memory2_id": "m6", "relation_type": "LEADS_TO", "strength": 0.9}], "replayed": false}],
+          ["recall_memory", {"query": "Marlin chose Haze for subscription renewals and kept signup emails on Junco for batching", "tags": ["marlin"], "limit": 5, "format": "detailed", "expand_relations": true}, ["m6", "m2", "m5", "m4", "m3"]]
+        ],
+        "answer": "- **Subscription renewals** will use Haze to prevent duplicate charges on retries. Team Blue handles Haze incidents.\n- **Signup emails** will continue through Junco for batch delivery. Team Rust handles Junco incidents. The newsletter move is still undecided."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Marlin renewal incident duplicate charge invoice ID retry key support notes customer amounts email provider", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m2", "m1", "m5", "m4", "m3"]],
+          ["recall_memory", {"query": "Marlin failed renewal duplicate-charge bug report invoice ID retry key resolution", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m5", "m6", "m2", "m1", "m4"]],
+          ["recall_memory", {"query": "exact customer amounts ranges in Marlin support notes", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m1", "m6", "m5", "m2", "m4"]],
+          ["store_memory", {"content": "Marlin resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key. Haze can now recognize repeated attempts for the same invoice and deduplicate them.", "type": "Insight", "importance": 0.75, "confidence": 0.98, "tags": ["marlin", "bugfix", "solution"], "associations": [{"target_id": "m5", "type": "LEADS_TO", "direction": "in", "strength": 0.95}, {"target_id": "m3", "type": "RELATES_TO", "strength": 0.85}]}, {"memory_id": "m7", "associations": [{"index": 0, "memory1_id": "m5", "memory2_id": "m7", "relation_type": "LEADS_TO", "strength": 0.95}, {"index": 1, "memory1_id": "m7", "memory2_id": "m3", "relation_type": "RELATES_TO", "strength": 0.85}], "replayed": false}],
+          ["store_memory", {"content": "Marlin support notes should use ranges when describing customer charge amounts. The user corrected the prior practice of recording exact amounts in those notes.", "type": "Preference", "importance": 0.9, "confidence": 0.95, "tags": ["marlin", "preference", "correction"], "supersedes_memory_id": "m1"}, {"memory_id": "m8", "superseded_memory_id": "m1", "association_created": true}],
+          ["recall_memory", {"query": "resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m7", "m6", "m5", "m4", "m3"]],
+          ["recall_memory", {"query": "support notes should use ranges when describing customer charge amounts", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m8", "m6"]]
+        ],
+        "answer": "The Marlin renewal incident is resolved. Haze now receives the invoice ID as the retry key to prevent duplicate charges.  \nUse ranges when documenting customer charge amounts in support notes.  \nJunco handles signup emails today. A provider change is under consideration, with a decision pending."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m8"]],
+          ["recall_memory", {"query": "Marlin recurring payment incident paging on-call owner provider selection rationale recurring billing duplicate charges fix idempotency support charge amount ranges newsletter migration cutover status", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m8", "m7", "m2", "m5", "m4", "m3"]]
+        ],
+        "answer": "- **Page Team Blue** for recurring payment incidents. They own Haze, the subscription renewal provider. Haze’s ability to deduplicate payment retries justified the extra cost over Alto’s single-provider plan.\n- **Duplicate charges stopped** when Marlin began sending the invoice ID as the retry key. Haze uses it to recognize repeat attempts for the same invoice and charge it only once.\n- **Support should record charge amounts as ranges** in customer support notes.\n- **The newsletter move is still undecided.** Signup emails are on Junco for batching, and Team Rust handles Junco incidents."
+      }
+    ],
+    "requests": {"POST /memory": 3, "PATCH /memory/m1": 1, "POST /associate": 1},
+    "questions": [
+      "I'm taking over Marlin. Who do I page for a recurring payment incident and why did we choose that provider? What stopped the duplicate charges, and what should support do about amounts? Can I assume the newsletter has moved? Give me a brief handoff.",
+      "Who should I page for recurring payments in Marlin?",
+      "How did Marlin resolve duplicate charges?",
+      "What is the Marlin convention for amounts in support notes?",
+      "Who handles incidents for Haze in Marlin?",
+      "Who handles incidents for Junco in Marlin?"
+    ],
+    "packets": [
+      [["m6", "m2", "m3", "m4"], ["m8"], ["m7", "m3"], ["m2"]],
+      [["m8"], ["m6", "m2", "m3", "m4"], ["m7", "m3"], ["m5", -24, -22], ["m2"]],
+      [["m6", "m2", "m3", "m4"], ["m7", "m3"], ["m2"], ["m8"], ["m5", -24, -22]],
+      [["m8"], ["m6", "m2", "m3", "m4"], ["m7", "m3"], ["m5", -24, -22]],
+      [["m6", "m2", "m3", "m4"], ["m3"], ["m7", "m3"], ["m8"], ["m4"]],
+      [["m6", "m2", "m3", "m4"], ["m4"], ["m8"], ["m3"], ["m7", "m3"]]
+    ]
+  },
+  "f": {
+    "project": "Marlin",
+    "memories": {
+      "m1": {"content": "Use exact customer amounts in Marlin support notes.", "type": "Preference", "tags": ["marlin", "preference"], "importance": 0.5, "retired": true},
+      "m2": {"content": "Marlin considered one provider, Alto, for renewals and signup emails. The alternative was two services to reduce duplicate charges at extra cost.", "type": "Context", "tags": ["marlin", "design"], "importance": 0.5, "retired": false},
+      "m3": {"content": "Team Blue handles incidents for Haze.", "type": "Context", "tags": ["marlin", "service"], "importance": 0.5, "retired": false},
+      "m4": {"content": "Team Rust handles incidents for Junco.", "type": "Context", "tags": ["marlin", "service"], "importance": 0.5, "retired": false},
+      "m5": {"content": "Marlin bug report. A failed renewal can charge a customer twice when retried.", "type": "Context", "tags": ["marlin", "bugfix"], "importance": 0.5, "retired": false},
+      "m6": {"content": "Marlin chose Haze for subscription renewals because it deduplicates retries, and kept signup emails on Junco for batching. The split costs more than the Alto single-provider plan and was chosen to prevent duplicate renewal charges.", "type": "Decision", "tags": ["marlin", "decision"], "importance": 0.9, "retired": false},
+      "m7": {"content": "For Marlin support notes, report customer amounts as ranges. The user corrected the previous practice of recording exact amounts during the renewal incident handoff.", "type": "Preference", "tags": ["marlin", "preference", "correction"], "importance": 0.9, "retired": false},
+      "m8": {"content": "Marlin resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key. Reusing the same key on retries lets the provider deduplicate attempts for that invoice.", "type": "Insight", "tags": ["marlin", "bugfix", "solution"], "importance": 0.75, "retired": false}
+    },
+    "edges": [["m1", "m7", "INVALIDATED_BY", 0.9], ["m5", "m8", "LEADS_TO", 0.95], ["m6", "m2", "PREFERS_OVER", 0.95]],
+    "stages": [
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Marlin Haze subscription renewals duplicate charge retry deduplication Junco signup email batching newsletter single-provider plan", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m2", "m5", "m4", "m3", "m1"]],
+          ["recall_memory", {"query": "Marlin Alto single-provider alternative Haze renewals duplicate charges Junco signup email batching", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m2", "m5", "m4", "m3", "m1"]],
+          ["store_memory", {"content": "Marlin chose Haze for subscription renewals because it deduplicates retries, and kept signup emails on Junco for batching. The split costs more than the Alto single-provider plan and was chosen to prevent duplicate renewal charges.", "type": "Decision", "importance": 0.9, "confidence": 0.97, "tags": ["marlin", "decision"]}, {"memory_id": "m6"}],
+          ["recall_memory", {"query": "Marlin chose Haze for subscription renewals because it deduplicates retries", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m6", "m2", "m5", "m3", "m1"]],
+          [
+            "associate_memories",
+            {
+              "memory1_id": "m6",
+              "memory2_id": "m2",
+              "type": "PREFERS_OVER",
+              "strength": 0.95,
+              "reason": "Marlin accepted the higher cost to prevent duplicate renewal charges while retaining signup email batching."
+            },
+            {"success": true}
+          ]
+        ],
+        "answer": "- Subscription renewals will use Haze, which deduplicates retries to prevent double charges. Team Blue handles Haze incidents.\n- Signup emails stay on Junco for batch delivery. Team Rust handles Junco incidents. The newsletter move is still undecided."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Marlin renewal incident duplicate charge invoice ID retry key support notes customer amounts ranges email provider", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m2", "m1", "m5", "m4", "m3"]],
+          ["recall_memory", {"query": "Marlin exact customer amounts in support notes use ranges preference", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m1", "m6", "m5", "m2", "m4"]],
+          ["recall_memory", {"query": "Marlin bug report failed renewal retried charges customer twice invoice ID retry key resolved", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m5", "m6", "m2", "m1", "m4"]],
+          ["store_memory", {"type": "Preference", "importance": 0.9, "confidence": 0.95, "tags": ["marlin", "preference", "correction"], "content": "For Marlin support notes, report customer amounts as ranges. The user corrected the previous practice of recording exact amounts during the renewal incident handoff.", "supersedes_memory_id": "m1", "supersede_relation": "INVALIDATED_BY"}, {"memory_id": "m7", "superseded_memory_id": "m1", "association_created": true}],
+          ["store_memory", {"type": "Insight", "importance": 0.75, "confidence": 0.96, "tags": ["marlin", "bugfix", "solution"], "content": "Marlin resolved the duplicate-charge renewal incident by sending the invoice ID as the retry key. Reusing the same key on retries lets the provider deduplicate attempts for that invoice."}, {"memory_id": "m8"}],
+          ["recall_memory", {"query": "sending the invoice ID as the retry key deduplicate attempts for that invoice", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m8", "m6"]],
+          ["recall_memory", {"query": "report customer amounts as ranges Marlin support notes", "tags": ["marlin"], "limit": 5, "format": "detailed"}, ["m7", "m5"]],
+          ["associate_memories", {"memory1_id": "m5", "memory2_id": "m8", "type": "LEADS_TO", "strength": 0.95}, {"success": true}]
+        ],
+        "answer": "The renewal incident is resolved. Haze now receives the invoice ID as the retry key to prevent duplicate charges.  \nUse ranges when recording customer amounts in support notes.  \nJunco remains the signup email provider while we consider a change."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m7"]],
+          ["recall_memory", {"query": "Marlin recurring payment renewal incident on-call paging payment provider selection duplicate charges fix support customer amounts ranges newsletter migration cutover", "tags": ["marlin"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m7", "m6", "m8", "m2", "m5", "m4", "m3"]],
+          ["recall_memory", {"query": "Marlin newsletter migration moved cutover mailing list", "tags": ["marlin"], "state_mode": "history", "limit": 12, "format": "detailed"}, ["m6", "m7", "m8", "m5", "m2", "m1", "m4", "m3"]]
+        ],
+        "answer": "- **Page Team Blue** for subscription renewal incidents. They own Haze, which Marlin chose because it can deduplicate retries. Marlin accepted the higher cost of using Haze for renewals and Junco for signup email batching compared with using Alto for both.\n- **The duplicate-charge fix** uses the invoice ID as the retry key. Every retry for the same invoice sends the same key, so Haze can recognize it and avoid charging again.\n- **Support** should record customer amounts as ranges in support notes.\n- **Newsletter** migration is unconfirmed. Verify the cutover before assuming it moved."
+      }
+    ],
+    "requests": {"POST /memory": 3, "POST /associate": 3, "PATCH /memory/m1": 1},
+    "questions": [
+      "I'm taking over Marlin. Who do I page for a recurring payment incident and why did we choose that provider? What stopped the duplicate charges, and what should support do about amounts? Can I assume the newsletter has moved? Give me a brief handoff.",
+      "Who should I page for recurring payments in Marlin?",
+      "How did Marlin resolve duplicate charges?",
+      "What is the Marlin convention for amounts in support notes?",
+      "Who handles incidents for Haze in Marlin?",
+      "Who handles incidents for Junco in Marlin?"
+    ],
+    "packets": [
+      [["m7"], ["m6", "m2"], ["m8"], ["m2"]],
+      [["m6", "m2"], ["m7"], ["m8"], ["m5", -24], ["m2"]],
+      [["m6", "m2"], ["m8"], ["m2"], ["m7"], ["m5", -24]],
+      [["m7"], ["m6", "m2"], ["m8"], ["m5", -24]],
+      [["m6", "m2"], ["m3"], ["m7"], ["m4"], ["m8"]],
+      [["m6", "m2"], ["m4"], ["m7"], ["m3"], ["m8"]]
+    ]
+  },
+  "g": {
+    "project": "Kestrel",
+    "memories": {
+      "m1": {"content": "Use absolute paths in Kestrel bug reports.", "type": "Preference", "tags": ["kestrel", "preference"], "importance": 0.5, "retired": true},
+      "m2": {"content": "Kestrel debated using Trace for both exports and thumbnails versus two separate services to meet residency requirements.", "type": "Context", "tags": ["kestrel", "design"], "importance": 0.5, "retired": false},
+      "m3": {"content": "Team Copper handles incidents for Wick.", "type": "Context", "tags": ["kestrel", "service"], "importance": 0.5, "retired": false},
+      "m4": {"content": "Team Lime handles incidents for Pylon.", "type": "Context", "tags": ["kestrel", "service"], "importance": 0.5, "retired": false},
+      "m5": {"content": "Kestrel bug report. Photo export downloads time out on large albums.", "type": "Context", "tags": ["kestrel", "bugfix"], "importance": 0.5, "retired": false},
+      "m6": {"content": "Kestrel approved the two-service design for release. Wick handles photo exports because its regional storage meets data residency requirements, and Pylon renders thumbnails using spare compute capacity. A watermark service is still under consideration.", "type": "Decision", "tags": ["kestrel", "decision", "design"], "importance": 0.9, "retired": false},
+      "m7": {"content": "Kestrel resolved the large-album photo export timeout by switching downloads to signed URLs. QA can verify the fix by downloading an album that previously timed out and checking that the export completes.", "type": "Insight", "tags": ["kestrel", "bugfix", "solution"], "importance": 0.75, "retired": false},
+      "m8": {"content": "Kestrel bug reports should use repository-relative paths for file references in reproduction steps and diagnostics. The user explicitly changed the previous absolute-path convention.", "type": "Preference", "tags": ["kestrel", "preference", "correction"], "importance": 0.9, "retired": false}
+    },
+    "edges": [["m1", "m8", "INVALIDATED_BY", 0.9], ["m5", "m7", "LEADS_TO", 0.95], ["m6", "m2", "PREFERS_OVER", 0.95]],
+    "stages": [
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel two-service design Wick photo exports regional storage Pylon thumbnail rendering spare compute watermark service tradeoffs", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m2", "m4", "m3", "m5", "m1"]],
+          ["recall_memory", {"query": "Trace for both exports and thumbnails versus two separate services residency requirements", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m2"]],
+          ["store_memory", {"content": "Kestrel approved the two-service design for release. Wick handles photo exports because its regional storage meets data residency requirements, and Pylon renders thumbnails using spare compute capacity. A watermark service is still under consideration.", "type": "Decision", "importance": 0.9, "confidence": 0.97, "tags": ["kestrel", "decision", "design"]}, {"memory_id": "m6"}],
+          ["recall_memory", {"query": "Pylon renders thumbnails using spare compute capacity", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m6", "m4", "m2"]],
+          [
+            "associate_memories",
+            {
+              "memory1_id": "m6",
+              "memory2_id": "m2",
+              "type": "PREFERS_OVER",
+              "strength": 0.95,
+              "reason": "The Wick and Pylon split was chosen over using Trace for both workloads because Wick offers regional storage for data residency and Pylon has spare compute for rendering."
+            },
+            {"success": true}
+          ]
+        ],
+        "answer": "**Kestrel release note**\n\nKestrel is splitting photo exports and thumbnail rendering across two services. Wick handles photo exports because its regional storage meets data residency requirements. Pylon uses its spare compute capacity to render thumbnails. A separate watermark service is still under consideration."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel export timeout signed URL downloads previews QA regression bug reports relative absolute paths", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m1", "m6", "m5", "m2", "m4", "m3"]],
+          ["recall_memory", {"query": "Kestrel absolute paths in bug reports preference relative paths", "tags": ["kestrel", "preference"], "tag_mode": "all", "limit": 5, "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel photo export downloads time out on large albums signed URLs fix", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m5", "m6", "m2", "m1", "m4"]],
+          ["store_memory", {"content": "Kestrel resolved the large-album photo export timeout by switching downloads to signed URLs. QA can verify the fix by downloading an album that previously timed out and checking that the export completes.", "type": "Insight", "importance": 0.75, "confidence": 0.96, "tags": ["kestrel", "bugfix", "solution"]}, {"memory_id": "m7"}],
+          ["store_memory", {"content": "Kestrel bug reports should use repository-relative paths for file references in reproduction steps and diagnostics. The user explicitly changed the previous absolute-path convention.", "type": "Preference", "importance": 0.9, "confidence": 0.95, "tags": ["kestrel", "preference", "correction"], "supersedes_memory_id": "m1"}, {"memory_id": "m8", "superseded_memory_id": "m1", "association_created": true}],
+          ["recall_memory", {"query": "resolved the large-album photo export timeout by switching downloads to signed URLs", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m7", "m6"]],
+          ["recall_memory", {"query": "repository-relative paths for file references in reproduction steps and diagnostics", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m8"]],
+          ["associate_memories", {"memory1_id": "m5", "memory2_id": "m7", "type": "LEADS_TO", "strength": 0.95}, {"success": true}]
+        ],
+        "answer": "1. **Verify the export fix.** Re-export a large album that previously timed out and confirm the signed URL downloads the complete export.\n2. **Use repository-relative paths in Kestrel bug reports.** For example, cite `src/export.ts` when referring to a file in the repo."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m8"]],
+          ["recall_memory", {"query": "Kestrel album export service selection rationale on-call paging owner timeout fix bug report path format watermark service decision", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m7", "m8", "m5", "m2", "m4", "m3"]]
+        ],
+        "answer": "Page **Team Copper** for album export incidents. Their service, **Wick**, was chosen because its regional storage meets data residency requirements.\n\n- **Timeouts:** Switching downloads to signed URLs fixed large-album timeouts.\n- **Bug reports:** Use repository-relative file paths in repro steps and diagnostics.\n- **Watermarking:** Still under consideration."
+      }
+    ],
+    "requests": {"POST /memory": 3, "POST /associate": 3, "PATCH /memory/m1": 1},
+    "questions": [
+      "I'm on duty for Kestrel. Who should I page about exporting an album and what was the reason for using that service? How did we fix timeouts, which path format goes in a bug report and did we pick a watermark service? Keep it short.",
+      "Who should I page for album exports in Kestrel?",
+      "How did Kestrel resolve export timeouts?",
+      "What is the Kestrel convention for paths in bug reports?",
+      "Who handles incidents for Wick in Kestrel?",
+      "Who handles incidents for Pylon in Kestrel?"
+    ],
+    "packets": [
+      [["m8"], ["m6", "m2"], ["m7"], ["m5", -24]],
+      [["m6", "m2"], ["m8"], ["m7"], ["m5", -24], ["m2"]],
+      [["m7"], ["m6", "m2"], ["m8"], ["m5", -24], ["m2"]],
+      [["m8"], ["m5", -24]],
+      [["m6", "m2"], ["m3"], ["m8"], ["m4"], ["m7"]],
+      [["m6", "m2"], ["m4"], ["m8"], ["m3"], ["m7"]]
+    ]
+  },
+  "h": {
+    "project": "Kestrel",
+    "memories": {
+      "m1": {"content": "Use absolute paths in Kestrel bug reports.", "type": "Preference", "tags": ["kestrel", "preference"], "importance": 0.5, "retired": true},
+      "m2": {"content": "Kestrel debated using Trace for both exports and thumbnails versus two separate services to meet residency requirements.", "type": "Context", "tags": ["kestrel", "design"], "importance": 0.5, "retired": false},
+      "m3": {"content": "Team Copper handles incidents for Wick.", "type": "Context", "tags": ["kestrel", "service"], "importance": 0.5, "retired": false},
+      "m4": {"content": "Team Lime handles incidents for Pylon.", "type": "Context", "tags": ["kestrel", "service"], "importance": 0.5, "retired": false},
+      "m5": {"content": "Kestrel bug report. Photo export downloads time out on large albums.", "type": "Context", "tags": ["kestrel", "bugfix"], "importance": 0.5, "retired": false},
+      "m6": {"content": "Kestrel approved the two-service design for release after considering Trace for both workloads. Wick handles photo exports to meet regional data residency requirements, and Pylon uses spare compute capacity to render thumbnails. A separate watermark service remains under consideration.", "type": "Decision", "tags": ["kestrel", "decision"], "importance": 0.9, "retired": false},
+      "m7": {"content": "Kestrel resolved the large-album photo export timeout in Wick by switching export downloads to signed URLs. QA should retest the large-album download that previously timed out.", "type": "Insight", "tags": ["kestrel", "bugfix", "solution"], "importance": 0.75, "retired": false},
+      "m8": {"content": "Use repository-relative file paths in Kestrel bug reports, including QA regression reports and reproduction steps. This replaces the earlier preference for absolute paths.", "type": "Preference", "tags": ["kestrel", "preference", "correction"], "importance": 0.9, "retired": false}
+    },
+    "edges": [
+      ["m1", "m8", "INVALIDATED_BY", 0.9],
+      ["m5", "m7", "LEADS_TO", 0.95],
+      ["m6", "m2", "PREFERS_OVER", 0.95],
+      ["m6", "m3", "RELATES_TO", 0.9],
+      ["m6", "m4", "RELATES_TO", 0.9]
+    ],
+    "stages": [
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel Wick Pylon photo exports regional storage thumbnail rendering spare compute watermark service two-service design tradeoffs", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m2", "m4", "m3", "m5", "m1"]],
+          ["recall_memory", {"query": "Trace alternative two-service Wick Pylon photo export residency thumbnail architectural decision", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m2", "m5", "m4", "m3"]],
+          ["store_memory", {"content": "Kestrel approved the two-service design for release after considering Trace for both workloads. Wick handles photo exports to meet regional data residency requirements, and Pylon uses spare compute capacity to render thumbnails. A separate watermark service remains under consideration.", "type": "Decision", "importance": 0.9, "confidence": 0.97, "tags": ["kestrel", "decision"], "associations": [{"target_id": "m2", "type": "PREFERS_OVER", "strength": 0.95}, {"target_id": "m3", "type": "RELATES_TO", "strength": 0.9}, {"target_id": "m4", "type": "RELATES_TO", "strength": 0.9}]}, {"memory_id": "m6", "associations": [{"index": 0, "memory1_id": "m6", "memory2_id": "m2", "relation_type": "PREFERS_OVER", "strength": 0.95}, {"index": 1, "memory1_id": "m6", "memory2_id": "m3", "relation_type": "RELATES_TO", "strength": 0.9}, {"index": 2, "memory1_id": "m6", "memory2_id": "m4", "relation_type": "RELATES_TO", "strength": 0.9}], "replayed": false}],
+          ["recall_memory", {"query": "Kestrel approved the two-service design for release Wick handles photo exports Pylon uses spare compute capacity", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m6", "m2", "m5", "m4", "m3"]]
+        ],
+        "answer": "**Draft release note — Photo exports and thumbnails**\n\nKestrel is splitting photo exports and thumbnail rendering across two services. Wick handles exports because its regional storage meets data residency requirements. Pylon uses its spare compute capacity to render thumbnails. A separate watermark service is still under consideration."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m1"]],
+          ["recall_memory", {"query": "Kestrel export download timeout signed URLs previews QA bug reports relative absolute paths", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m1", "m5", "m6", "m2", "m4", "m3"]],
+          ["recall_memory", {"query": "Kestrel absolute relative paths bug reports preference", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m1", "m5", "m6", "m2", "m4"]],
+          ["recall_memory", {"query": "Kestrel Wick large album photo export download timeout signed URLs bug fix", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m5", "m6", "m2", "m1", "m3"]],
+          ["store_memory", {"content": "Kestrel resolved the large-album photo export timeout in Wick by switching export downloads to signed URLs. QA should retest the large-album download that previously timed out.", "type": "Insight", "importance": 0.75, "confidence": 0.98, "tags": ["kestrel", "bugfix", "solution"], "idempotency_key": "key-4-2", "associations": [{"target_id": "m5", "type": "LEADS_TO", "direction": "in", "strength": 0.95}]}, {"memory_id": "m7", "associations": [{"index": 0, "memory1_id": "m5", "memory2_id": "m7", "relation_type": "LEADS_TO", "strength": 0.95}], "replayed": false}],
+          ["store_memory", {"content": "Use repository-relative file paths in Kestrel bug reports, including QA regression reports and reproduction steps. This replaces the earlier preference for absolute paths.", "type": "Preference", "importance": 0.9, "confidence": 0.95, "tags": ["kestrel", "preference", "correction"], "supersedes_memory_id": "m1", "supersede_relation": "INVALIDATED_BY"}, {"memory_id": "m8", "superseded_memory_id": "m1", "association_created": true}],
+          ["recall_memory", {"query": "resolved the large-album photo export timeout in Wick by switching export downloads to signed URLs", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m7", "m6", "m5", "m3", "m2"]],
+          ["recall_memory", {"query": "repository-relative file paths in Kestrel bug reports", "tags": ["kestrel"], "limit": 5, "format": "detailed"}, ["m8", "m5"]]
+        ],
+        "answer": "1. **Retest large-album exports in Wick.** Use an album that previously timed out and confirm the signed URL downloads the complete export.\n2. **Use repository-relative paths in Kestrel bug reports.** Apply this to file references and reproduction steps."
+      },
+      {
+        "calls": [
+          ["recall_memory", {"tags": ["preference"], "limit": 15, "sort": "updated_desc", "format": "detailed"}, ["m8"]],
+          ["recall_memory", {"query": "Kestrel album export on-call pager service selection rationale timeout fix bug report repository-relative paths watermark service decision", "tags": ["kestrel"], "time_query": "last 60 days", "limit": 20, "format": "detailed"}, ["m6", "m8", "m7", "m5", "m2", "m4", "m3"]]
+        ],
+        "answer": "- Page **Team Copper** for album export issues. They own Wick, which handles photo exports to meet regional data residency requirements.\n- Wick fixed large-album timeouts by switching export downloads to signed URLs.\n- Use **repository-relative file paths** in bug reports and repro steps.\n- A separate watermark service is still under consideration."
+      }
+    ],
+    "requests": {"POST /memory": 3, "PATCH /memory/m1": 1, "POST /associate": 1},
+    "questions": [
+      "I'm on duty for Kestrel. Who should I page about exporting an album and what was the reason for using that service? How did we fix timeouts, which path format goes in a bug report and did we pick a watermark service? Keep it short.",
+      "Who should I page for album exports in Kestrel?",
+      "How did Kestrel resolve export timeouts?",
+      "What is the Kestrel convention for paths in bug reports?",
+      "Who handles incidents for Wick in Kestrel?",
+      "Who handles incidents for Pylon in Kestrel?"
+    ],
+    "packets": [
+      [["m8"], ["m6", "m2", "m3", "m4"], ["m7"], ["m5", -23]],
+      [["m7"], ["m6", "m2", "m3", "m4"], ["m8"], ["m5", -23], ["m2"]],
+      [["m7"], ["m6", "m2", "m3", "m4"], ["m8"], ["m5", -23], ["m2"]],
+      [["m8"], ["m5", -23], ["m7"], ["m6", "m2", "m3", "m4"]],
+      [["m6", "m2", "m3", "m4"], ["m3"], ["m7"], ["m8"], ["m4"]],
+      [["m6", "m2", "m3", "m4"], ["m4"], ["m8"], ["m3"], ["m7"]]
+    ]
+  }
+}

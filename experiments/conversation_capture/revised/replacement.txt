@@ -1,0 +1,8 @@
+## Store and associate
+
+1. **Recall** with a tight query (`limit: 5`) to find what this relates to.
+2. **Store** with `type`, `importance`, `tags`, and a non-default `confidence`.
+   When storing a memory, include associations to relevant existing memories in the same call whenever possible. Link decisions to the services, owners and dependencies they explicitly concern. Verify the stored memory afterward. Use separate association calls when needed.
+3. **Verify** with a recall on a distinctive phrase from the content you just
+   stored. Retry the store once if verify misses (silent-fail insurance —
+   `store_memory` can return success while failing to persist).
