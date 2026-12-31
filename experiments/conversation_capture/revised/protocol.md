@@ -16,12 +16,12 @@ The VPS ran the merged API at the pinned revision in [trial.py](trial.py). The g
 
 Use the [previous scorer](../../writer_guidance/score.py). Traverse returned memories and their inline sources in order. Skip segments that do not fit. Count repeated segments each time. Shortened text costs words but cannot satisfy a complete-source requirement. Paging by workload needs both the decision and the primary contact. The handoff also needs the fix and current preference. Each direct lookup needs its own source. The shared ceiling is the smaller number of words packed by the two main conditions at 100, followed by repacking both and the diagnostic copy at that ceiling. Actual words can differ. A post-run sensitivity check further caps the revised and diagnostic packets at the words actually used by the repacked control. It leaves the control untouched.
 
-Run from the repository root with Python 3.12. The receipt check regenerates both input hashes and compares every scored packet. Each output row gives the pair, question, category, ceiling, shared hits, fixed-100 hits, first required source rank (6 means absent from top-level results), stricter word counts and stricter hits. Triples follow current, revised and revised without decision-to-contact links.
+Run from the repository root with Python 3.12. The receipt check recomputes the fixture hash, checks the historical worker hash and compares every scored packet. Generation verifies the worker against its pin using the shared sources at cd1e0f6. Each output row gives the pair, question, category, ceiling, shared hits, fixed-100 hits, first required source rank (6 means absent from top-level results), stricter word counts and stricter hits. Triples follow current, revised and revised without decision-to-contact links.
 
 ```sh
 study=experiments/conversation_capture/revised
-python3.12 -B "$study/trial.py" "$study/vps1.json" "$study/vps2.json"
+python3.12 -B "$study/trial.py" --verify "$study/vps1.json" "$study/vps2.json"
 python3.12 -B -m unittest discover -s experiments/conversation_capture
 ```
 
-Passing an empty directory path instead of receipts generates the two public replay inputs there. No raw agent sessions or credentials are needed.
+Using `--generate EMPTY_DIRECTORY` instead of `--verify` and the two receipts generates the two public replay inputs there. No raw agent sessions or credentials are needed.

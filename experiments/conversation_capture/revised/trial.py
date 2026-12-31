@@ -1,5 +1,6 @@
 """Build the public replay and check a watched receipt. No model credentials."""
 
+import argparse
 import hashlib
 import json
 import sys
@@ -96,8 +97,15 @@ def fixture():
     }, gold
 
 
+# Generated using writer_guidance and lifecycle90 from cd1e0f6.
+SCRIPT_SHA = "0d382e3116a6a34e03411f8e137fb33f3482676b3c1132b7d9307a648f38f81f"
+
+
 def inputs():
-    return worker().encode(), json.dumps(fixture()[0]).encode()
+    script = worker().encode()
+    if hashlib.sha256(script).hexdigest() != SCRIPT_SHA:
+        raise ValueError("Restore writer_guidance and lifecycle90 from cd1e0f6")
+    return script, json.dumps(fixture()[0]).encode()
 
 
 def verify(path):
@@ -106,9 +114,9 @@ def verify(path):
     assert (
         r["state"] == "passed" and r["cleaned"] and not r["error"] and r["sha"] == REV
     )
-    for field, blob in zip(("script_sha256", "fixture_sha256"), inputs(), strict=True):
-        assert r[field] == hashlib.sha256(blob).hexdigest()
-    f, gold = fixture()
+    f, _ = fixture()
+    assert r["script_sha256"] == SCRIPT_SHA
+    assert r["fixture_sha256"] == hashlib.sha256(json.dumps(f).encode()).hexdigest()
     assert set(arms) == set(f["stores"])
     assert len({a["query_digest"] for a in arms.values()}) == 1
     for name, a in arms.items():
@@ -151,14 +159,25 @@ def compare(arms):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions required")
-    path = Path(sys.argv[1])
-    if path.is_file():
-        metrics = verify(path)
-        for other in sys.argv[2:]:
-            assert metrics == verify(Path(other))
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--verify", nargs=2, type=Path)
+    mode.add_argument("--generate", type=Path)
+    args = parser.parse_args()
+    if args.verify:
+        first, second = args.verify
+        metrics = verify(first)
+        assert metrics == verify(second)
+        ids = {json.loads(path.read_text())["receipt"]["id"] for path in args.verify}
+        if len(ids) != 2:
+            parser.error("Provide receipts from two distinct runs")
         for row in compare(metrics):
             print(*row)
     else:
+        path = args.generate
         path.mkdir(exist_ok=True)
+        if any(path.iterdir()):
+            parser.error("Use an empty output directory")
         for name, blob in zip(("trial.py", "trial.json"), inputs(), strict=True):
-            (path / name).write_bytes(blob)
+            with (path / name).open("xb") as file:
+                file.write(blob)

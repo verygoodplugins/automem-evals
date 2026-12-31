@@ -2,6 +2,9 @@
 
 import json
 import unittest
+import tempfile
+import sys
+import subprocess
 from collections import Counter
 
 from revised import trial
@@ -95,6 +98,25 @@ class RevisedTest(unittest.TestCase):
                         self.assertEqual(name, "recall_memory")
                         if args.get("state_mode") != "history":
                             self.assertNotIn("m1", ids)
+
+    def test_cli_fails_closed(self):
+        cmd = [sys.executable, "-B", str(trial.HERE / "trial.py")]
+        receipt = trial.HERE / "vps1.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = trial.Path(tmp)
+            missing = directory / "missing.json"
+            existing = directory / "trial.py"
+            existing.write_text("keep")
+            for args in [
+                ["--verify", missing, receipt],
+                ["--verify", receipt, receipt],
+                ["--generate", directory],
+            ]:
+                with self.subTest(args=args):
+                    result = subprocess.run(cmd + args, capture_output=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(existing.read_text(), "keep")
+                    self.assertEqual(list(directory.iterdir()), [existing])
 
     def test_replays(self):
         first, second = [trial.verify(trial.HERE / f"vps{i}.json") for i in (1, 2)]
