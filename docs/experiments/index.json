@@ -4,6 +4,12 @@
     {
       "created_at": null,
       "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261230-conversation-capture.md",
+      "title": "Will an agent write and link memories during ordinary work?"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
       "path": "data/results/SUMMARY-20261230-writer-guidance.md",
       "title": "Does an extra writing instruction help preserve relationships?"
     },
@@ -2541,7 +2547,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-12-30T15:26:38+00:00",
+  "generated_at": "2026-12-31T18:41:14+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3601,7 +3607,8 @@
       "EXP-PATHS-20261230",
       "EXP-CONSTRUCTION-20261230",
       "EXP-BLIND-WRITER-20261230",
-      "EXP-WRITER-GUIDANCE-20261230"
+      "EXP-WRITER-GUIDANCE-20261230",
+      "EXP-CONVERSATION-CAPTURE-20261230"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3613,12 +3620,38 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 23,
+    "completed": 24,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261230-conversation-capture.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261230-conversation-capture.md",
+        "experiments/conversation_capture/check.py"
+      ],
+      "branch": null,
+      "decision": "Treat combined writes as a convenience. Keep verification and explicit link direction.",
+      "hypothesis": "Agents retain decisions, corrections and fixes across ordinary requests. An optional store-and-link call reduces separate writes.",
+      "id": "EXP-CONVERSATION-CAPTURE-20261230",
+      "notes": "Two fictional projects. Four isolated histories. Tool behavior was simulated locally. The VPS replay tested the final active memories with the existing server.",
+      "pr": null,
+      "related": [
+        "EXP-WRITER-GUIDANCE-20261230"
+      ],
+      "result": "Both groups preserved all four assignments, two fixes and two corrections. Writes fell from 12 to 8. Five results and 100 words did not retain all required sources for the full handoffs.",
+      "started": "2026-12-30",
+      "status": "completed",
+      "title": "Spontaneous storage and association over three conversations",
+      "updated": "2026-12-30",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [
