@@ -66,13 +66,21 @@ class RevisedTest(unittest.TestCase):
                                     self.assertEqual(
                                         bool(args.get("associations")), revised
                                     )
-                                    for link in args.get("associations", []):
+                                    requested = args.get("associations", [])
+                                    actual = result.get("associations", [])
+                                    self.assertEqual(len(actual), len(requested))
+                                    for index, link in enumerate(requested):
                                         a, b = key, link["target_id"]
                                         if link.get("direction") == "in":
                                             a, b = b, a
-                                        edges.add(
-                                            (a, b, link["type"], link["strength"])
-                                        )
+                                        returned = actual[index]
+                                        self.assertEqual(returned["index"], index)
+                                        edge = (a, b, link["type"], link["strength"])
+                                        self.assertEqual(edge, (
+                                            returned["memory1_id"], returned["memory2_id"],
+                                            returned["relation_type"], returned["strength"],
+                                        ))
+                                        edges.add(edge)
                             else:
                                 self.assertEqual(name, "recall_memory")
                     self.assertEqual(counts["store_memory"], 3)
