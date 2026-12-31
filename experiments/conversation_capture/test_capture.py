@@ -59,3 +59,19 @@ class CaptureTests(unittest.TestCase):
             "combined_plain": "00110011",
         }.items():
             self.assertEqual(hits[arm], [(int(x), int(x)) for x in expected])
+
+    def test_worker_builds(self):
+        compile(check.worker(), "trial.py", "exec")
+
+    def test_bad_direction_rejects_entire_store(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tool = shutil.copy(check.HERE / "memory.py", tmp)
+            db = {"memories": {"m1": {}}, "edges": [], "inline": True}
+            file = Path(tmp) / "db.json"
+            file.write_text(json.dumps(db))
+            args = dict(action="store", content="fix", tags=[], type="Insight",
+                        importance=0.8, confidence=0.9, associations=[
+                            dict(target_id="m1", direction="incoming", type="LEADS_TO")])
+            result = subprocess.check_output([sys.executable, "-B", tool, json.dumps(args)])
+            self.assertIn("direction", json.loads(result)["error"])
+            self.assertEqual(json.loads(file.read_text()), db)

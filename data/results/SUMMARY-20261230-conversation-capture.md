@@ -1,6 +1,6 @@
 # Will an agent write and link memories during ordinary work?
 
-**Yes in this small trial.** The agents followed standing memory instructions while drafting release notes and internal handoffs. No user request asked them to save or associate anything. Both workflows captured the right facts and links across two fictional projects. Allowing a store request to include associations saved four write calls across the two histories. It did not improve handoff accuracy.
+**Yes in this small trial.** The agents followed standing memory instructions while drafting release notes and internal handoffs. No user request asked them to save or associate anything. Both workflows captured the right facts and links across two fictional projects. Allowing a store request to include associations saved four write calls across the two histories. The traces preserve tool behavior. The final answers were checked manually and were not retained, so we cannot independently score answer accuracy.
 
 ## What we tested
 
@@ -19,7 +19,6 @@ A preliminary pass omitted the permitted relation names. Two of four agents trie
 | Rejected plans linked | 2/2 | 2/2 |
 | Fixes linked from the original reports | 2/2 | 2/2 |
 | Corrected preferences with the prior rule retired | 2/2 | 2/2 |
-| Handoffs with the right team, reason, fix, preference and uncertainty | 2/2 | 2/2 |
 | Memories written and verified | 7 | 8 |
 | Separate association calls | 5 | 0 |
 | Recall calls including verification | 26 | 25 |
@@ -35,7 +34,7 @@ A separate VPS replay used the final active memories written by the agents. It o
 
 | Evidence within the limit | Separate workflow, links retained | Combined workflow, links retained | Separate records, no links | Combined records, no links |
 |---|---:|---:|---:|---:|
-| Full handoff | 0/2 | 0/2 | 0/2 | 0/2 |
+| Four handoff sources | 0/2 | 0/2 | 0/2 | 0/2 |
 | Who to page | 1/2 | 1/2 | 0/2 | 0/2 |
 | Fix | 2/2 | 1/2 | 2/2 | 2/2 |
 | Corrected preference | 2/2 | 2/2 | 2/2 | 2/2 |
@@ -50,9 +49,11 @@ Try an optional associations field for one new memory and existing targets. Pres
 
 ## Reproduction
 
-From the repository root, run the offline tests and verify the saved receipt. Passing an output directory instead of a receipt builds the synthetic worker and public fixture for the [lab procedure](../../experiments/lifecycle90/README.md).
+The offline check compares the saved script hash to the historical pin and recomputes the fixture hash. Generation also verifies the worker byte for byte. It uses [the shared source at cd1e0f6](https://github.com/verygoodplugins/automem-evals/tree/cd1e0f6/experiments) so later changes to other studies cannot silently change the worker.
+
+From the repository root, run the offline tests and verify the saved receipt. Use `--generate EMPTY_DIRECTORY` to build the synthetic worker and public fixture for the [lab procedure](../../experiments/lifecycle90/README.md).
 
 ```sh
 python3.12 -B -m unittest discover -s experiments/conversation_capture
-python3.12 -B experiments/conversation_capture/check.py experiments/conversation_capture/vps.json
+python3.12 -B experiments/conversation_capture/check.py --verify experiments/conversation_capture/vps.json
 ```

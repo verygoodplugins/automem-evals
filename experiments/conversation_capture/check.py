@@ -1,5 +1,6 @@
 """Audit the recorded actions, then build or verify a small active-state replay."""
 
+import argparse
 import hashlib
 import json
 import sys
@@ -147,13 +148,17 @@ def worker():
     return code
 
 
+# Historical worker built from writer_guidance and lifecycle90 at cd1e0f6.
+SCRIPT_SHA = "39fed81f70611c79fe7839bc66bea47e1d1c36fd6f961606436629b200232930"
+
+
 def check(path):
     data = json.loads(path.read_text())
     r = data["receipt"]
     f, required = fixture()
     assert r["state"] == "passed" and r["cleaned"] and not r["error"]
     assert r["sha"] == "8e825a9df23701c5cfdf587676b86afe43723c6d"
-    assert r["script_sha256"] == hashlib.sha256(worker().encode()).hexdigest()
+    assert r["script_sha256"] == SCRIPT_SHA
     assert r["fixture_sha256"] == hashlib.sha256(json.dumps(f).encode()).hexdigest()
     arms = data["metrics"]
     assert (
@@ -189,10 +194,21 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions required")
     audit()
-    out = Path(sys.argv[1])
-    if out.is_file():
-        check(out)
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--generate", type=Path)
+    mode.add_argument("--verify", type=Path)
+    args = parser.parse_args()
+    if args.verify:
+        check(args.verify)
     else:
+        script = worker().encode()
+        if hashlib.sha256(script).hexdigest() != SCRIPT_SHA:
+            parser.error("Restore writer_guidance and lifecycle90 from cd1e0f6")
+        out = args.generate
         out.mkdir(exist_ok=True)
-        (out / "trial.py").write_text(worker())
-        (out / "trial.json").write_text(json.dumps(fixture()[0]))
+        if any(out.iterdir()):
+            parser.error("Use an empty output directory")
+        for name, blob in [("trial.py", script), ("trial.json", json.dumps(fixture()[0]).encode())]:
+            with (out / name).open("xb") as file:
+                file.write(blob)

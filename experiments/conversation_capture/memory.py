@@ -66,6 +66,8 @@ def run():
                 d.get("supersede_relation", "INVALIDATED_BY"),
             )
         for a in d.get("associations", []):
+            if a.get("direction", "out") not in ("in", "out"):
+                raise ValueError("direction must be in or out")
             x, y = i, a["target_id"]
             edge(*((y, x) if a.get("direction") == "in" else (x, y)), a["type"])
         return {"stored": i, "links": [v for v in e if i in v[:2]]}
