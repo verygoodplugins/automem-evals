@@ -4,6 +4,12 @@
     {
       "created_at": null,
       "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20261231-three-way.md",
+      "title": "Did agents use inline associations during normal conversations?"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
       "path": "data/results/SUMMARY-20261230-conversation-capture.md",
       "title": "Will an agent write and link memories during ordinary work?"
     },
@@ -2547,7 +2553,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-12-31T18:41:14+00:00",
+  "generated_at": "2026-12-31T18:42:18+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3608,7 +3614,8 @@
       "EXP-CONSTRUCTION-20261230",
       "EXP-BLIND-WRITER-20261230",
       "EXP-WRITER-GUIDANCE-20261230",
-      "EXP-CONVERSATION-CAPTURE-20261230"
+      "EXP-CONVERSATION-CAPTURE-20261230",
+      "EXP-THREE-WAY-20261231"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3620,12 +3627,41 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 24,
+    "completed": 25,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20261231-three-way.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20261231-three-way.md",
+        "experiments/conversation_capture/three_way/protocol.md",
+        "experiments/conversation_capture/three_way/check.py",
+        "experiments/conversation_capture/three_way/traces.json"
+      ],
+      "branch": null,
+      "decision": "Keep global instructions unchanged. Test whether explicitly allowing store-time links in the four-step instructions changes adoption before crediting the feature with call savings.",
+      "hypothesis": "Explicit relationship guidance improves capture, and optional inline links reduce write calls without costing direct recall.",
+      "id": "EXP-THREE-WAY-20261231",
+      "notes": "18 fresh Codex sessions. Local merged API, MCP and FalkorDB using synthetic projects. VPS SSH timed out. No vectors or enrichment.",
+      "pr": null,
+      "related": [
+        "EXP-CONVERSATION-CAPTURE-20261230",
+        "EXP-WRITER-GUIDANCE-20261230"
+      ],
+      "result": "All six fresh handoffs were correct. Inline use was 0/4 eligible stores, with ten MCP writes per group. No decision linked to the service contact. Direct queries found all 12 contacts but workload queries missed all six under a five-result limit.",
+      "started": "2026-12-31",
+      "status": "completed",
+      "title": "Do agents adopt inline links across conversations?",
+      "updated": "2026-12-31",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [
