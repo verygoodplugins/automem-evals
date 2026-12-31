@@ -34,11 +34,11 @@ The [earlier simulator trial](SUMMARY-20261230-conversation-capture.md) explicit
 
 ## Evidence in a smaller context
 
-These are source-coverage checks on the final graphs. They are separate from the readers' answers. Each probe used at most five results, including the cost of inline text. We repacked at the smallest observed allowance across each matched triple, from 62 to 93 words. Using a flat 100-word ceiling gave the same hits.
+The handoff probe checks for a decision, contact, fix and preference in the final graph. Uncertainty is assessed only in the manual review of answers. They are separate from the readers' answers. Each probe used at most five results, including the cost of inline text. We repacked at the smallest observed allowance across each matched triple, from 62 to 93 words. Using a flat 100-word ceiling gave the same hits.
 
 | Complete evidence | Current rules | Guidance | Guidance + optional inline |
 |---|---:|---:|---:|
-| Full handoff | 0/2 | 0/2 | 0/2 |
+| Four handoff sources | 0/2 | 0/2 | 0/2 |
 | Team by workload | 0/2 | 0/2 | 0/2 |
 | Team by service name | 4/4 | 4/4 | 4/4 |
 | Fix | 2/2 | 2/2 | 1/2 |

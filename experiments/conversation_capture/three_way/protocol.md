@@ -4,7 +4,7 @@ Use the prior two fictional projects, five seeds each, and unmodified conversati
 
 Score each history for two assignments, two corresponding contact links, rejection of the old plan, bug-to-fix direction, retirement and replacement of the prior preference, unsupported commitments, verification and tool use. A handoff needs team, reason, fix, corrected preference and uncertainty. Inspect the graph and actual responses. Distinguish tool calls from HTTP requests. Compare guidance against baseline and inline against guidance. Avoid ranking by a single example.
 
-Use the same eight prior evidence questions plus direct service lookups. Keep at most five top-level results, count complete inline segments and use a common ceiling up to 100 words per question. Report this separately from unrestricted handoffs. If the VPS cannot be used, use local graph and keyword results and label the absence of vector search. A small savings in calls alone does not establish better recall or justify adding instructions.
+Use the same eight prior evidence questions plus direct service lookups. Keep at most five top-level results, count complete inline segments and use a common ceiling up to 100 words per question. The packed handoff probe checks four sources (decision, contact, fix and preference). Only the separate manual assessment of reader answers checks uncertainty. If the VPS cannot be used, use local graph and keyword results and label the absence of vector search. A small savings in calls alone does not establish better recall or justify adding instructions.
 
 ## Execution
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ARMS = {"baseline": "ad", "guidance": "be", "inline": "cf"}
-PROBES = ("handoff", "page", "fix", "preference", "primary", "secondary")
+PROBES = ("handoff_sources", "page", "fix", "preference", "primary", "secondary")
 
 
 def audit(lane, data):
@@ -70,7 +70,9 @@ def audit(lane, data):
                 assert args["content"] == mem[key]["content"]
                 if args.get("associations"):
                     assert lane in ARMS["inline"]
-                    totals["inline"] += 1
+                if lane in ARMS["inline"] and key in (decision, fix):
+                    totals["eligible"] += 1
+                    totals["inline"] += bool(args.get("associations"))
                 totals["verified"] += any(
                     n == "recall_memory" and key in r for n, _, r in calls[i + 1 :]
                 )
@@ -125,7 +127,11 @@ def report():
     for k, row in data.items():
         counts[k], required[k] = audit(k, row)
     for arm, pair in ARMS.items():
-        print(arm, dict(sum((counts[k] for k in pair), Counter())))
+        totals = sum((counts[k] for k in pair), Counter())
+        adoption = "unavailable"
+        if arm == "inline":
+            adoption = f'{totals["inline"]}/{totals["eligible"]}'
+        print(arm, dict(totals), "inline adoption", adoption)
     for group in ("abc", "def"):
         assert all(data[k]["questions"] == data[group[0]]["questions"] for k in group)
         for i, label in enumerate(PROBES):

@@ -20,6 +20,7 @@ class ThreeWayTests(unittest.TestCase):
                 self.assertEqual(counts["verified"], 3)
                 self.assertEqual(counts["store_memory"], 3)
                 self.assertEqual(counts["associate_memories"], 2)
+                self.assertEqual(counts["eligible"], 2 if lane in "cf" else 0)
                 self.assertEqual(counts["inline"], 0)
                 self.assertEqual(counts["http_writes"], 7)
                 self.assertEqual(counts["contacts"], 0)
