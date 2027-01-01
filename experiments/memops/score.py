@@ -187,9 +187,17 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def key_for(stem):
+    key = read(stem.with_suffix(".key.json"))
+    digest = hashlib.sha256(stem.with_suffix(".json").read_bytes()).hexdigest()
+    if not isinstance(key, dict) or key.get("fixture_sha256") != digest:
+        raise ValueError(f"Unbound or mismatched answer key for {stem.name}. Rebuild from the pin.")
+    return key["questions"]
+
+
 def validated(stem):
     data = read(stem.with_suffix(".result"))
-    key = read(stem.with_suffix(".key.json"))
+    key = key_for(stem)
     path = stem.with_suffix(".json")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == data["receipt"]["fixture_sha256"]
     fixture = read(path)

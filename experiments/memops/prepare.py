@@ -148,8 +148,10 @@ if __name__ == "__main__":
         "days": 50 if args.long else 3,
         "sweep": "signals" if args.signals else "proposed" if args.proposed else args.sweep,
     }
-    for ext, data in [(".json", fixture), (".key.json", key)]:
-        args.out.with_suffix(ext).write_text(json.dumps(data, ensure_ascii=False))
+    raw = json.dumps(fixture, ensure_ascii=False).encode()
+    args.out.with_suffix(".json").write_bytes(raw)
+    bound = {"fixture_sha256": hashlib.sha256(raw).hexdigest(), "questions": key}
+    args.out.with_suffix(".key.json").write_text(json.dumps(bound, ensure_ascii=False))
     print(
         "records",
         len(rows),

@@ -75,17 +75,26 @@ def run_job(stem, public_fixture):
                 )
     job = read(request)
     print(stem.name, job["id"], flush=True)
-    if not result.exists():
-        raw = subprocess.check_output([BENCH, "watch", job["id"]])
-        json.loads(raw)
-        with result.open("xb") as handle:
-            handle.write(raw)
-    receipt = read(result)["receipt"]
+    cached = result.exists()
+    raw = result.read_bytes() if cached else subprocess.check_output([BENCH, "watch", job["id"]])
+    receipt = json.loads(raw)["receipt"]
     for field in ("id", "sha", "fixture_sha256", "script_sha256"):
         if job[field] != receipt[field]:
             raise ValueError(f"Job mismatch for {stem.name} ({field})")
     if receipt["script_sha256"] != hashlib.sha256(WORKER.read_bytes()).hexdigest():
         raise ValueError("Worker changed. Use a fresh directory for this revision.")
+    if (
+        receipt["sha"] != REV
+        or receipt["fixture_sha256"] != hashlib.sha256(public_fixture).hexdigest()
+    ):
+        raise ValueError("Receipt does not match the reviewed revision and inputs")
+    if receipt["state"] != "passed" or not receipt["cleaned"]:
+        raise ValueError("Incomplete benchmark or cleanup")
+    if not cached:
+        with tempfile.TemporaryDirectory(dir=result.parent) as tmp:
+            candidate = Path(tmp) / "result"
+            candidate.write_bytes(raw)
+            candidate.replace(result)
 
 
 def table(reports):

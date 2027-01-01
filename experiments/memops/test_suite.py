@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import suite
-from score import compare, signal_stages
+from score import compare, key_for, signal_stages
 from worker import REV, isolate, prior_reads
 
 
@@ -106,6 +106,8 @@ class ReplayTest(unittest.TestCase):
         self.job = {
             "id": "a" * 16,
             "sha": REV,
+            "state": "passed",
+            "cleaned": True,
             "fixture_sha256": hashlib.sha256(b"{}").hexdigest(),
             "script_sha256": hashlib.sha256(suite.WORKER.read_bytes()).hexdigest(),
         }
@@ -145,3 +147,21 @@ class ReplayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             suite.run_job(self.stem, b"{}")
         submit.assert_not_called()
+
+    def test_key_from_another_fixture_fails(self):
+        self.stem.with_suffix(".json").write_bytes(b"{}")
+        self.stem.with_suffix(".key.json").write_text(
+            json.dumps({"fixture_sha256": self.job["fixture_sha256"], "questions": [1, 2]})
+        )
+        self.assertEqual(key_for(self.stem), [1, 2])
+        self.stem.with_suffix(".json").write_bytes(b'{"other":true}')
+        with self.assertRaises(ValueError):
+            key_for(self.stem)
+
+    @patch("suite.subprocess.check_output")
+    def test_reject_bad_download_before_caching(self, watch):
+        self.stem.with_suffix(".submit").write_text(json.dumps(self.job))
+        watch.return_value = json.dumps({"receipt": dict(self.job, id="wrong")}).encode()
+        with self.assertRaises(ValueError):
+            suite.run_job(self.stem, b"{}")
+        self.assertFalse(self.stem.with_suffix(".result").exists())

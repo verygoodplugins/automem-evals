@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from statistics import mean, median
 
-from score import read, validated
+from score import key_for, read, validated
 from worker import START
 
 LONG = ["long", "B01", "C10", "D05"]
@@ -19,11 +19,9 @@ LABELS = {
 
 
 def matched(folder, name, stage):
-    for suffix in [".json", ".key.json"]:
-        x, y = [read(folder / (n + suffix)) for n in (name, name + "25")]
-        if suffix == ".json":
-            assert x.pop("sweep") is True and y.pop("sweep") == "proposed"
-        assert x == y
+    x, y = [read(folder / (n + ".json")) for n in (name, name + "25")]
+    assert x.pop("sweep") is True and y.pop("sweep") == "proposed"
+    assert x == y and key_for(folder / name) == key_for(folder / (name + "25"))
     a, b = [read(folder / (n + ".result"))["metrics"] for n in (name, name + "25")]
     assert a["digest"] == b["digest"]
     assert a["stages"][stage]["runs"][0]["ranks"] == b["stages"][stage]["runs"][0]["ranks"]
@@ -64,7 +62,7 @@ def displacement(folder, names, index):
     promoted, displaced = [], []
     for name in names:
         fixture = read(folder / (name + ".json"))
-        cases = read(folder / (name + ".key.json"))
+        cases = key_for(folder / name)
         runs = read(folder / (name + ".result"))["metrics"]["stages"][1]["runs"]
         for q, a, b in zip(cases, runs[0]["ranks"], runs[index]["ranks"], strict=True):
             turns = fixture["groups"][q["group"]]["turns"]
@@ -107,7 +105,7 @@ def check_links(folder, stage):
         assert not x.pop("edges")
         y.pop("edges")
         assert x == y
-    assert read(folder / "state.key.json") == read(folder / "linked.key.json")
+    assert key_for(folder / "state") == key_for(folder / "linked")
     a, b = [read(folder / (n + ".result"))["metrics"] for n in ("state", "linked")]
     assert a["digest"] == b["digest"]
     assert a["retired"] == b["retired"] == 5 and a["edges"] == 0 and b["edges"] == 10
@@ -123,7 +121,7 @@ def split_results(folder, stage):
     paired = []
     for name in LONG:
         prefix = name + "25"
-        key = read(folder / (prefix + ".key.json"))
+        key = key_for(folder / prefix)
         groups = read(folder / (prefix + ".json"))["groups"]
         queries = [q for g in groups for q in g["queries"]]
         base, proposed, _ = read(folder / (prefix + ".result"))["metrics"]["stages"][stage]["runs"]
