@@ -4,6 +4,12 @@
     {
       "created_at": null,
       "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20270101-neutral-recall.md",
+      "title": "Should ordinary questions activate coding preferences?"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
       "path": "data/results/SUMMARY-20270101-memops-writers.md",
       "title": "Do agent-written links help MemOps retrieval?"
     },
@@ -2577,7 +2583,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2027-01-01T22:07:05+00:00",
+  "generated_at": "2027-01-01T22:34:31+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3643,7 +3649,8 @@
       "EXP-REVISED-ASSOCIATIONS-20261231",
       "EXP-EQUAL-SCORES-20270101",
       "EXP-MEMOPS-20270101",
-      "EXP-MEMOPS-WRITERS-20270101"
+      "EXP-MEMOPS-WRITERS-20270101",
+      "EXP-NEUTRAL-RECALL-20270101"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3655,12 +3662,40 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 29,
+    "completed": 30,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20270101-neutral-recall.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20270101-neutral-recall.md",
+        "data/results/neutral-recall-20270101/memops.csv",
+        "data/results/neutral-recall-20270101/synthetic.csv",
+        "data/results/neutral-recall-20270101/pairs.csv"
+      ],
+      "branch": null,
+      "decision": "Use explicit context for coding preferences. Retain hybrid scoring and test grounded links separately before enabling automatic writes.",
+      "hypothesis": "Requiring explicit coding context can recover ordinary-language evidence without displacing correct first results.",
+      "id": "EXP-NEUTRAL-RECALL-20270101",
+      "notes": "VPS with BGE and frozen classifications. Includes a 25-query contrast set and a separate 40-pair Creative Task pilot. No paid judge or new model API spend.",
+      "pr": null,
+      "related": [
+        "EXP-MEMOPS-WRITERS-20270101"
+      ],
+      "result": "Across 80 MemOps follow-ups, explicit context raised cited first results from 36 to 39, first-five citations from 104 to 110 and questions with evidence in ten from 74 to 79. All five explicit coding controls kept the same ten-result order.",
+      "started": "2027-01-01",
+      "status": "completed",
+      "title": "Should ordinary questions activate coding preferences?",
+      "updated": "2027-01-01",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [
