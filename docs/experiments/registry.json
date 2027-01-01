@@ -1,5 +1,34 @@
 [
   {
+    "id": "EXP-MEMOPS-20270101",
+    "title": "Does weighting stored relevance improve MemOps retrieval?",
+    "status": "completed",
+    "hypothesis": "After decay, giving the stored relevance score more weight should help AutoMem retrieve the turns cited by MemOps at a fixed result limit.",
+    "result": "Across 100 questions in 20 long histories, changing the weight from 0 to 0.25 reduced cited turns in the first five results from 156 to 110 out of 359. Thirteen questions lost all cited evidence in the first ten.",
+    "decision": "Keep SEARCH_WEIGHT_RELEVANCE at zero. In 80 held-out follow-ups the isolated link bonus raised first-five citations from 119 to 136. Check whether agent-written edges reproduce the gain.",
+    "started": "2027-01-01",
+    "updated": "2027-01-01",
+    "artifacts": [
+      "data/results/SUMMARY-20270101-memops.md",
+      "experiments/memops/README.md",
+      "experiments/memops/results.md",
+      "experiments/memops/prepare.py",
+      "experiments/memops/worker.py",
+      "experiments/memops/score.py",
+      "experiments/memops/report.py",
+      "experiments/memops/test_memops.py",
+      "experiments/memops/suite.py",
+      "experiments/memops/test_suite.py"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-LIFECYCLE90-20261230"
+    ],
+    "notes": "VPS retrieval only with local BGE and synthetic time. The follow-up used annotated relationships and a separate prior-access control. See evals #108 and #109 and core #300."
+  },
+  {
     "id": "EXP-EQUAL-SCORES-20270101",
     "title": "Grouped equal scores in the annual decay replay",
     "status": "completed",

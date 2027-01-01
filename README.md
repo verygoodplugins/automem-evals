@@ -4,6 +4,10 @@
 
 Use this repo for high-churn benchmark work such as ruleset experiments, seeded corpora, scenario authoring, cross-agent comparisons, and timestamped result artifacts. Use the main `automem` repo for official benchmark harnesses, published baselines, and any benchmark numbers referenced in docs, CI, or release notes.
 
+## MemOps retrieval
+
+Use the [MemOps suite](experiments/memops/README.md) to check whether recall preserves the turns a question depends on after decay. Pull requests run its offline tests. The VPS profiles cover a 25-question smoke test, a 100-question long-history comparison and an 80-question comparison of links and prior access. Each profile uses local embeddings without a paid judge.
+
 ## Local lifecycle pilot
 
 Start with the [team prompt](experiments/local_pilot/KICKOFF.md) and [three implementation priorities](experiments/local_pilot/README.md#three-implementation-priorities). A separate operator can follow the [infrastructure handoff](experiments/local_pilot/INFRASTRUCTURE.md) in parallel.
