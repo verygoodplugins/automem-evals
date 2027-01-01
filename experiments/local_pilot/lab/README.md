@@ -188,3 +188,33 @@ The last checkpoint precedes final verification. `elapsed_s` also covers that
 tail. The custom runner uses private container addresses, separate CPU limits
 and temporary in-memory storage. Use the profile to decide what to measure
 next. Only a complete fixed-dispatcher trial can qualify the nightly schedule.
+
+### Comparing equal-score updates
+
+Aging records can reach the same lower bound on relevance. For a paired
+experiment, generate two workers from the same checkout.
+
+```sh
+parent=$(mktemp -d)
+builder=experiments/local_pilot/lab/build_profile.py
+python3.12 -B "$builder" "$parent/control"
+python3.12 -B "$builder" --group-equal "$parent/grouped"
+cmp "$parent/control/fixture.json" "$parent/grouped/fixture.json"
+```
+
+Review and submit each separately using the procedure above. Wait for
+successful cleanup before submitting the other worker. Use the same runtime
+and fixture hashes, product revision, client versions and time limit.
+
+The control sends one payload operation per eligible point. The variant
+combines IDs only when the scores have identical floating-point representations
+inside one existing batch. It never rounds scores, crosses batch boundaries
+or skips unchanged points. This requires the single-writer fixture. No change
+is made to the server or the scheduled replay.
+
+Check the returned `group_equal` flag. Compare `calls.operations` for the
+number of payload operations, `calls.vector_write` for the number of requests
+and `calls.points` for their total coverage. Every group must receive a
+completed response. Both runs must verify all 728,649 score pairs and pass
+the same final checks. Compare elapsed time as well as vector-write time.
+The `scoring` category includes the cost of grouping.
