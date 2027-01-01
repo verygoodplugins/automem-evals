@@ -1,5 +1,27 @@
 [
   {
+    "id": "EXP-EQUAL-SCORES-20270101",
+    "title": "Grouped equal scores in the annual decay replay",
+    "status": "completed",
+    "hypothesis": "Older records that reach identical minimum scores can share a Qdrant payload operation without changing daily verification.",
+    "result": "Grouping equal scores reduced Qdrant payload operations from 728,649 to 296,128 and total time by 37.7% on the custom runner. Both runs verified all scores and rankings.",
+    "decision": "Keep the schedule unchanged. Check the gain on the original disk-backed stores before rollout.",
+    "started": "2027-01-01",
+    "updated": "2027-01-01",
+    "artifacts": [
+      "data/results/SUMMARY-20270101-equal-scores.md",
+      "experiments/local_pilot/lab/build_profile.py",
+      "experiments/local_pilot/lab/profile_worker.py"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-DECAY-BATCHING-20261227"
+    ],
+    "notes": "One synthetic pair on the custom runner. The fixed annual diagnostic measured the ungrouped path only."
+  },
+  {
     "id": "EXP-REVISED-ASSOCIATIONS-20261231",
     "title": "Do explicit instructions to link decisions to services help readers?",
     "status": "completed",
