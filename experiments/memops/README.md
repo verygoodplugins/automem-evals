@@ -8,20 +8,59 @@ This experiment asks whether turning up `SEARCH_WEIGHT_RELEVANCE` makes it easie
 
 A02 was the initial pilot. For each of B, C and D we took the first topic in filename order meeting the same checks before scoring. Each topic has five operations, 25 distinct questions within their records, complete mappings from quoted evidence to user turns and 50 conversations per long record. The four long samples contain 5,427 user turns. Short A02 has three conversations per record. These are selected examples from the pinned release.
 
-`prepare.py` checks the hash of the reviewed adapter from #109, verifies all 403 evidence files and reads the injected histories directly from the pinned Git object. It checks the quoted evidence locally. Each fixture contains the user turns and questions with uniform scope tags. The separate key holds the target IDs and rubric labels. Only the two A02 writer controls use annotated changes, reflections and link endpoints.
+`prepare.py` checks the hash of the reviewed adapter from #109, verifies all 403 evidence files and reads the injected histories directly from the pinned Git object. It checks the quoted evidence locally. Each fixture contains the user turns and questions with uniform scope tags. The separate key holds the target IDs and rubric labels. The writer controls and signals profile use annotated changes, reflections and link endpoints.
 
-## How to reproduce
+## One-time setup
 
 Use Python 3.10+ with assertions enabled in this directory. Keep fixtures and receipts outside the repository. In a fresh checkout, fetch the two pinned sources first.
 
 ```bash
 work=$(mktemp -d)
 up=312af65e2c7b6d1b70f062ffa8b4cde32aaf6f35
-git fetch origin agent/hub-developer/73df6aca
+git fetch origin refs/pull/109/head:refs/memops/adapter
 git init -q "$work/upstream"
 git -C "$work/upstream" fetch --depth 1 https://github.com/MemTensor/MemOps.git "$up"
 git -C "$work/upstream" checkout "$up" -- generated_result/2-evidence_conversation
+```
 
+## Run a profile
+
+The normal synthetic CI workflow runs the offline scorer, isolation and job-handling tests on each PR. Use `suite.py` to run the real service on the VPS when a change to recall or consolidation warrants it. The suite does not schedule jobs.
+
+| Profile | Scored questions | Purpose |
+|---|---:|---|
+| `smoke` | 25 | Check ingestion, embeddings and recall on short A02 histories |
+| `long` | 100 | Compare the default weight with 0.25 after decay and after 30 idle days |
+| `signals` | 80 | Hold out the first question per history for a prior read and separate age, link and access effects |
+
+After setup, choose an output directory outside the repo for each new run.
+
+```bash
+profile=long
+out=$(mktemp -d)
+python3 -B suite.py "$profile" "$work/upstream" "$out"
+```
+
+This builds local input files only. Review the public core revision in `worker.py`, the worker and the generated fixtures. Check the lab status and existing jobs before using the custom runner. When testing a different reviewed public commit, change the shared `REV` pin in `worker.py` and use a fresh directory.
+
+```bash
+"$HOME/.local/bin/automem-lab" status
+"$HOME/.local/bin/automem-bench" list
+python3 -B suite.py "$profile" "$work/upstream" "$out" --reviewed-public
+```
+
+The suite rebuilds the inputs from the pins, compares them byte for byte, and submits public fixtures one at a time. Each job ID is saved in `*.submit`. Repeating the command watches recorded jobs and reuses finished results. If a submission was interrupted before the ID was saved, check `automem-bench list` and reconcile that submission before retrying. To rescore a completed run locally, repeat the command with `--report` in place of `--reviewed-public`.
+
+For `signals`, all copies share the annotated validity changes, reflections and edges. The first question per history supplies the top five simulated reads. A control assigns the same number of reads to the closest timestamps outside the first ten. The key stays local. The worker changes the consolidation input for the simulation and leaves stored access times alone.
+
+`age` uses the stored score with no relationship bonus and no prior read. `stock` adds the real edges. `full` includes both edges and simulated reads. The other four modes subtract each memory's age-only score from its own trial score before ranking. That leaves only the extra credit from links, prior access, the control reads or both links and prior access. Age still affects how much credit survives the floor and cap. Ordinary search recency stays on in every mode.
+
+
+## Reproduce the original twelve jobs
+
+After the one-time setup, run the following from this directory.
+
+```bash
 python3 -B -m unittest
 python3 -B prepare.py "$work/upstream" "$work/short"
 python3 -B prepare.py "$work/upstream" "$work/adj" --sweep

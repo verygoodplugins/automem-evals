@@ -19,6 +19,53 @@ MODEL = "BAAI/bge-small-en-v1.5"
 START = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
 
 
+def prior_reads(groups, ranks):
+    """Use only the first question per history. Match placebo reads by timestamp."""
+    prior, placebo = set(), set()
+    offset = 0
+    for g, group in enumerate(groups):
+        trace = ranks[offset]
+        offset += len(group["queries"])
+        stamps = [dt.datetime.fromisoformat(t[0].replace("Z", "+00:00")) for t in group["turns"]]
+        candidates = set(range(len(stamps))) - set(trace)
+        for i in trace[:5]:
+            j = min(candidates, key=lambda x: (abs(stamps[x] - stamps[i]), x))
+            prior.add((g, i))
+            placebo.add((g, j))
+            candidates.remove(j)
+    assert len(prior) == len(placebo) == 25 and prior.isdisjoint(placebo)
+    return prior, placebo
+
+
+def isolate(engine, mode, ids, connected, prior, placebo, access_time):
+    """Apply a counterfactual only to the score input. Persist via the real decay pass."""
+    original = engine.calculate_relevance_score
+    reads = {"access": prior, "both": prior, "full": prior, "placebo": placebo}.get(mode, set())
+    links = mode in {"links", "both", "full", "stock"}
+    residual = mode in {"links", "access", "both", "placebo"}
+    affected = set()
+
+    def score(memory):
+        mid = memory["id"]
+        with patch.object(engine, "relationship_preservation", 0.0):
+            baseline = original(memory)
+        read = ids[mid] in reads
+        linked = links and mid in connected
+        trial = dict(memory, last_accessed=access_time) if read else memory
+        if links:
+            value = original(trial)
+        else:
+            with patch.object(engine, "relationship_preservation", 0.0):
+                value = original(trial)
+        assert value >= baseline and (read or linked or value == baseline)
+        if value > baseline:
+            affected.add(mid)
+        return value - baseline if residual else value
+
+    engine.calculate_relevance_score = score
+    return affected
+
+
 def run(cfg):
     assert __debug__ and os.environ["AUTOMEM_REVISION"] == REV
     os.environ.update(
@@ -198,12 +245,14 @@ def run(cfg):
         "stages": [],
     }
 
-    def stage(age, weights):
+    def stage(age, weights, mode=None):
         nonlocal instant
         instant = START + dt.timedelta(days=cfg["days"] + (age or 0))
         assert clock.utc_now() == instant.isoformat()
         if age is not None:
             engine = consolidation.MemoryConsolidator(g, q, collection_name="memops")
+            if mode:
+                affected = isolate(engine, mode, ids, connected, prior, placebo, access_time)
             stats = engine.consolidate(mode="decay", dry_run=False)
             assert stats["success"] and stats["steps"]["decay"]["processed"] == len(ids)
             print("PROGRESS decay", age, len(ids), flush=True)
@@ -220,7 +269,11 @@ def run(cfg):
                 )
         sv = [v or 0 for v in scores.values()]
         stage_data = {"age": age, "range": [min(sv), max(sv)], "runs": []}
-        if connected and age is not None:
+        if mode:
+            stage_data.update(mode=mode, increased=len(affected))
+            if age == 0:
+                assert bool(affected) == (mode != "age")
+        if connected and age is not None and not mode:
             stage_data["connected"] = [[*ids[mid], scores[mid]] for mid in sorted(connected)]
         for weight in weights:
             ranks, times, components, totals = [], [], [], []
@@ -267,7 +320,20 @@ def run(cfg):
         report["stages"].append(stage_data)
 
     stage(None, [0.0])
-    if cfg["sweep"]:
+    if cfg["sweep"] == "signals":
+        ranks = report["stages"][0]["runs"][0]["ranks"]
+        prior, placebo = prior_reads(cfg["groups"], ranks)
+        access_time = instant.isoformat()
+        report.update(prior=sorted(prior), placebo=sorted(placebo))
+        for age in [0, 30]:
+            for mode in ("age", "stock", "links", "access", "placebo", "both", "full"):
+                weights = [0.0, 0.25] if mode == "age" else [0.25]
+                if mode == "both":
+                    weights.insert(0, 0.05)
+                if mode == "full":
+                    weights.append(0.0)
+                stage(age, weights, mode)
+    elif cfg["sweep"]:
         for age in [0, 30]:
             stage(age, [0.0, 0.25, 0.0] if proposed else [0.0, 0.05, 0.1, 0.2, 0.35, 0.0])
     report["unexpected_embeddings"] = unexpected

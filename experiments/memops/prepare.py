@@ -115,24 +115,38 @@ if __name__ == "__main__":
     p.add_argument("--long", action="store_true")
     p.add_argument("--sweep", action="store_true")
     p.add_argument("--proposed", action="store_true", help="Repeat the 0.25 proposal against zero")
+    p.add_argument(
+        "--signals", action="store_true", help="Isolate links and prior access on long histories"
+    )
     args = p.parse_args()
+    if args.signals:
+        if args.arm != "raw" or args.proposed or args.sweep or not args.long:
+            p.error("--signals requires --long and chooses its own arm and weights")
+        args.arm = "linked"
+
     if not __debug__:
         p.error("assertions are required for fixture validation")
     if not args.long and args.topic != "A02":
         p.error("the short control uses A02")
     if args.proposed and (args.sweep or not args.long or args.arm != "raw"):
         p.error("--proposed is a separate sweep for long raw histories")
-    if args.arm != "raw" and not (args.long and args.topic == "A02"):
+    if args.arm != "raw" and not args.signals and not (args.long and args.topic == "A02"):
         p.error("state and linked controls use longitudinal A02")
     rows, key = load(args.upstream, args.topic, args.long, args.arm)
     total = sum(len(r["turns"]) for r in rows)
-    assert total == 2 * (args.arm != "raw") + (
+    if args.signals:
+        assert all(
+            next(q for q in key if q["group"] == i)["probe"] == "OperationTrace"
+            for i in range(len(rows))
+        )
+    extra = (2 if args.topic == "A02" else 1) if args.arm != "raw" else 0
+    assert total == extra + (
         {"A02": 1328, "B01": 1353, "C10": 1353, "D05": 1393}[args.topic] if args.long else 60
     )
     fixture = {
         "groups": rows,
         "days": 50 if args.long else 3,
-        "sweep": "proposed" if args.proposed else args.sweep,
+        "sweep": "signals" if args.signals else "proposed" if args.proposed else args.sweep,
     }
     for ext, data in [(".json", fixture), (".key.json", key)]:
         args.out.with_suffix(ext).write_text(json.dumps(data, ensure_ascii=False))
