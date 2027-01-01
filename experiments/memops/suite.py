@@ -46,12 +46,14 @@ def prepare(upstream, stem, profile, verify):
         return target.with_suffix(".json").read_bytes()
 
 
-def run_job(stem, public_fixture):
+def run_job(stem, public_fixture, *, offline=False):
     request = stem.with_suffix(".submit")
     result = stem.with_suffix(".result")
+    if offline and not (result.is_file() and request.is_file()):
+        raise ValueError(f"Offline scoring requires both the submission and result for {stem.name}")
     if result.exists() and not request.exists():
         raise ValueError(f"Missing submission ID for {result}")
-    if not request.exists():
+    if not offline and not request.exists():
         # Keep the marker even on transport failure. Check the lab before retrying.
         with tempfile.TemporaryDirectory() as tmp:
             upload = Path(tmp) / "public.json"
@@ -75,7 +77,7 @@ def run_job(stem, public_fixture):
                 )
     job = read(request)
     print(stem.name, job["id"], flush=True)
-    cached = result.exists()
+    cached = offline or result.exists()
     raw = result.read_bytes() if cached else subprocess.check_output([BENCH, "watch", job["id"]])
     receipt = json.loads(raw)["receipt"]
     for field in ("id", "sha", "fixture_sha256", "script_sha256"):
@@ -175,8 +177,7 @@ def main():
         return
     reports = []
     for stem in stems:
-        if args.reviewed_public:
-            run_job(stem, inputs[stem])
+        run_job(stem, inputs[stem], offline=args.report)
         reports.append(validated(stem))
     table(reports)
 

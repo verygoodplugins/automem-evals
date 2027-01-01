@@ -8,6 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import report
 import suite
 from score import compare, key_for, signal_stages
 from worker import REV, isolate, prior_reads
@@ -165,3 +166,32 @@ class ReplayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             suite.run_job(self.stem, b"{}")
         self.assertFalse(self.stem.with_suffix(".result").exists())
+
+    @patch("suite.subprocess.check_output")
+    @patch("suite.subprocess.run")
+    def test_offline_needs_the_original_job_and_worker(self, submit, watch):
+        with self.assertRaises(ValueError):
+            suite.run_job(self.stem, b"{}", offline=True)
+        other = dict(self.job, script_sha256="wrong")
+        self.stem.with_suffix(".submit").write_text(json.dumps(other))
+        self.stem.with_suffix(".result").write_text(json.dumps({"receipt": other}))
+        with self.assertRaisesRegex(ValueError, "Worker changed"):
+            suite.run_job(self.stem, b"{}", offline=True)
+        submit.assert_not_called()
+        watch.assert_not_called()
+
+    @patch("builtins.print")
+    def test_no_swaps_is_a_valid_result(self, output):
+        run = {"weight": 0.25, "ranks": [[1, 2]]}
+        with (
+            patch("report.key_for", return_value=[{"group": 0}]),
+            patch(
+                "report.read",
+                side_effect=[
+                    {"days": 50, "groups": [{"turns": []}]},
+                    {"metrics": {"stages": [{}, {"runs": [run, run]}]}},
+                ],
+            ),
+        ):
+            report.displacement(self.stem.parent, ["A02"], 1)
+        output.assert_called_once_with("0 swaps at weight 0.25.")

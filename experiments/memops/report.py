@@ -74,6 +74,9 @@ def displacement(folder, names, index):
             promoted.extend(age(i) for i in set(b[:5]) - set(a[:5]))
             displaced.extend(age(i) for i in set(a[:5]) - set(b[:5]))
     assert len(promoted) == len(displaced)
+    if not promoted:
+        print(f"0 swaps at weight {runs[index]['weight']}.")
+        return
     print(
         f"{len(promoted)} swaps at weight {runs[index]['weight']}. Median age of entering turns was {median(promoted):.1f} days, "
         f"compared with {median(displaced):.1f} days for displaced turns."

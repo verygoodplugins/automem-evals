@@ -2571,7 +2571,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2027-01-01T17:18:25+00:00",
+  "generated_at": "2027-01-01T20:20:49+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3667,13 +3667,15 @@
         "experiments/memops/worker.py",
         "experiments/memops/score.py",
         "experiments/memops/report.py",
-        "experiments/memops/test_memops.py"
+        "experiments/memops/test_memops.py",
+        "experiments/memops/suite.py",
+        "experiments/memops/test_suite.py"
       ],
       "branch": null,
-      "decision": "Keep SEARCH_WEIGHT_RELEVANCE at zero. Use long histories when checking changes to decay and recall.",
+      "decision": "Keep SEARCH_WEIGHT_RELEVANCE at zero. In 80 held-out follow-ups the isolated link bonus raised first-five citations from 119 to 136. Check whether agent-written edges reproduce the gain.",
       "hypothesis": "After decay, giving the stored relevance score more weight should help AutoMem retrieve the turns cited by MemOps at a fixed result limit.",
       "id": "EXP-MEMOPS-20270101",
-      "notes": "VPS retrieval diagnostic using local BGE embeddings and synthetic time. No answer model or judge. The smaller annotated association comparison is separate. See evals #108 and #109 and core #300.",
+      "notes": "VPS retrieval only with local BGE and synthetic time. The follow-up used annotated relationships and a separate prior-access control. See evals #108 and #109 and core #300.",
       "pr": null,
       "related": [
         "EXP-LIFECYCLE90-20261230"
