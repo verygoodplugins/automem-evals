@@ -1,5 +1,31 @@
 [
   {
+    "id": "EXP-LUNA-HOLDOUT-20270101",
+    "title": "Do better classifications and selective links improve recall on new histories?",
+    "status": "completed",
+    "hypothesis": "Luna without regex shortcuts and quote-checked links could improve evidence retrieval at the same ten-result limit.",
+    "result": "On 80 held-out MemOps follow-ups, Luna raised first-five citations from 99 to 109. The current policy reached 108 with confidence disabled. Both classifier rankings then matched. Selective links added one citation overall and displaced three good first results.",
+    "decision": "Keep inferred links experimental. Test the confidence weight across other data before changing classifier routing or ranking defaults.",
+    "started": "2027-01-01",
+    "updated": "2027-01-01",
+    "artifacts": [
+      "data/results/SUMMARY-20270101-luna-holdout.md",
+      "data/results/luna-holdout-20270101/classes.csv",
+      "data/results/luna-holdout-20270101/contrast.csv",
+      "data/results/luna-holdout-20270101/pairs.csv",
+      "data/results/luna-holdout-20270101/edges.csv",
+      "data/results/luna-holdout-20270101/probes.csv"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-NEUTRAL-RECALL-20270101",
+      "EXP-MEMOPS-WRITERS-20270101"
+    ],
+    "notes": "VPS with BGE, 20 new public histories, 480 candidate pairs, 61 verified quote pairs and a separate multilingual diagnostic. No paid judge."
+  },
+  {
     "id": "EXP-NEUTRAL-RECALL-20270101",
     "title": "Should ordinary questions activate coding preferences?",
     "status": "completed",
