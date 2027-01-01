@@ -149,6 +149,14 @@ class ReplayTest(unittest.TestCase):
             suite.run_job(self.stem, b"{}")
         submit.assert_not_called()
 
+    def test_report_rejects_mixed_core_revisions(self):
+        for name, revision in (("long", "a"), ("long25", "b")):
+            (self.stem.parent / (name + ".result")).write_text(
+                json.dumps({"receipt": {"sha": revision}})
+            )
+        with self.assertRaisesRegex(ValueError, "Mixed"):
+            report.check_revisions(self.stem.parent, ["long", "long25"])
+
     def test_key_from_another_fixture_fails(self):
         self.stem.with_suffix(".json").write_bytes(b"{}")
         self.stem.with_suffix(".key.json").write_text(

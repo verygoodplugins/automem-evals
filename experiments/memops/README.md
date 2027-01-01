@@ -31,6 +31,7 @@ The normal synthetic CI workflow runs the offline scorer, isolation and job-hand
 |---|---:|---|
 | `smoke` | 25 | Check ingestion, embeddings and recall on short A02 histories |
 | `long` | 100 | Compare the default weight with 0.25 after decay and after 30 idle days |
+| `writers` | 80 | Compare agent-written links with the bonus disabled and with shuffled links, using frozen Luna classifications |
 | `signals` | 80 | Hold out the first question per history for a prior read and separate age, link and access effects |
 
 After setup, choose an output directory outside the repo for each new run.
@@ -55,10 +56,21 @@ For `signals`, all copies share the annotated validity changes, reflections and 
 
 `age` uses the stored score with no relationship bonus and no prior read. `stock` adds the real edges. `full` includes both edges and simulated reads. The other four modes subtract each memory's age-only score from its own trial score before ranking. That leaves only the extra credit from links, prior access, the control reads or both links and prior access. Age still affects how much credit survives the floor and cap. Ordinary search recency stays on in every mode.
 
+## Replay the agent-written associations
+
+Use `profile=writers` with the commands above. This is the profile for testing classification and relationship preservation together. The other profiles still supply explicit types. The worker pins [core afb717f](https://github.com/verygoodplugins/automem/tree/afb717fbd43b7c55b13f9d0c10b14d0c0b314fcb) and checks that the effective classifier is `gpt-6-luna`. See the [experiment report](../../data/results/SUMMARY-20270101-memops-writers.md) for scores, controls and costs.
+
+The [frozen output](replay) contains only predicted types, confidence, the source of each classification and typed pairs of turn indices. Each file binds the original `signals` fixture and the generated `writers` fixture by SHA-256. Preparation removes every annotated edge and tracked endpoint. It keeps validity dates and five reflection texts so each graph sees the same histories. Classification and association writing run separately.
+
+- On the trusted client, AutoMem's rules classified turns with matching patterns. Remaining turns went to the Luna API using the core classifier prompt, the first 1,000 characters, no reasoning and at most 50 output tokens. The snapshot records the normalized results.
+- On the offline VPS, the classifier runs its rules again. At the provider boundary it checks the requested model, prompt, turn and settings before replaying each Luna prediction. The worker checks the final type and confidence in FalkorDB, the model call count and the absence of an API key. A repeat needs no paid calls.
+- Each writer reviewed one chronological history at a time with numbered texts. Writers saw no evaluation questions, citations, turn roles, labels or annotated links. They were asked to connect facts that support future recall, abstain on incidental overlap, choose a direction and type and mark explicit evidence as strong. The API writer was asked for up to 24 pairs per history. The Sol writer used an independent Codex session per history. These are two writing strategies with different budgets.
+- `luna` and `sol` keep the accepted pairs. `luna_cross` and `sol_cross` keep strong links across different simulated conversation days. `control` moves both ends of each Sol edge halfway around their original day, preserving the graph shape, link types and dates. Nearby turns can remain relevant.
+- The worker verifies every graph and runs decay at the end of the history and after 30 idle days. Each pass applies **only** the extra score a memory earned from connections. A zero-weight repeat must reproduce ranks and scores exactly. Local scoring checks that all graphs agree at weight zero for a given age and evaluates the same 80 follow-ups as `signals`. The 20 initial probes never supply access credit in this profile.
 
 ## Reproduce the original twelve jobs
 
-After the one-time setup, run the following from this directory.
+The commands below run the original design on the current pin. To use the historical core revision and worker together, use [the merged #134 checkout](https://github.com/verygoodplugins/automem-evals/tree/f4d2a0e765d69cad9ae9256990334f2c301de5ee/experiments/memops) and its instructions. Old receipts remain scorable with `report.py`.
 
 ```bash
 python3 -B -m unittest
@@ -81,7 +93,7 @@ Read the local lab README and check existing jobs first. Review the public core 
 bench="$HOME/.local/bin/automem-bench"
 "$HOME/.local/bin/automem-lab" status
 "$bench" list
-core=e8e556f56d9bf0df74f6a446cd594076a1027c9e
+core=afb717fbd43b7c55b13f9d0c10b14d0c0b314fcb
 name=short
 "$bench" submit "$core" worker.py --fixture "$work/$name.json" \
     --reviewed-public --seconds 1200 --notify > "$work/$name.submit"
@@ -95,7 +107,7 @@ Use the same submit, watch and score commands with the remaining fixture names f
 ## What stays fixed
 
 - The VPS runs the real Flask endpoints with isolated FalkorDB and Qdrant. Local FastEmbed uses `BAAI/bge-small-en-v1.5` with 384 dimensions. The worker batches document and query embeddings, rejects unexpected embedding calls and checks the vector count. Timings exclude query embedding and network transit.
-- Raw turns have importance 0.6, confidence 0.9 and type `Context`. IDs are deterministic. Each conversation advances the clock one day from January 1, 2026 UTC, and each turn one minute. Reads do not update access times. Ordinary search recency remains enabled.
+- Raw turns have importance 0.6. Outside `writers` they have confidence 0.9 and type `Context`. IDs are deterministic. Each conversation advances the clock one day from January 1, 2026 UTC, and each turn one minute. Reads do not update access times. Ordinary search recency remains enabled.
 - All questions use the adapter's current or history mode, exact conversation scope and `limit=10`. Rank one and five are prefixes of those responses. Only top-level source IDs count. Binary nDCG@10 gives earlier cited turns more credit and normalizes against the best ordering for each question.
 - Each job starts with an unweighted read before decay. Sweeps execute AutoMem's decay pass at the end of the history and again after 30 days of inactivity. The worker checks all processed records, both stores' scores and unchanged access times. This exercises the decay step alone.
 - The initial sweep varies the scoring constant in process. The proposal runs load `SEARCH_WEIGHT_RELEVANCE=0.25` before importing the application, with zero-weight controls on both sides. The worker checks the effective weight on each response. The report verifies control stability, identical inputs and embedding digests across paired jobs and the predicted score change for shared IDs within 0.000001.

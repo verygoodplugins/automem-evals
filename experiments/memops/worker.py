@@ -9,12 +9,16 @@ import os
 import statistics
 import time
 import uuid
+from collections import Counter, deque
 from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-REV = "e8e556f56d9bf0df74f6a446cd594076a1027c9e"
+LEGACY_REV = "e8e556f56d9bf0df74f6a446cd594076a1027c9e"
+REV = "afb717fbd43b7c55b13f9d0c10b14d0c0b314fcb"
+CLASSIFIER = "gpt-6-luna"
+WRITERS = ("luna", "sol", "luna_cross", "sol_cross", "control")
 MODEL = "BAAI/bge-small-en-v1.5"
 START = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
 
@@ -66,6 +70,35 @@ def isolate(engine, mode, ids, connected, prior, placebo, access_time):
     return affected
 
 
+def replay_classifier(classifier, groups):
+    """Supply only verified public text classifications. AutoMem still runs its rule pass."""
+    queue = deque(
+        (text[:1000], result)
+        for group in groups
+        for (_, text), result in zip(group["turns"], group["classes"], strict=True)
+        if result[2] == "luna"
+    )
+    total = len(queue)
+
+    def create(**kw):
+        assert kw["model"] == CLASSIFIER and kw["max_completion_tokens"] == 50
+        assert kw["extra_body"]["reasoning_effort"] == "none"
+        assert kw["response_format"] == {"type": "json_object"}
+        text, result = queue[0]
+        assert kw["messages"] == [
+            {"role": "system", "content": classifier.SYSTEM_PROMPT},
+            {"role": "user", "content": text},
+        ]
+        kind, confidence, _ = result
+        queue.popleft()
+        msg = SimpleNamespace(content=json.dumps({"type": kind, "confidence": confidence}))
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)])
+
+    stream = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    classifier._get_openai_client = lambda: stream
+    return queue, total
+
+
 def run(cfg):
     assert __debug__ and os.environ["AUTOMEM_REVISION"] == REV
     os.environ.update(
@@ -75,6 +108,7 @@ def run(cfg):
         FALKORDB_GRAPH="memops",
         QDRANT_COLLECTION="memops",
     )
+    writers = cfg["sweep"] == "writers"
     proposed = cfg["sweep"] == "proposed"
     if proposed:
         os.environ["SEARCH_WEIGHT_RELEVANCE"] = "0.25"
@@ -85,6 +119,10 @@ def run(cfg):
     from automem.utils import scoring
     from automem.utils import time as clock
 
+    if writers:
+        assert app.CLASSIFICATION_MODEL == app.memory_classifier._classification_model == CLASSIFIER
+        assert cfg["classifier"] == CLASSIFIER and not os.getenv("OPENAI_API_KEY")
+        queue, expected_calls = replay_classifier(app.memory_classifier, cfg["groups"])
     logging.disable(logging.INFO)
     provider = FastEmbedProvider(model_name=MODEL, dimension=384)
     assert provider.model_name == MODEL and provider.dimension() == 384
@@ -165,6 +203,8 @@ def run(cfg):
             for i, body in enumerate(batch, start):
                 if i in insights:
                     body.update(type="Insight", confidence=insights[i])
+                elif writers:
+                    del body["type"], body["confidence"]
             fixed = [
                 uuid.uuid5(uuid.NAMESPACE_URL, f"memops/{group}/{start + i}")
                 for i in range(len(batch))
@@ -235,7 +275,20 @@ def run(cfg):
         assert ids.keys() == scores.keys()
         return scores
 
+    if writers:
+        assert not queue and not edges
+        typed = g.query("MATCH (m:Memory) RETURN m.id,m.type,m.confidence").result_set
+        assert len(typed) == len(ids)
+        sources = Counter()
+        for mid, kind, confidence in typed:
+            group, i = ids[mid]
+            predicted, probability, source = cfg["groups"][group]["classes"][i]
+            assert predicted == kind and abs(confidence - probability) < 1e-6
+            sources[source] += 1
+        assert expected_calls == sources["luna"] > 0
     report = {
+        "classifier": CLASSIFIER if writers else None,
+        "type_sources": dict(sources) if writers else {"explicit": documents},
         "retired": len(retired),
         "edges": len(edges),
         "model": provider.model_name,
@@ -269,9 +322,14 @@ def run(cfg):
                 )
         sv = [v or 0 for v in scores.values()]
         stage_data = {"age": age, "range": [min(sv), max(sv)], "runs": []}
+        if writers and age is not None:
+            stage_data.update(writer=writer, edges=len(edges), endpoints=len(connected))
+            assert affected <= connected
+            if age == 0:
+                assert affected == connected
         if mode:
             stage_data.update(mode=mode, increased=len(affected))
-            if age == 0:
+            if age == 0 and not writers:
                 assert bool(affected) == (mode != "age")
         if connected and age is not None and not mode:
             stage_data["connected"] = [[*ids[mid], scores[mid]] for mid in sorted(connected)]
@@ -320,7 +378,49 @@ def run(cfg):
         report["stages"].append(stage_data)
 
     stage(None, [0.0])
-    if cfg["sweep"] == "signals":
+    if writers:
+        prior, placebo, access_time = set(), set(), None
+        reverse = {loc: mid for mid, loc in ids.items()}
+        for writer in WRITERS:
+            # This graph was checked empty on entry and belongs to this single disposable job.
+            if edges:
+                g.query("MATCH (:Memory)-[r]->(:Memory) DELETE r")
+                edges.clear()
+                connected.clear()
+            for group, record in enumerate(cfg["groups"]):
+                for a, b, kind in record["writers"][writer]:
+                    x, y = reverse[group, a], reverse[group, b]
+                    assert x != y and kind in {
+                        "RELATES_TO",
+                        "LEADS_TO",
+                        "EXEMPLIFIES",
+                        "PART_OF",
+                        "PREFERS_OVER",
+                        "REINFORCES",
+                        "CONTRADICTS",
+                        "DERIVED_FROM",
+                    }
+                    api(
+                        "/associate",
+                        method="POST",
+                        json={"memory1_id": x, "memory2_id": y, "type": kind, "strength": 1.0},
+                    )
+                    edges.add((x, y, kind))
+                    connected.update((x, y))
+            actual = g.query("MATCH (a:Memory)-[r]->(b:Memory) RETURN a.id,b.id,type(r)").result_set
+            assert (
+                len(actual) == len(edges) == sum(len(r["writers"][writer]) for r in cfg["groups"])
+            )
+            assert {tuple(row) for row in actual} == edges
+            print("PROGRESS graph", writer, len(edges), flush=True)
+            for age in [0, 30]:
+                stage(age, [0.0, 0.25, 0.0], "links")
+                a, b, c = report["stages"][-1]["runs"]
+                assert a["ranks"] == c["ranks"] and a["scores"] == c["scores"]
+                # The closing score/rank equality is checked on the VPS to bound result size.
+                report["stages"][-1]["runs"].pop()
+                report["stages"][-1]["repeat_verified"] = True
+    elif cfg["sweep"] == "signals":
         ranks = report["stages"][0]["runs"][0]["ranks"]
         prior, placebo = prior_reads(cfg["groups"], ranks)
         access_time = instant.isoformat()

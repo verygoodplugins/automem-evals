@@ -4,10 +4,24 @@ import argparse
 import hashlib
 import json
 import math
+from collections import Counter
 from pathlib import Path
 from statistics import mean
 
-from worker import MODEL, REV, prior_reads
+from worker import CLASSIFIER, LEGACY_REV, MODEL, REV, WRITERS, prior_reads
+
+# Original four writer receipts, before restricting the Luna assertion to writer jobs.
+ARCHIVED_WRITER = (
+    "afb717fbd43b7c55b13f9d0c10b14d0c0b314fcb",
+    "d64d57007f5e5fbd85ce603f1c968e0f1527a725980fa336f166d6fc9f31888c",
+)
+
+
+def worker_matches(receipt, *, archived=False):
+    live = hashlib.sha256(Path(__file__).with_name("worker.py").read_bytes()).hexdigest()
+    return receipt["script_sha256"] == live or (
+        archived and (receipt["sha"], receipt["script_sha256"]) == ARCHIVED_WRITER
+    )
 
 
 def metrics(rows, gold):
@@ -67,6 +81,45 @@ def compare(control, run, gold, replacements=None):
     }
 
 
+def followups(key):
+    # Histories do not all contain five questions.
+    trace = {next(i for i, k in enumerate(key) if k["group"] == g) for g in range(5)}
+    assert all(key[i]["probe"] == "OperationTrace" for i in trace)
+    return [i for i in range(len(key)) if i not in trace]
+
+
+def writer_stages(m, groups, key):
+    """Match each graph to its own control. Pool only identical controls at the same age."""
+    cold, *passes = m["stages"]
+    assert cold["age"] is None and len(passes) == 2 * len(WRITERS)
+    assert m["classifier"] == CLASSIFIER and m["edges"] == 0
+    assert m["retired"] == sum(len(g["invalid"]) for g in groups) == 5
+    assert m["type_sources"] == Counter(c[2] for g in groups for c in g["classes"])
+    assert m["type_sources"]["luna"] > 0
+    stages = [cold]
+    for index, age in enumerate((0, 30)):
+        runs = []
+        for writer, stage in zip(WRITERS, passes[index::2], strict=True):
+            assert (stage["writer"], stage["age"], stage["mode"]) == (writer, age, "links")
+            pairs = [g["writers"][writer] for g in groups]
+            assert stage["edges"] == sum(map(len, pairs))
+            assert stage["endpoints"] == sum(
+                len({x for a, b, _ in es for x in (a, b)}) for es in pairs
+            )
+            assert 0 <= stage["increased"] <= stage["endpoints"]
+            assert age or stage["increased"] == stage["endpoints"]
+            assert stage["repeat_verified"] is True
+            base, trial = stage["runs"]
+            assert (base["weight"], trial["weight"]) == (0, 0.25)
+            if not runs:
+                runs.append(dict(base, mode="off"))
+            assert base["ranks"] == runs[0]["ranks"] and base["scores"] == runs[0]["scores"]
+            runs.append(dict(trial, mode=writer))
+        assert cold["runs"][0]["ranks"] == runs[0]["ranks"]
+        stages.append({"age": age, "range": None, "runs": runs})
+    return stages, followups(key)
+
+
 def signal_stages(m, groups, key):
     """Collapse passes by age, checking access selection and holding out the trace queries."""
     cold, *passes = m["stages"]
@@ -77,9 +130,7 @@ def signal_stages(m, groups, key):
     prior, placebo = prior_reads(groups, ranks)
     for name, expected in (("prior", prior), ("placebo", placebo)):
         assert sorted(map(tuple, m[name])) == sorted(expected)
-    trace = {next(i for i, k in enumerate(key) if k["group"] == g) for g in range(5)}
-    assert all(key[i]["probe"] == "OperationTrace" for i in trace)
-    keep = [i for i in range(len(key)) if i not in trace]
+    keep = followups(key)
     stages = [cold]
     for age in (0, 30):
         runs = []
@@ -94,24 +145,26 @@ def signal_stages(m, groups, key):
     return stages, keep
 
 
-def score(data, key, groups=None):
+def score(data, key, groups=None, *, writers=False):
     if not __debug__:
         raise ValueError("assertions are required for result validation")
     r, m = data["receipt"], data["metrics"]
-    assert r["state"] == "passed" and r["cleaned"] and r["sha"] == REV
+    assert r["state"] == "passed" and r["cleaned"] and r["sha"] in {REV, LEGACY_REV}
     assert m["model"] == MODEL and m["unexpected_embeddings"] == 0
     assert len(key) == m["queries"] == 25
     assert len({(k["group"], k["pair"]) for k in key}) == len(key)
-    stages, keep = (
-        signal_stages(m, groups, key)
-        if groups is not None
-        else (m["stages"], list(range(len(key))))
-    )
+    if writers:
+        assert r["sha"] == REV
+        stages, keep = writer_stages(m, groups, key)
+    elif groups is not None:
+        stages, keep = signal_stages(m, groups, key)
+    else:
+        stages, keep = m["stages"], list(range(len(key)))
     assert [s["age"] for s in stages] in ([None], [None, 0, 30])
     gold = [set(key[i]["gold"]) for i in keep]
     assert all(gold)
     replacements = None
-    if groups is not None:
+    if groups is not None and not writers:
         queries = [(g, q) for g in groups for q in g["queries"]]
         replacements = [
             {
@@ -138,6 +191,8 @@ def score(data, key, groups=None):
         weights = [run["weight"] for run in stage["runs"]]
         if stage["age"] is None:
             assert weights == [0]
+        elif writers:
+            assert weights == [0] + [0.25] * len(WRITERS)
         elif groups is not None:
             assert weights == [0, 0.25, 0.25, 0.25, 0.25, 0.25, 0.05, 0.25, 0.25, 0]
             assert [r["mode"] for r in stage["runs"]] == [
@@ -154,7 +209,7 @@ def score(data, key, groups=None):
             ]
         else:
             assert weights in [[0, 0.05, 0.1, 0.2, 0.35, 0], [0, 0.25, 0]]
-        if stage["age"] is not None:
+        if stage["age"] is not None and not writers:
             repeat = stage["runs"][-1]
             assert repeat["weight"] == 0 and base["ranks"] == repeat["ranks"]
         summary = {"age": stage["age"], "range": stage["range"], "runs": []}
@@ -206,7 +261,11 @@ def validated(stem):
     assert all(q["limit"] == 10 for g in groups for q in g["queries"])
     assert data["metrics"]["stages"][0]["range"] == [0, 0]
     signals = fixture["sweep"] == "signals"
-    if not signals:
+    writers = fixture["sweep"] == "writers"
+    if writers:
+        assert fixture["classifier"] == CLASSIFIER
+        assert worker_matches(data["receipt"], archived=True)
+    if not (signals or writers):
         assert len(data["metrics"]["stages"]) == (3 if fixture["sweep"] else 1)
         for stage in data["metrics"]["stages"][1:]:
             assert (fixture["sweep"] == "proposed") == (stage["runs"][1]["weight"] == 0.25)
@@ -218,7 +277,7 @@ def validated(stem):
         for run in stage["runs"]:
             for g, row in zip(group_ids, run["ranks"], strict=True):
                 assert len(row) == 10 and all(0 <= i < len(groups[g]["turns"]) for i in row)
-    return score(data, key, groups if signals else None)
+    return score(data, key, groups if signals or writers else None, writers=writers)
 
 
 if __name__ == "__main__":
