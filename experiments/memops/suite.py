@@ -15,7 +15,12 @@ HERE = Path(__file__).resolve().parent
 WORKER = HERE / "worker.py"
 BENCH = Path.home() / ".local/bin/automem-bench"
 TOPICS = ("A02", "B01", "C10", "D05")
-PROFILES = {"smoke": [], "long": ["--long", "--proposed"], "signals": ["--long", "--signals"]}
+PROFILES = {
+    "smoke": [],
+    "long": ["--long", "--proposed"],
+    "signals": ["--long", "--signals"],
+    "writers": ["--long", "--writers"],
+}
 
 
 def prepare(upstream, stem, profile, verify):

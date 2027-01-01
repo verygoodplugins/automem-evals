@@ -118,7 +118,14 @@ if __name__ == "__main__":
     p.add_argument(
         "--signals", action="store_true", help="Isolate links and prior access on long histories"
     )
+    p.add_argument(
+        "--writers", action="store_true", help="Replay agent links and Luna classifications"
+    )
     args = p.parse_args()
+    if args.writers:
+        if args.signals:
+            p.error("choose either --writers or --signals")
+        args.signals = True
     if args.signals:
         if args.arm != "raw" or args.proposed or args.sweep or not args.long:
             p.error("--signals requires --long and chooses its own arm and weights")
@@ -148,6 +155,10 @@ if __name__ == "__main__":
         "days": 50 if args.long else 3,
         "sweep": "signals" if args.signals else "proposed" if args.proposed else args.sweep,
     }
+    if args.writers:
+        from writers import attach
+
+        attach(fixture, args.topic)
     raw = json.dumps(fixture, ensure_ascii=False).encode()
     args.out.with_suffix(".json").write_bytes(raw)
     bound = {"fixture_sha256": hashlib.sha256(raw).hexdigest(), "questions": key}

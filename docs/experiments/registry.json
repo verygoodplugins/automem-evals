@@ -1,5 +1,36 @@
 [
   {
+    "id": "EXP-MEMOPS-WRITERS-20270101",
+    "title": "Do agent-written links help MemOps retrieval?",
+    "status": "completed",
+    "hypothesis": "Connections written without access to the questions or source labels can preserve useful evidence at a fixed retrieval limit.",
+    "result": "Across 80 follow-ups with Luna classifications, the isolated Sol link bonus raised first-five citations from 104 to 121. Rotating the same links reached 109. Luna-written links reached 110 and displaced one correct first result. All variants missed the same six questions in ten results.",
+    "decision": "Keep the global relevance weight at zero. Check the automatic type bonus on natural-language lookups before adding new relationship types.",
+    "started": "2027-01-01",
+    "updated": "2027-01-01",
+    "artifacts": [
+      "data/results/SUMMARY-20270101-memops-writers.md",
+      "experiments/memops/README.md",
+      "experiments/memops/prepare.py",
+      "experiments/memops/writers.py",
+      "experiments/memops/worker.py",
+      "experiments/memops/score.py",
+      "experiments/memops/suite.py",
+      "experiments/memops/test_writers.py",
+      "experiments/memops/replay/A02.json",
+      "experiments/memops/replay/B01.json",
+      "experiments/memops/replay/C10.json",
+      "experiments/memops/replay/D05.json"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-MEMOPS-20270101"
+    ],
+    "notes": "VPS retrieval with BGE, 20 long public histories, replayed Luna classifications and two independent retrospective writers. No paid judge. Use the writers profile for repeat runs."
+  },
+  {
     "id": "EXP-MEMOPS-20270101",
     "title": "Does weighting stored relevance improve MemOps retrieval?",
     "status": "completed",
