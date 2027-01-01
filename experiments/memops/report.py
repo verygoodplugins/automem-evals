@@ -18,6 +18,12 @@ LABELS = {
 }
 
 
+def check_revisions(folder, names):
+    revisions = {read(folder / (n + ".result"))["receipt"]["sha"] for n in names}
+    if len(revisions) != 1:
+        raise ValueError("Mixed AutoMem revisions in one report")
+
+
 def matched(folder, name, stage):
     x, y = [read(folder / (n + ".json")) for n in (name, name + "25")]
     assert x.pop("sweep") is True and y.pop("sweep") == "proposed"
@@ -156,6 +162,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     folder = p.parse_args().folder
+    names = ["short", "adj", *LONG, "state", "linked", *(n + "25" for n in LONG)]
+    check_revisions(folder, names)
     print("# MemOps evidence retrieval on the VPS\n\n## Verified jobs\n")
     print(
         "All jobs passed and cleaned up. Matched scores count results shared with the zero-weight "
@@ -164,7 +172,7 @@ if __name__ == "__main__":
     )
     print("| Sample | Job | Writes | Queries | Worker seconds | Matched scores | Max error |")
     print("|---|---|---|---|---|---|---|")
-    for n in ["short", "adj", *LONG, "state", "linked", *(n + "25" for n in LONG)]:
+    for n in names:
         receipt(folder, n)
     pilot = validated(folder / "short")["stages"][0]["runs"][0]
     assert pilot["10"] == validated(folder / "adj")["stages"][0]["runs"][0]["10"]

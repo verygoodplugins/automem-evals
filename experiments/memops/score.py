@@ -10,6 +10,19 @@ from statistics import mean
 
 from worker import CLASSIFIER, LEGACY_REV, MODEL, REV, WRITERS, prior_reads
 
+# Original four writer receipts, before restricting the Luna assertion to writer jobs.
+ARCHIVED_WRITER = (
+    "afb717fbd43b7c55b13f9d0c10b14d0c0b314fcb",
+    "d64d57007f5e5fbd85ce603f1c968e0f1527a725980fa336f166d6fc9f31888c",
+)
+
+
+def worker_matches(receipt, *, archived=False):
+    live = hashlib.sha256(Path(__file__).with_name("worker.py").read_bytes()).hexdigest()
+    return receipt["script_sha256"] == live or (
+        archived and (receipt["sha"], receipt["script_sha256"]) == ARCHIVED_WRITER
+    )
+
 
 def metrics(rows, gold):
     match = [[x in support for x in found] for found, support in zip(rows, gold, strict=True)]
@@ -251,10 +264,7 @@ def validated(stem):
     writers = fixture["sweep"] == "writers"
     if writers:
         assert fixture["classifier"] == CLASSIFIER
-        assert (
-            data["receipt"]["script_sha256"]
-            == hashlib.sha256(Path(__file__).with_name("worker.py").read_bytes()).hexdigest()
-        )
+        assert worker_matches(data["receipt"], archived=True)
     if not (signals or writers):
         assert len(data["metrics"]["stages"]) == (3 if fixture["sweep"] else 1)
         for stage in data["metrics"]["stages"][1:]:

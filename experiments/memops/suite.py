@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from score import read, validated
+from score import read, validated, worker_matches
 from worker import REV
 
 HERE = Path(__file__).resolve().parent
@@ -88,7 +88,9 @@ def run_job(stem, public_fixture, *, offline=False):
     for field in ("id", "sha", "fixture_sha256", "script_sha256"):
         if job[field] != receipt[field]:
             raise ValueError(f"Job mismatch for {stem.name} ({field})")
-    if receipt["script_sha256"] != hashlib.sha256(WORKER.read_bytes()).hexdigest():
+    if not worker_matches(
+        receipt, archived=offline and json.loads(public_fixture).get("sweep") == "writers"
+    ):
         raise ValueError("Worker changed. Use a fresh directory for this revision.")
     if (
         receipt["sha"] != REV
@@ -184,6 +186,8 @@ def main():
     for stem in stems:
         run_job(stem, inputs[stem], offline=args.report)
         reports.append(validated(stem))
+    if len({r["script"] for r in reports}) != 1:
+        raise ValueError("Mixed workers in the same comparison")
     table(reports)
 
 

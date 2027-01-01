@@ -119,8 +119,8 @@ def run(cfg):
     from automem.utils import scoring
     from automem.utils import time as clock
 
-    assert app.CLASSIFICATION_MODEL == app.memory_classifier._classification_model == CLASSIFIER
     if writers:
+        assert app.CLASSIFICATION_MODEL == app.memory_classifier._classification_model == CLASSIFIER
         assert cfg["classifier"] == CLASSIFIER and not os.getenv("OPENAI_API_KEY")
         queue, expected_calls = replay_classifier(app.memory_classifier, cfg["groups"])
     logging.disable(logging.INFO)
@@ -287,7 +287,7 @@ def run(cfg):
             sources[source] += 1
         assert expected_calls == sources["luna"] > 0
     report = {
-        "classifier": CLASSIFIER,
+        "classifier": CLASSIFIER if writers else None,
         "type_sources": dict(sources) if writers else {"explicit": documents},
         "retired": len(retired),
         "edges": len(edges),
