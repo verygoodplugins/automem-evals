@@ -2,6 +2,7 @@
 
 from collections import Counter
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -64,8 +65,45 @@ class TimedVectors:
     def __getattr__(self, key):
         return getattr(self.client, key)
 
-    def batch_update_points(self, *args, **kwargs):
-        return self.profile.timed("vector_write", self.client.batch_update_points, *args, **kwargs)
+    def group_equal_scores(self, operations):
+        """Only for this single-writer fixture with one score update per point."""
+        self.profile.calls["grouped_batches"] += 1
+        groups = {}
+        seen = set()
+        for op in operations:
+            update = op.set_payload
+            if (not update.points or len(update.points) != 1
+                    or set(update.payload) != {"relevance_score"}
+                    or any(getattr(update, field, None) is not None
+                           for field in ("key", "filter", "shard_key"))):
+                raise ValueError("Expected one unfiltered score update")
+            point = update.points[0]
+            score = update.payload["relevance_score"]
+            if point in seen or type(score) is not float or not math.isfinite(score):
+                raise ValueError("Repeated point or invalid score")
+            seen.add(point)
+            # Exact binary equality. Do not round nearby scores to gain matches.
+            groups.setdefault(score.hex(), []).append(op)
+
+        result = []
+        for items in groups.values():
+            first = items[0]
+            if len(items) == 1:
+                result.append(first)
+                continue
+            targets = [item.set_payload.points[0] for item in items]
+            payload = first.set_payload
+            result.append(type(first)(set_payload=type(payload)(
+                points=targets, payload=payload.payload
+            )))
+        return result
+
+    def batch_update_points(self, collection, operations, **kwargs):
+        replies = self.profile.timed("vector_write", self.client.batch_update_points,
+                                     collection, operations, **kwargs)
+        self.profile.calls["operations"] += len(operations)
+        self.profile.calls["points"] += sum(len(op.set_payload.points) for op in operations)
+        return replies
 
 
 def execute(files, fixture):
@@ -118,8 +156,11 @@ def execute(files, fixture):
         annual.validate("annual", result)
         annual.require(profile.calls["cold"] == 1 and profile.calls["readback"] == 364
                        and profile.calls["graph_write"] == profile.calls["vector_write"] > 0
-                       and profile.pairs == result["verified"], "Missing timing samples")
+                       and profile.calls["grouped_batches"] in (0, profile.calls["vector_write"])
+                       and 0 < profile.calls["operations"] <= profile.calls["points"]
+                       and profile.calls["points"] == profile.pairs == result["verified"], "Missing timing samples")
         print("RESULT", json.dumps(dict(
             fixture=fixture, result=result, calls=profile.calls, snapshots=profile.snapshots,
+            group_equal=bool(profile.calls["grouped_batches"]),
             elapsed_s=elapsed, qdrant_client=version("qdrant-client"), falkordb=version("falkordb"),
         ), allow_nan=False))

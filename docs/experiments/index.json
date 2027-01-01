@@ -4,6 +4,12 @@
     {
       "created_at": null,
       "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20270101-equal-scores.md",
+      "title": "Can one Qdrant operation update several equal scores?"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
       "path": "data/results/SUMMARY-20261231-revised-associations.md",
       "title": "Does asking writers to link decisions to services help the next reader?"
     },
@@ -2559,7 +2565,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2026-12-31T18:43:10+00:00",
+  "generated_at": "2027-01-01T10:59:24+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3622,7 +3628,8 @@
       "EXP-WRITER-GUIDANCE-20261230",
       "EXP-CONVERSATION-CAPTURE-20261230",
       "EXP-THREE-WAY-20261231",
-      "EXP-REVISED-ASSOCIATIONS-20261231"
+      "EXP-REVISED-ASSOCIATIONS-20261231",
+      "EXP-EQUAL-SCORES-20270101"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3634,12 +3641,39 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 26,
+    "completed": 27,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20270101-equal-scores.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20270101-equal-scores.md",
+        "experiments/local_pilot/lab/build_profile.py",
+        "experiments/local_pilot/lab/profile_worker.py"
+      ],
+      "branch": null,
+      "decision": "Keep the schedule unchanged. Check the gain on the original disk-backed stores before rollout.",
+      "hypothesis": "Older records that reach identical minimum scores can share a Qdrant payload operation without changing daily verification.",
+      "id": "EXP-EQUAL-SCORES-20270101",
+      "notes": "One synthetic pair on the custom runner. The fixed annual diagnostic measured the ungrouped path only.",
+      "pr": null,
+      "related": [
+        "EXP-DECAY-BATCHING-20261227"
+      ],
+      "result": "Grouping equal scores reduced Qdrant payload operations from 728,649 to 296,128 and total time by 37.7% on the custom runner. Both runs verified all scores and rankings.",
+      "started": "2027-01-01",
+      "status": "completed",
+      "title": "Grouped equal scores in the annual decay replay",
+      "updated": "2027-01-01",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [
