@@ -14,3 +14,9 @@ An operator with the original local tables can add `--details /path/to/overnight
 - [Comparisons](comparison.csv) include full-suite results and the breakdown for BEAM 100K. `lc` means LoCoMo, `lm` means LongMemEval-S and `b1`, `b5` and `bm` are BEAM 100K, 500K and 1M. `proxy100` is a sum of proxy scores. Divide by the row count for a mean. See the [audit](audit.csv) for the number of ordered lists that changed at each cutoff and [latency](latency.csv) for in-process timings.
 - [Project cycles](cycle.csv), [live checks](checks.csv), [synthetic comparison](synthetic.md) and [tag check](context-case.txt) cover effects outside the conversation benchmarks. In the live checks, edge counts are directed and PATCH status codes are ordered by confidence, importance and content.
 - [Usage](usage.csv) separates actual model identifiers, token counts, local request timing and estimated charges in billionths of a dollar. Classification used its own sublimit.
+
+## Repeat the retrieval jobs
+
+The benchmark Mac retains the exact eight worker scripts and 77 sanitized fixtures under `~/.local/state/automem-evals/memops-vps/overnight/detailed/inputs`. This 309 MiB archive is local. A fresh clone alone cannot replay the jobs. Run `python3 verify.py --inputs "$archive"` with that directory to match all 146 receipts before rerunning anything.
+
+The eight confidence controls use `latest/<job>.json`. For paired runs use `queue/<job-without-dev-or-prior-prefix>.json`. The worker in the same folder and the full revision are listed in [jobs.csv](jobs.csv). Review the worker and fixture and follow the lab instructions for submitting an exact public revision. Compare a repeat against the corresponding saved fixture digest. Keep model scoring separate. The archive contains no paid client or model credentials.

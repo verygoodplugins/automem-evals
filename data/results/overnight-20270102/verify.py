@@ -35,8 +35,11 @@ def main():
     ids = {r["id"] for r in records}
     assert len(records) == len(jobs) == len(ids) == 146
     assert all(r["cleaned"] == "True" and r["fallback"] == "0" for r in records)
+    by_id = {r["id"]: r["job"] for r in records}
     for row in read("excluded"):
         assert row["cleaned"] == "True" and row["id"] not in ids and row["rerun"] in ids
+        expected_job = "projects2" if row["job"] == "projects" else row["job"]
+        assert by_id[row["rerun"]] == expected_job, row["job"]
     for name in jobs:
         if name.startswith("prior-"):
             pair = jobs[name], jobs["dev-" + name[6:]]
@@ -82,6 +85,22 @@ def main():
         if r["metric"] == "correct" and r["subset"] == "all"
     } == {"lc": 1773, "lm": 352}
     print(f"Verified {len(jobs)} job records and the aggregate tables.")
+
+
+def verify_inputs(root):
+    paths = set()
+    for row in read("jobs"):
+        job = row["job"]
+        folder = root / ("queue" if "-" in job else "latest")
+        fixture = job.split("-", 1)[-1] + ".json"
+        for name, key in [
+            (row["worker"], "script_sha256"),
+            (fixture, "fixture_sha256"),
+        ]:
+            path = folder / name
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == row[key], name
+            paths.add(path)
+    print(f"Verified {len(paths)} distinct local worker and input files.")
 
 
 def recount(root):
@@ -185,7 +204,14 @@ if __name__ == "__main__":
         type=Path,
         help="Directory containing the optional original question tables",
     )
+    cli.add_argument(
+        "--inputs",
+        type=Path,
+        help="Local archive of the submitted workers and fixtures",
+    )
     args = cli.parse_args()
     main()
+    if args.inputs:
+        verify_inputs(args.inputs)
     if args.details:
         recount(args.details)
