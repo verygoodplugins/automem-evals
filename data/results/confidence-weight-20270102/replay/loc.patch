@@ -1,0 +1,14 @@
+--- worker.py
++++ loc_worker.py
+@@ -210,0 +211,7 @@
++        if mode=="high":
++            unknown=[mid for mid,v in classes.items()if v[2]=="offline"]
++            assert len(unknown)==508
++            g.query("MATCH (m:Memory) WHERE m.id IN $ids SET m.confidence=0.98",{"ids":unknown})
++            q.set_payload(collection_name="memops",payload={"confidence":.98},points=unknown,wait=True)
++            for mid in unknown:
++                classes[mid]=[classes[mid][0],.98,"sensitivity"]
+@@ -237,0 +245,3 @@
++            if mode in ("flat","high"):
++                if pair[0.][0]==report["results"]["offline"]["runs"][n][1][0]:
++                    pair[0.][0]=None
