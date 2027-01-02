@@ -4,6 +4,12 @@
     {
       "created_at": null,
       "kind": "curated-summary",
+      "path": "data/results/SUMMARY-20270102-confidence-weight.md",
+      "title": "Should classification confidence change which memories rank first?"
+    },
+    {
+      "created_at": null,
+      "kind": "curated-summary",
       "path": "data/results/SUMMARY-20270101-luna-holdout.md",
       "title": "Do better classifications and selective links improve recall on new histories?"
     },
@@ -2589,7 +2595,7 @@
     }
   ],
   "data_root": "/Users/jgarturo/Projects/OpenAI/automem-evals",
-  "generated_at": "2027-01-01T23:06:31+00:00",
+  "generated_at": "2027-01-02T00:01:49+00:00",
   "orphan_artifacts": [
     {
       "created_at": "2026-05-01T12:21:06",
@@ -3657,7 +3663,8 @@
       "EXP-MEMOPS-20270101",
       "EXP-MEMOPS-WRITERS-20270101",
       "EXP-NEUTRAL-RECALL-20270101",
-      "EXP-LUNA-HOLDOUT-20270101"
+      "EXP-LUNA-HOLDOUT-20270101",
+      "EXP-CONFIDENCE-WEIGHT-20270102"
     ],
     "retained_sections": [
       "other threads and artifacts",
@@ -3669,12 +3676,41 @@
   },
   "status_counts": {
     "adopted": 10,
-    "completed": 31,
+    "completed": 32,
     "in-progress": 3,
     "parked": 4,
     "superseded": 2
   },
   "threads": [
+    {
+      "artifact_count": 1,
+      "artifact_samples": [
+        "data/results/SUMMARY-20270102-confidence-weight.md"
+      ],
+      "artifacts": [
+        "data/results/SUMMARY-20270102-confidence-weight.md",
+        "data/results/confidence-weight-20270102/by-scope.csv",
+        "data/results/confidence-weight-20270102/changes.csv",
+        "data/results/confidence-weight-20270102/jobs.csv"
+      ],
+      "branch": null,
+      "decision": "Keep the product default for now. Separate inferred type confidence from explicit user confidence before considering a global change.",
+      "hypothesis": "Removing confidence from ranking could improve first hits and complete evidence without expanding the result budget.",
+      "id": "EXP-CONFIDENCE-WEIGHT-20270102",
+      "notes": "VPS after core #384. Paired retrieval with offline classification, uniform controls and one high fallback sensitivity test. No paid judge or new Luna predictions.",
+      "pr": null,
+      "related": [
+        "EXP-LUNA-HOLDOUT-20270101",
+        "EXP-LIFECYCLE90-20261230"
+      ],
+      "result": "At zero weight, first hits rose from 180 to 197 on 340 lifecycle queries with mixed confidence and from 439 to 449 on 833 offline LoCoMo probes. LongMemEval-S first hits went from 43 to 44 of 60. Some previously correct results fell, and gains in complete lifecycle evidence were confined to development projects.",
+      "started": "2027-01-02",
+      "status": "completed",
+      "title": "Should classification confidence change which memories rank first?",
+      "updated": "2027-01-02",
+      "worktree": null,
+      "worktree_status": null
+    },
     {
       "artifact_count": 1,
       "artifact_samples": [
