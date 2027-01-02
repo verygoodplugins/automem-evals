@@ -1,0 +1,5 @@
+# Audited job metadata, exposure counts and paired group totals only.
+!/comparison.csv
+!/receipts.csv
+!/timing.csv
+!/usage.csv
