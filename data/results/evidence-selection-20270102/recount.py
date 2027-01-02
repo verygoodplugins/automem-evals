@@ -12,6 +12,7 @@ def summarize(rows):
     assert len(rows) == len({r["id"] for r in rows}) == 500
     for r in rows:
         assert r["gated"] == int(float(r["margin"]) >= 0.025)
+        assert 0 < r["short_tokens"] <= r["full_tokens"]
         assert 0 < r["excerpt_tokens"] <= r["full_tokens"]
         assert 0 < r["excerpt_chars"] <= r["full_chars"]
         assert 0 <= r["cut"] <= r["no_extra_cut"] <= r["in10"] <= r["marked"]

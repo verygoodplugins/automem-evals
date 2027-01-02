@@ -29,7 +29,7 @@ Each comparison is paired against the original ten. A gain means a failed answer
 | Assistant statements | 56 | 55 | 55 | 55 | 0 / 0 |
 | Preferences | 30 | 13 | 16 | 14 | 1 / 0 |
 
-All eight selective losses had a cited session ranked first. Six required combining sessions and two involved time. Across all 395 answerable questions with a first-place citation, the selective version gained eight and lost eight. A correct first result is a different test from a single-session question. The selective version also preserved 29 of 30 correct abstentions.
+All eight selective losses had a cited session ranked first. Six required combining sessions and two involved time. Across all 395 answerable questions with a first-place citation, the selective version gained eight and lost eight. A correct first result is a different test from a single-session question. Of 30 questions requiring abstention, the selective version preserved all 29 previously correct answers. Neither version passed the remaining question.
 
 ## How we chose the excerpts
 
