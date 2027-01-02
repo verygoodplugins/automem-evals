@@ -1,0 +1,10 @@
+model,label,calls,prompt_tokens,cached_tokens,cache_writes,completion_tokens,median_ms,incomplete,estimated_nusd,conservative_nusd
+gpt-5.4-mini-2026-03-17,locomo-judge,445,906180,0,0,36539,1181.54,0,844060500,844060500
+gpt-5.4-mini-2026-03-17,longmemeval-judge,1209,251139,0,0,59879,936.78,0,457809750,457809750
+gpt-5.4-mini-2026-03-17,reflection-grade,92,75896,0,0,6263,1079.07,0,85105500,85105500
+gpt-5.4-mini-2026-03-17,reflection-grade-repair,5,4377,0,0,361,1065.58,0,4907250,4907250
+gpt-6-luna,longmemeval-reader,1420,20835221,0,20815576,82773,1157.26,0,2645298000,2645789125
+gpt-6-luna,reflection-grade,92,75896,0,6484,6092,1164.66,0,10797700,12533000
+gpt-6-luna,reflection-grade-repair,1,634,0,0,68,1087.4,0,97400,113250
+gpt-6-luna,reflection-reader,92,46036,0,0,9667,1483.51,0,9437100,10588000
+gpt-6-luna,public-classifier,946,275867,0,0,16148,821.1,0,35660700,42557375

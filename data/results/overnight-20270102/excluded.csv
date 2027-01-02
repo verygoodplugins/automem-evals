@@ -1,0 +1,6 @@
+job,id,cleaned,reason,rerun
+projects,f4a707c227fa6c9b,True,shadowed local variable,f2f59d6f5da30a6a
+dev-lm09,1dc12624dd8982e3,True,Qdrant disconnected during batch write,21916c4bc7d9df14
+dev-lm14,0acf1e919cc0f01e,True,Qdrant disconnected during batch write,da5685cfdf87b9bd
+dev-lm16,ead506b2265f0361,True,Qdrant disconnected during batch write,97e72708b58482d1
+prior-mpA02,18a178dffef3471f,True,worker expected only one caller score,5a76e72b2fc4a390
