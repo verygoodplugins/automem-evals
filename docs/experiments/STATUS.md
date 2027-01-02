@@ -2,7 +2,7 @@
 
 Historical AMB snapshot: LoCoMo, PersonaMem, BEAM-100K values retained from the index generated 2026-06-22T20:26:29+00:00 because the raw archives are unavailable. These are historical values, not fresh AMB results. Source: origin/main@35fa73d, docs/experiments/index.json; full source commit/hash recorded per retained row in index.json.
 
-Generated: `2027-01-02T00:01:49+00:00`
+Generated: `2027-01-02T01:15:32+00:00`
 
 Refresh with `python3 data/results/postmerge-20261022/refresh_dashboard.py`.
 Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
@@ -18,6 +18,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 - `EXP-GRAPH-VALUE-20261111` **Controlled graph expansion and scope diagnostic** - `in-progress`; Graph expansion can improve linked-fact retrieval within a fixed context budget without returning foreign, stale, or excessive evidence. Decision: Complete isolated no-judge mini/full benchmarks and record comparisons; independently review scope and limit PRs. Do not infer agent success or general graph value from the combined synthetic replay. Artifacts: 1. Updated: `2026-11-13`.
 - `EXP-EVOMEMBENCH` **EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan** - `in-progress`; A tag-isolated AutoMem recall/store backend can be wired into the EvoMemBench CrossEp-Know driver without editing the unlicensed upstream tree; supersession (t_invalid, INVALIDATED_BY) can only be credited on the separate InEp-Know FactConsolidation suite. Decision: Track in issue #90 at medium-low priority: runners/evomembench/ adapter plus a 17-episode CrossEp-Know wiring smoke on a local AutoMem endpoint after an owner-approved cap and a spend-guard path. No vendoring of upstream code or data. InEp-Know FactConsolidation adapter is a separate follow-up. Artifacts: 1. Updated: `2026-11-10`.
 - `EXP-MEME` **MEME multi-entity and evolving memory: Cascade/Absence/Deletion adapter plan** - `in-progress`; Typed AutoMem edges plus t_invalid supersession may deliver the change event or a propagated value in a single retrieval, closing Cascade/Absence/Deletion without Opus-class write-time cost. Decision: Track adapter work in the MEME issue (pending filing); no paid run until the spend guard supports the paper's models or a non-comparable column is chosen, and the owner approves a cap. Publish per-task accuracy with answerer/judge/cost disclosure only after actual AutoMem runs. Artifacts: 1. Updated: `2026-11-04`.
+- `EXP-LUNA-CONFIDENCE-20270102` **Does confidence help when the classifier actually uses Luna?** - `completed`; Keeping only caller-supplied confidence could preserve deliberate signals while avoiding incidental ranking bonuses from classification. Decision: Keep the current default. Test answer quality on reflection questions before rewarding summaries or removing classification confidence globally. Artifacts: 1. Updated: `2027-01-02`.
 - `EXP-CONFIDENCE-WEIGHT-20270102` **Should classification confidence change which memories rank first?** - `completed`; Removing confidence from ranking could improve first hits and complete evidence without expanding the result budget. Decision: Keep the product default for now. Separate inferred type confidence from explicit user confidence before considering a global change. Artifacts: 1. Updated: `2027-01-02`.
 - `EXP-LUNA-HOLDOUT-20270101` **Do better classifications and selective links improve recall on new histories?** - `completed`; Luna without regex shortcuts and quote-checked links could improve evidence retrieval at the same ten-result limit. Decision: Keep inferred links experimental. Test the confidence weight across other data before changing classifier routing or ranking defaults. Artifacts: 1. Updated: `2027-01-01`.
 - `EXP-NEUTRAL-RECALL-20270101` **Should ordinary questions activate coding preferences?** - `completed`; Requiring explicit coding context can recover ordinary-language evidence without displacing correct first results. Decision: Use explicit context for coding preferences. Retain hybrid scoring and test grounded links separately before enabling automatic writes. Artifacts: 1. Updated: `2027-01-01`.
@@ -65,6 +66,7 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ```mermaid
 flowchart LR
+  EXP_LUNA_CONFIDENCE_20270102["EXP-LUNA-CONFIDENCE-20270102: Does confidence help when the classifier actually uses Luna?"]
   EXP_CONFIDENCE_WEIGHT_20270102["EXP-CONFIDENCE-WEIGHT-20270102: Should classification confidence change which memories rank first?"]
   EXP_LUNA_HOLDOUT_20270101["EXP-LUNA-HOLDOUT-20270101: Do better classifications and selective links improve recall on new histories?"]
   EXP_NEUTRAL_RECALL_20270101["EXP-NEUTRAL-RECALL-20270101: Should ordinary questions activate coding preferences?"]
@@ -116,6 +118,9 @@ flowchart LR
   EXP_WRIT["EXP-WRIT: WRIT adapter diagnostics"]
   EXP_MATURATION["EXP-MATURATION: Memory maturation evaluation concept"]
   EXP_ORPHAN_FAMA_MEMORA_RELCHAIN["EXP-ORPHAN-FAMA-MEMORA-RELCHAIN: Undocumented FAMA, Memora, and relation-chain result clusters"]
+  EXP_LUNA_CONFIDENCE_20270102 --> EXP_CONFIDENCE_WEIGHT_20270102
+  EXP_LUNA_CONFIDENCE_20270102 --> EXP_LUNA_HOLDOUT_20270101
+  EXP_LUNA_CONFIDENCE_20270102 --> EXP_MEMOPS_WRITERS_20270101
   EXP_CONFIDENCE_WEIGHT_20270102 --> EXP_LUNA_HOLDOUT_20270101
   EXP_CONFIDENCE_WEIGHT_20270102 --> EXP_LIFECYCLE90_20261230
   EXP_LUNA_HOLDOUT_20270101 --> EXP_NEUTRAL_RECALL_20270101
