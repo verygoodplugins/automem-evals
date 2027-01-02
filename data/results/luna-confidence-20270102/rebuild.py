@@ -46,12 +46,12 @@ def inputs(upstream, row, predictions):
 
 
 def main(upstream, target):
-    target.mkdir()
     predictions = {
         (r["topic"], int(r["history"]), int(r["turn"])): [
             r["current_type"], float(r["current_confidence"]), r["source"]
         ] for r in historical_rows("classes")
     }
+    target.mkdir()
     with (HERE / "jobs.csv").open(encoding="utf-8") as f:
         jobs = list(csv.DictReader(f))
     for job in jobs:

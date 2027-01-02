@@ -29,9 +29,9 @@ data/transcripts/*.jsonl
 # See data/results/README.md. Only reviewed aggregates and run metadata
 # get exact path exceptions. A force-add is caught by the offline suite.
 data/results/**/*.[cC][sS][vV]
-data/results/**/*.csv.gz
-data/results/**/*.tsv
-data/results/**/*.parquet
+data/results/**/*.[cC][sS][vV].[gG][zZ]
+data/results/**/*.[tT][sS][vV]
+data/results/**/*.[pP][aA][rR][qQ][uU][eE][tT]
 # Historic baseline audit referenced in docs/session_20261022_postmerge_baseline.md.
 !data/results/postmerge-20261022/paired-verdicts.tsv
 !data/results/confidence-weight-20270102/by-scope.csv

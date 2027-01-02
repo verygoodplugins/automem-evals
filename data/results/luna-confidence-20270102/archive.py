@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import io
+import os
 import subprocess
 from pathlib import Path
 
@@ -25,11 +26,16 @@ def historical_rows(table):
     spec = f"{SNAPSHOT}:data/results/{path}"
     try:
         raw = subprocess.check_output(
-            ["git", "show", spec], cwd=RESULTS, stderr=subprocess.PIPE
+            ["git", "show", spec],
+            cwd=RESULTS,
+            stderr=subprocess.PIPE,
+            # Also block transports on older Git versions that ignore the lazy-fetch switch.
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""},
         )
     except subprocess.CalledProcessError as exc:
         raise RuntimeError(
-            f"Missing replay snapshot. Fetch the pinned commit with git fetch origin {SNAPSHOT}"
+            f"Cannot read the local replay snapshot. For a shallow clone run git fetch origin {SNAPSHOT}. "
+            f"For a partial clone prefetch this table with git show {spec} > /dev/null."
         ) from exc
     if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError(f"{path} differs from the original replay table")

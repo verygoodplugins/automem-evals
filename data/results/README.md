@@ -15,4 +15,12 @@ The [ignore rules](../../.gitignore) exclude generated result tables at every de
 
 ## Historic comparisons
 
-[The snapshot after #138](https://github.com/verygoodplugins/automem-evals/tree/2116820a7980da35c15c44fadeb9dcac7a1f459c/data/results) preserves the ten detailed tables from #136–138. The Luna confidence replay reads two of those tables by commit and digest. A full checkout includes them in history. Shallow checkouts can fetch that commit once with `git fetch origin 2116820a7980da35c15c44fadeb9dcac7a1f459c`. The replay makes no network requests. Future runs should keep generated rows outside Git from the outset.
+[The snapshot after #138](https://github.com/verygoodplugins/automem-evals/tree/2116820a7980da35c15c44fadeb9dcac7a1f459c/data/results) preserves the ten detailed tables from #136–138. The Luna confidence replay reads two of those tables by commit and digest. A full checkout includes them in history. Shallow checkouts can fetch that commit once with `git fetch origin 2116820a7980da35c15c44fadeb9dcac7a1f459c`. In a partial clone, prefetch both blobs by running the commands below while online. The archive loader disables network access.
+
+```bash
+snapshot=2116820a7980da35c15c44fadeb9dcac7a1f459c
+git show "$snapshot:data/results/luna-holdout-20270101/classes.csv" > /dev/null
+git show "$snapshot:data/results/luna-confidence-20270102/questions.csv" > /dev/null
+```
+
+Future runs should keep generated rows outside Git from the outset.

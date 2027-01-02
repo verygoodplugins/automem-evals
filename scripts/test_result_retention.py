@@ -38,7 +38,11 @@ class ResultRetention(unittest.TestCase):
             repo = Path(tmp)
             git(repo, "init", "-q")
             shutil.copyfile(ROOT / ".gitignore", repo / ".gitignore")
+            git(repo, "config", "core.ignorecase", "false")
             raw = [
+                "data/results/future/run/turns.CSV.gz",
+                "data/results/future/run/cases.TSV",
+                "data/results/future/run/labels.PARQUET",
                 "data/results/questions.csv",
                 "data/results/future/run/turns.csv",
                 "data/results/future/jobs.csv",
