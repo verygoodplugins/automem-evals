@@ -2,7 +2,7 @@
 
 Historical AMB snapshot: LoCoMo, PersonaMem, BEAM-100K values retained from the index generated 2026-06-22T20:26:29+00:00 because the raw archives are unavailable. These are historical values, not fresh AMB results. Source: origin/main@35fa73d, docs/experiments/index.json; full source commit/hash recorded per retained row in index.json.
 
-Generated: `2027-01-01T22:07:05+00:00`
+Generated: `2027-01-01T23:06:31+00:00`
 
 Refresh with `python3 data/results/postmerge-20261022/refresh_dashboard.py`.
 Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
@@ -18,6 +18,8 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 - `EXP-GRAPH-VALUE-20261111` **Controlled graph expansion and scope diagnostic** - `in-progress`; Graph expansion can improve linked-fact retrieval within a fixed context budget without returning foreign, stale, or excessive evidence. Decision: Complete isolated no-judge mini/full benchmarks and record comparisons; independently review scope and limit PRs. Do not infer agent success or general graph value from the combined synthetic replay. Artifacts: 1. Updated: `2026-11-13`.
 - `EXP-EVOMEMBENCH` **EvoMemBench self-evolving memory: adapter feasibility and CrossEp-Know smoke plan** - `in-progress`; A tag-isolated AutoMem recall/store backend can be wired into the EvoMemBench CrossEp-Know driver without editing the unlicensed upstream tree; supersession (t_invalid, INVALIDATED_BY) can only be credited on the separate InEp-Know FactConsolidation suite. Decision: Track in issue #90 at medium-low priority: runners/evomembench/ adapter plus a 17-episode CrossEp-Know wiring smoke on a local AutoMem endpoint after an owner-approved cap and a spend-guard path. No vendoring of upstream code or data. InEp-Know FactConsolidation adapter is a separate follow-up. Artifacts: 1. Updated: `2026-11-10`.
 - `EXP-MEME` **MEME multi-entity and evolving memory: Cascade/Absence/Deletion adapter plan** - `in-progress`; Typed AutoMem edges plus t_invalid supersession may deliver the change event or a propagated value in a single retrieval, closing Cascade/Absence/Deletion without Opus-class write-time cost. Decision: Track adapter work in the MEME issue (pending filing); no paid run until the spend guard supports the paper's models or a non-comparable column is chosen, and the owner approves a cap. Publish per-task accuracy with answerer/judge/cost disclosure only after actual AutoMem runs. Artifacts: 1. Updated: `2026-11-04`.
+- `EXP-LUNA-HOLDOUT-20270101` **Do better classifications and selective links improve recall on new histories?** - `completed`; Luna without regex shortcuts and quote-checked links could improve evidence retrieval at the same ten-result limit. Decision: Keep inferred links experimental. Test the confidence weight across other data before changing classifier routing or ranking defaults. Artifacts: 1. Updated: `2027-01-01`.
+- `EXP-NEUTRAL-RECALL-20270101` **Should ordinary questions activate coding preferences?** - `completed`; Requiring explicit coding context can recover ordinary-language evidence without displacing correct first results. Decision: Use explicit context for coding preferences. Retain hybrid scoring and test grounded links separately before enabling automatic writes. Artifacts: 1. Updated: `2027-01-01`.
 - `EXP-MEMOPS-WRITERS-20270101` **Do agent-written links help MemOps retrieval?** - `completed`; Connections written without access to the questions or source labels can preserve useful evidence at a fixed retrieval limit. Decision: Keep the global relevance weight at zero. Check the automatic type bonus on natural-language lookups before adding new relationship types. Artifacts: 1. Updated: `2027-01-01`.
 - `EXP-MEMOPS-20270101` **Does weighting stored relevance improve MemOps retrieval?** - `completed`; After decay, giving the stored relevance score more weight should help AutoMem retrieve the turns cited by MemOps at a fixed result limit. Decision: Keep SEARCH_WEIGHT_RELEVANCE at zero. In 80 held-out follow-ups the isolated link bonus raised first-five citations from 119 to 136. Check whether agent-written edges reproduce the gain. Artifacts: 1. Updated: `2027-01-01`.
 - `EXP-EQUAL-SCORES-20270101` **Grouped equal scores in the annual decay replay** - `completed`; Older records that reach identical minimum scores can share a Qdrant payload operation without changing daily verification. Decision: Keep the schedule unchanged. Check the gain on the original disk-backed stores before rollout. Artifacts: 1. Updated: `2027-01-01`.
@@ -62,6 +64,8 @@ Edit `docs/experiments/registry.json` instead of hand-editing this dashboard.
 
 ```mermaid
 flowchart LR
+  EXP_LUNA_HOLDOUT_20270101["EXP-LUNA-HOLDOUT-20270101: Do better classifications and selective links improve recall on new histories?"]
+  EXP_NEUTRAL_RECALL_20270101["EXP-NEUTRAL-RECALL-20270101: Should ordinary questions activate coding preferences?"]
   EXP_MEMOPS_WRITERS_20270101["EXP-MEMOPS-WRITERS-20270101: Do agent-written links help MemOps retrieval?"]
   EXP_MEMOPS_20270101["EXP-MEMOPS-20270101: Does weighting stored relevance improve MemOps retrieval?"]
   EXP_EQUAL_SCORES_20270101["EXP-EQUAL-SCORES-20270101: Grouped equal scores in the annual decay replay"]
@@ -110,6 +114,9 @@ flowchart LR
   EXP_WRIT["EXP-WRIT: WRIT adapter diagnostics"]
   EXP_MATURATION["EXP-MATURATION: Memory maturation evaluation concept"]
   EXP_ORPHAN_FAMA_MEMORA_RELCHAIN["EXP-ORPHAN-FAMA-MEMORA-RELCHAIN: Undocumented FAMA, Memora, and relation-chain result clusters"]
+  EXP_LUNA_HOLDOUT_20270101 --> EXP_NEUTRAL_RECALL_20270101
+  EXP_LUNA_HOLDOUT_20270101 --> EXP_MEMOPS_WRITERS_20270101
+  EXP_NEUTRAL_RECALL_20270101 --> EXP_MEMOPS_WRITERS_20270101
   EXP_MEMOPS_WRITERS_20270101 --> EXP_MEMOPS_20270101
   EXP_MEMOPS_20270101 --> EXP_LIFECYCLE90_20261230
   EXP_EQUAL_SCORES_20270101 --> EXP_DECAY_BATCHING_20261227
