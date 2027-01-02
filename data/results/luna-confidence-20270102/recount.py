@@ -1,5 +1,6 @@
 """Verify job identity and reconstruct question-level evidence from VPS results."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -28,7 +29,10 @@ def rows(folder, job):
                                            reflection=int(job["caller"]))
     assert metrics["explicit_inputs"] == metrics["touched"] == int(job["caller"])
     assert metrics["mask"]["masked"] and metrics["mask"]["retained_nonzero"]
-    groups = read(base.with_suffix(".json"))["groups"]
+    fixture = base.with_suffix(".json").read_bytes()
+    if hashlib.sha256(fixture).hexdigest() != receipt["fixture_sha256"]:
+        raise ValueError(f"{base.name} fixture differs from the recorded VPS input")
+    groups = json.loads(fixture)["groups"]
     queue = [i for i, g in enumerate(groups) for _ in g["queries"]]
     keys = read(base.with_suffix(".key"))
     assert len(keys) == 25 and sum(q["probe"] == "OperationTrace" for q in keys) == 5
