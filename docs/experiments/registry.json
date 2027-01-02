@@ -1,5 +1,29 @@
 [
   {
+    "id": "EXP-LUNA-CONFIDENCE-20270102",
+    "title": "Does confidence help when the classifier actually uses Luna?",
+    "status": "completed",
+    "hypothesis": "Keeping only caller-supplied confidence could preserve deliberate signals while avoiding incidental ranking bonuses from classification.",
+    "result": "Across 160 MemOps follow-ups, current, zero and caller-only scoring retrieved 209, 224 and 221 cited turns in five results. First hits were 71, 69 and 69. In 32 reflection questions, caller-only scoring showed both a summary and cited evidence seven times, up from one.",
+    "decision": "Keep the current default. Test answer quality on reflection questions before rewarding summaries or removing classification confidence globally.",
+    "started": "2027-01-02",
+    "updated": "2027-01-02",
+    "artifacts": [
+      "data/results/SUMMARY-20270102-luna-confidence.md",
+      "data/results/luna-confidence-20270102/questions.csv",
+      "data/results/luna-confidence-20270102/jobs.csv"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-CONFIDENCE-WEIGHT-20270102",
+      "EXP-LUNA-HOLDOUT-20270101",
+      "EXP-MEMOPS-WRITERS-20270101"
+    ],
+    "notes": "VPS after core #384. Verified 8,617 cached Luna classifications. No paid judge or new model calls. The original source metric excludes the reflection itself."
+  },
+  {
     "id": "EXP-CONFIDENCE-WEIGHT-20270102",
     "title": "Should classification confidence change which memories rank first?",
     "status": "completed",
