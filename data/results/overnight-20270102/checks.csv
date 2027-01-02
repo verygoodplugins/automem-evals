@@ -1,0 +1,7 @@
+revision,queued_edges,ready_edges,simulated_seconds,pass_number,groups,created,updated,summaries,links,patch_confidence,patch_importance,patch_content
+prior,0,10,0.0,1,1,1,0,1,6,200,200,200
+prior,0,10,0.0,2,1,1,0,2,12,200,200,200
+prior,0,10,0.0,3,1,1,0,3,18,200,200,200
+dev,10,10,0.5,1,1,1,0,1,6,400,400,400
+dev,10,10,0.5,2,1,0,1,1,6,400,400,400
+dev,10,10,0.5,3,1,0,1,1,6,400,400,400

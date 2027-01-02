@@ -1,0 +1,10 @@
+prior
+explicit None hint go fragment in tag True 0.45
+explicit None hint go fragment in tag False 0.0
+explicit go hint go fragment in tag True 0.45
+explicit go hint go fragment in tag False 0.0
+core
+explicit None hint None fragment in tag True 0.0
+explicit None hint None fragment in tag False 0.0
+explicit go hint go fragment in tag True 0.45
+explicit go hint go fragment in tag False 0.0
