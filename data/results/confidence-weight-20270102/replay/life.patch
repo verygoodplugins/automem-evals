@@ -1,0 +1,51 @@
+--- pilot.py
++++ life.py
+@@ -19 +19 @@
+-REV = "8e825a9df23701c5cfdf587676b86afe43723c6d"
++REV = "ff5414d0f7edeb53d0d569e5b866b61940f9ca3e"
+@@ -22 +22 @@
+-ARMS = ("cold", "native", "inline", "written", "cluster", "decay")
++ARMS = ("typed", "mixed")
+@@ -206,0 +207,3 @@
++    mixed = arm == "mixed"
++    arm = "decay"
++    assert not os.getenv("OPENAI_API_KEY")
+@@ -213,0 +217,4 @@
++    from automem.utils import scoring
++    assert scoring.SEARCH_WEIGHT_CONFIDENCE == 0.05
++    assert app.CLASSIFICATION_MODEL == "gpt-6-luna"
++    comparisons=[]
+@@ -300,0 +308,3 @@
++        for body in payload:
++            if mixed and body["type"]=="Context":
++                body["type"],body["confidence"]=app.memory_classifier.classify(body["content"],use_llm=False)
+@@ -408,0 +419,5 @@
++        conf=read("MATCH (m:MemoryOriginalText) RETURN m.id,m.confidence")
++        assert len(conf)==len(ids)
++        for mid, c in conf:
++            assert abs(points[mid].payload["confidence"] - c)<1e-6
++        counts["confidence_histogram"]=dict(Counter(c for mid,c in conf))
+@@ -493,3 +508,18 @@
+-            start = time.perf_counter()
+-            result = request("GET", "/recall", query_string=params)
+-            durations.append(1000 * (time.perf_counter() - start))
++            required = [documents[k]["content"] for k in expected]
++            forbidden = [] if kind=="history" else [documents[k]["content"] for k in retired]
++            paired={}
++            for w in ([0.05,0.0] if len(comparisons)%2==0 else [0.0,0.05]):
++                with patch.object(scoring,"SEARCH_WEIGHT_CONFIDENCE",w):
++                    start=time.perf_counter()
++                    rr=request("GET","/recall",query_string=params)
++                    ms=round(1000*(time.perf_counter()-start),3)
++                assert rr["score_weights"]["confidence"]==w
++                assert rr["state_mode"]==params["state_mode"]
++                rrrows=rr["results"]
++                assert 0<len(rrrows)<=5
++                first=int((rrrows[0].get("memory")or{}).get("content") in required)
++                paired[w]=[first,*measure(rrrows,required,forbidden),ms]
++                if w:
++                    result=rr
++                    durations.append(ms)
++            comparisons.append([day,project,kind,paired[.05],paired[0]])
+@@ -564,0 +595 @@
++        "paired": comparisons,
