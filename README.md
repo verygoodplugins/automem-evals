@@ -226,7 +226,7 @@ OPENAI_API_KEY=... python3 runners/run_beam.py --tier 100K --conversations 0-1
 - Treat AutoMem as the system under test, not as a shared workspace.
 - Keep official benchmark claims in `automem`, even if the exploratory work happened here first.
 - If an experiment needs LoCoMo or LongMemEval, call the official harness in `automem` or label the adapter as experimental.
-- Prefer curated `SUMMARY-*.md` writeups for durable findings and keep raw timestamped artifacts lightweight.
+- Follow the [result retention policy](data/results/README.md). Commit curated summaries, compact comparisons and run metadata. Keep raw results and per-question tables local.
 
 ## Babysit-ready auto-merge contract
 

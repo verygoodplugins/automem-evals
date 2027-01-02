@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import sys
 
+from archive import historical_rows
+
 HERE = Path(__file__).resolve().parent
 MODES = ("current", "zero", "explicit")
 REV = "ff5414d0f7edeb53d0d569e5b866b61940f9ca3e"
@@ -64,8 +66,8 @@ def rows(folder, job):
 def main(folder):
     with (HERE / "jobs.csv").open(encoding="utf-8") as f:
         results = [r for job in csv.DictReader(f) for r in rows(folder, job)]
-    with (HERE / "questions.csv").open(encoding="utf-8") as f:
-        assert [{k: str(v) for k, v in r.items()} for r in results] == list(csv.DictReader(f))
+    expected = list(historical_rows("questions"))
+    assert [{k: str(v) for k, v in r.items()} for r in results] == expected
     assert len(results) == 160
     for mode in MODES:
         print(mode, {k: sum(q[mode + "_" + k] for q in results)

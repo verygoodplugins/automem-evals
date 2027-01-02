@@ -37,7 +37,6 @@
     "updated": "2027-01-02",
     "artifacts": [
       "data/results/SUMMARY-20270102-luna-confidence.md",
-      "data/results/luna-confidence-20270102/questions.csv",
       "data/results/luna-confidence-20270102/jobs.csv"
     ],
     "branch": null,
@@ -62,7 +61,6 @@
     "artifacts": [
       "data/results/SUMMARY-20270102-confidence-weight.md",
       "data/results/confidence-weight-20270102/by-scope.csv",
-      "data/results/confidence-weight-20270102/changes.csv",
       "data/results/confidence-weight-20270102/jobs.csv"
     ],
     "branch": null,
@@ -84,12 +82,7 @@
     "started": "2027-01-01",
     "updated": "2027-01-01",
     "artifacts": [
-      "data/results/SUMMARY-20270101-luna-holdout.md",
-      "data/results/luna-holdout-20270101/classes.csv",
-      "data/results/luna-holdout-20270101/contrast.csv",
-      "data/results/luna-holdout-20270101/pairs.csv",
-      "data/results/luna-holdout-20270101/edges.csv",
-      "data/results/luna-holdout-20270101/probes.csv"
+      "data/results/SUMMARY-20270101-luna-holdout.md"
     ],
     "branch": null,
     "worktree": null,
@@ -110,10 +103,7 @@
     "started": "2027-01-01",
     "updated": "2027-01-01",
     "artifacts": [
-      "data/results/SUMMARY-20270101-neutral-recall.md",
-      "data/results/neutral-recall-20270101/memops.csv",
-      "data/results/neutral-recall-20270101/synthetic.csv",
-      "data/results/neutral-recall-20270101/pairs.csv"
+      "data/results/SUMMARY-20270101-neutral-recall.md"
     ],
     "branch": null,
     "worktree": null,

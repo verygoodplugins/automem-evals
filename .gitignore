@@ -26,6 +26,26 @@ build/
 # the seeded corpus + the committed ruleset + the pinned judge snapshot.
 data/transcripts/*.json
 data/transcripts/*.jsonl
+# See data/results/README.md. Only reviewed aggregates and run metadata
+# get exact path exceptions. A force-add is caught by the offline suite.
+data/results/**/*.[cC][sS][vV]
+data/results/**/*.[cC][sS][vV].[gG][zZ]
+data/results/**/*.[tT][sS][vV]
+data/results/**/*.[pP][aA][rR][qQ][uU][eE][tT]
+# Historic baseline audit referenced in docs/session_20261022_postmerge_baseline.md.
+!data/results/postmerge-20261022/paired-verdicts.tsv
+!data/results/confidence-weight-20270102/by-scope.csv
+!data/results/confidence-weight-20270102/jobs.csv
+!data/results/luna-confidence-20270102/jobs.csv
+!data/results/overnight-20270102/audit.csv
+!data/results/overnight-20270102/checks.csv
+!data/results/overnight-20270102/comparison.csv
+!data/results/overnight-20270102/cycle.csv
+!data/results/overnight-20270102/excluded.csv
+!data/results/overnight-20270102/jobs.csv
+!data/results/overnight-20270102/latency.csv
+!data/results/overnight-20270102/usage.csv
+
 # Top-level `data/results/*.json` missed nested run dirs, so pretty-printed
 # manifests and result dumps were getting committed. Ignore generated JSON
 # and JSONL at every depth; keep the documented metadata exceptions below.
