@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+from archive import historical_rows
+
 HERE = Path(__file__).resolve().parent
 MEMOPS = HERE.parents[2] / "experiments" / "memops"
 sys.path.insert(0, str(MEMOPS))
@@ -45,12 +47,11 @@ def inputs(upstream, row, predictions):
 
 def main(upstream, target):
     target.mkdir()
-    with (HERE.parent / "luna-holdout-20270101/classes.csv").open(encoding="utf-8") as f:
-        predictions = {
-            (r["topic"], int(r["history"]), int(r["turn"])): [
-                r["current_type"], float(r["current_confidence"]), r["source"]
-            ] for r in csv.DictReader(f)
-        }
+    predictions = {
+        (r["topic"], int(r["history"]), int(r["turn"])): [
+            r["current_type"], float(r["current_confidence"]), r["source"]
+        ] for r in historical_rows("classes")
+    }
     with (HERE / "jobs.csv").open(encoding="utf-8") as f:
         jobs = list(csv.DictReader(f))
     for job in jobs:
