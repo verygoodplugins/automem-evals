@@ -1,0 +1,2 @@
+job,revision,script,fixture,cleaned,model,fallback,queries,anchors,median_ms,elapsed_s,digest
+ec2b822ede714b77,a598b410e328c4988baaf0e8425a5f1eeb71b755,8ca7df64ed6ce9f0699950831d2376f5f418e5e2038500ed39374e468352c156,041c7e90810aca55886b5a6149867c1a5440fa52adc0d0067a4d75bf753bdbc4,True,BAAI/bge-small-en-v1.5,0,500,16,44.665,25.1,96d2721f8f7345950e562e4e61f150d20746047de5dae6fc7cd875e3495a60d1

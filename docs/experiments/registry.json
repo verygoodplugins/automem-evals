@@ -1,5 +1,29 @@
 [
   {
+    "id": "EXP-SELECT-20270102",
+    "title": "Can we shorten a conversation without losing the answer?",
+    "status": "completed",
+    "hypothesis": "Selecting excerpts from ten ranked sessions can reduce distractions without sacrificing direct answers or increasing input tokens.",
+    "result": "Shortening only 162 prompts gained six answers overall and saved 23.6% of input tokens, with three gains and no losses on direct questions. Shortening all prompts gained 25 answers overall but lost three direct answers.",
+    "decision": "Keep the reader unchanged. Check independent direct questions before considering the selective approach. Recomputing reply vectors costs about 2.35 seconds per prompt on the CPU lab.",
+    "started": "2027-01-02",
+    "updated": "2027-01-02",
+    "artifacts": [
+      "data/results/SUMMARY-20270102-evidence-selection.md",
+      "data/results/evidence-selection-20270102/comparison.csv",
+      "data/results/evidence-selection-20270102/receipts.csv",
+      "data/results/evidence-selection-20270102/timing.csv",
+      "data/results/evidence-selection-20270102/usage.csv"
+    ],
+    "branch": null,
+    "worktree": null,
+    "pr": null,
+    "related": [
+      "EXP-OVERNIGHT-20270102"
+    ],
+    "notes": "LongMemEval-S with unchanged retrieval ranks and dated prompts on a598b41. Selection used BGE-small on the VPS. Luna answered and GPT-5.4 mini graded using the local proxy. Only 29 of 156 direct prompts changed."
+  },
+  {
     "id": "EXP-OVERNIGHT-20270102",
     "title": "What changed after 13 AutoMem merges?",
     "status": "completed",
